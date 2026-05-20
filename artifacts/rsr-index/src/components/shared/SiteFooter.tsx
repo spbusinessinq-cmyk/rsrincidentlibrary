@@ -59,6 +59,7 @@ export function SiteFooter() {
                 { href: '/data-sources', label: 'Data Sources' },
                 { href: '/image-ethics', label: 'Image Ethics' },
                 { href: '/source-vault', label: 'Source Vault' },
+                { href: '/document-room', label: 'Document Room' },
                 { href: '/timeline', label: 'Timeline' },
                 { href: '/platform-watch', label: 'Platform Watch' },
               ].map(({ href, label }) => (
@@ -107,8 +108,9 @@ export function SiteFooter() {
 
         <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-xs text-slate-500 leading-relaxed max-w-2xl">
-            RSR INDEX is a public research and education platform. All content is analytical, source-referenced, and victim-centered.
-            No attacker names are glorified. No manifesto content is hosted. No tactical attack details are published.
+            RSR INDEX documents public-source information for research, prevention, and accountability.
+            It does not publish private addresses, doxxing material, tactical instructions, or propaganda for recruitment.
+            All content is analytical, source-referenced, and victim-centered.
             Intended for researchers, policy analysts, educators, threat assessment professionals, and journalists.
           </p>
           <p className="text-xs text-slate-600 font-mono shrink-0">

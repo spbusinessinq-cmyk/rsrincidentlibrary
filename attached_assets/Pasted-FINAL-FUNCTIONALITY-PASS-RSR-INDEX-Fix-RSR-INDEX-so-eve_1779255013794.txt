@@ -1,0 +1,189 @@
+FINAL FUNCTIONALITY PASS — RSR INDEX
+
+Fix RSR INDEX so everything is readable, clickable, sourced, and document-driven.
+
+1. GLOBAL READABILITY / ZOOM
+- Increase root font size to 17px.
+- Increase body line-height to 1.7.
+- Increase nav font size.
+- Increase card title/body text.
+- Main content max-width 1200px.
+- Article pages max-width 900px.
+- Remove tiny mono text except metadata labels.
+- Make cards taller and easier to read.
+
+2. MAKE EVERYTHING CLICKABLE
+Every card must link to a detail page:
+- symbols/:id
+- groups/:id
+- ideologies/:id
+- incidents/:id
+- sources/:id
+- case-files/:id
+- platforms/:id
+- annex/:id
+
+No dead cards. No static-only entries.
+
+3. SYMBOL INDEX IMAGES
+Add controlled symbol thumbnails to Symbol Index.
+
+Each symbol image must use:
+- imageUrl
+- caption
+- credit
+- license
+- sourceUrl
+- sensitivityLevel
+
+Symbol image rules:
+- small thumbnail only
+- no hero use
+- no decorative backgrounds
+- show with context warning
+- muted/contained display
+- link to detail page for explanation
+- if no licensed image exists, show placeholder: “Image withheld pending license review.”
+
+4. SYMBOL DETAIL PAGES
+Each symbol page must include:
+- symbol image with credit/license
+- normal historical/contextual meaning
+- extremist misuse
+- common misuse environments
+- caution note
+- related groups
+- related incidents
+- source list
+- correction link
+
+5. SOURCE VAULT UPGRADE
+Source Vault must become a real document room.
+
+Each source card clickable to /sources/:id.
+
+Source detail page must include:
+- title
+- publisher
+- source type
+- date published
+- date accessed
+- reliability note
+- summary
+- key findings
+- related entries
+- source URL button
+- embedded PDF/document viewer area when pdfUrl exists
+- citation block
+- archive status
+
+Add source fields:
+{
+ id,
+ title,
+ publisher,
+ sourceType,
+ url,
+ pdfUrl,
+ datePublished,
+ dateAccessed,
+ summary,
+ keyFindings,
+ relatedEntries,
+ reliability,
+ archiveStatus,
+ citation
+}
+
+6. COURT RECORD VIEWER
+Court record pages should feel like document pages.
+
+If sourceType is COURT_RECORD:
+- show court name
+- case name
+- docket/case number if available
+- jurisdiction
+- ruling/filing type
+- key findings
+- document viewer
+- source link
+- related incident/group/ideology entries
+
+7. DOCUMENT ROOM PAGE
+Create /document-room.
+
+Purpose:
+A public source archive for court records, official reports, government releases, academic papers, and verified investigative sources.
+
+Filters:
+- Court Records
+- FBI
+- DOJ
+- DHS
+- Academic
+- Local Reporting
+- Watchdog
+- Archive
+- Public Statement
+
+8. GROUP DOSSIER RAW SOURCE SECTION
+Every group dossier detail page needs:
+- Overview
+- Activity status
+- Ideology classification
+- Known aliases
+- Publicly documented platforms
+- Related symbols
+- Related incidents
+- Source Room section
+- Document links
+- Confidence notes
+- Last reviewed
+
+Do NOT include private addresses, private individuals, or doxxing.
+
+9. RESEARCH ANNEX MATERIALS
+Add actual safe analytical entries:
+- Manifesto rhetoric patterns
+- Propaganda visual patterns
+- Dogwhistle language
+- Meme mutation pathways
+- Radicalization stages
+- Copycat signaling
+- Dehumanization language
+- Grievance identity loops
+
+No full manifesto hosting.
+No tactical details.
+No recruitment material.
+
+10. SEARCH UPGRADE
+Search results must include clickable results from:
+- symbols
+- sources
+- court records
+- groups
+- incidents
+- ideologies
+- case files
+- annex materials
+
+Add filters:
+- content type
+- classification
+- source type
+- verification status
+
+11. SAFETY / LEGAL LINE
+Add visible policy:
+“RSR INDEX documents public-source information for research, prevention, and accountability. It does not publish private addresses, doxxing material, tactical instructions, or propaganda for recruitment.”
+
+12. VISUAL CONSISTENCY
+Main site stays light academic.
+No black cards outside Research Annex.
+Research Annex can be darker, but still institutional.
+Symbol Index must stay light.
+Platform Watch must stay light.
+Source Vault must stay light.
+
+Deliver a fully clickable, document-driven research site where every entry leads to a readable page and every source can be opened, cited, or reviewed.

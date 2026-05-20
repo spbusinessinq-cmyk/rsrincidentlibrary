@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
-import { Archive, Search } from 'lucide-react';
+import { Archive, Search, ExternalLink } from 'lucide-react';
+import { Link } from 'wouter';
 import { Layout } from '@/components/shared/Layout';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { VerificationBadge } from '@/components/shared/VerificationBadge';
@@ -98,26 +99,28 @@ export function SourceVault() {
 
         <div className="space-y-3">
           {filtered.map(src => (
-            <div
-              key={src.id}
-              className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row gap-4 hover:border-slate-300 transition-colors"
-              data-testid={`source-row-${src.id}`}
-            >
-              <div className="flex items-center gap-3 sm:w-36 sm:flex-col sm:items-start">
-                <span className={`font-mono text-[9px] font-bold border rounded-full px-2 py-0.5 ${LABEL_COLORS[src.label]}`}>
-                  {src.label.replace(/_/g, ' ')}
-                </span>
-                <span className="font-mono text-[10px] text-slate-400">{src.year}</span>
+            <Link key={src.id} href={`/sources/${src.id}`}>
+              <div
+                className="group bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row gap-4 hover:border-green-300 hover:shadow-sm transition-all cursor-pointer"
+                data-testid={`source-row-${src.id}`}
+              >
+                <div className="flex items-center gap-3 sm:w-36 sm:flex-col sm:items-start">
+                  <span className={`font-mono text-[9px] font-bold border rounded-full px-2 py-0.5 ${LABEL_COLORS[src.label]}`}>
+                    {src.label.replace(/_/g, ' ')}
+                  </span>
+                  <span className="font-mono text-[10px] text-slate-400">{src.year}</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-sm font-semibold text-slate-900 group-hover:text-green-800 transition-colors mb-0.5">{src.title}</h3>
+                  <p className="text-xs text-slate-500 font-mono mb-2">{src.organization}</p>
+                  <p className="text-xs text-slate-500 leading-relaxed">{src.summary}</p>
+                </div>
+                <div className="sm:w-28 shrink-0 flex flex-col items-end gap-2">
+                  <VerificationBadge status={src.verificationStatus} />
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-300 group-hover:text-green-600 transition-colors" />
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-sm font-semibold text-slate-900 mb-0.5">{src.title}</h3>
-                <p className="text-xs text-slate-500 font-mono mb-2">{src.organization}</p>
-                <p className="text-xs text-slate-500 leading-relaxed">{src.summary}</p>
-              </div>
-              <div className="sm:w-28 shrink-0">
-                <VerificationBadge status={src.verificationStatus} />
-              </div>
-            </div>
+            </Link>
           ))}
         </div>
 

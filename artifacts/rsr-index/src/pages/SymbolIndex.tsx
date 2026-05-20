@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
-import { Hash, Search } from 'lucide-react';
+import { Hash, Search, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'wouter';
 import { Layout } from '@/components/shared/Layout';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { ClassificationBadge } from '@/components/shared/ClassificationBadge';
@@ -71,30 +72,39 @@ export function SymbolIndex() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: Math.min(i * 0.03, 0.4) }}
-              className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-colors"
-              data-testid={`symbol-card-${sym.id}`}
             >
-              <div className="flex items-start gap-2 mb-2">
-                <ClassificationBadge classification={sym.classification} />
-                <span className="text-[10px] font-mono text-slate-400 uppercase mt-0.5">{sym.category.replace(/_/g, ' ')}</span>
-              </div>
-              <h3 className="text-sm font-semibold text-slate-900 mb-2">{sym.title}</h3>
-              <p className="text-xs text-slate-500 leading-relaxed mb-3">{sym.summary}</p>
-              <div className="border-t border-slate-100 pt-3 space-y-2">
-                <div>
-                  <p className="text-[10px] text-slate-400 font-mono mb-1 uppercase tracking-wide">Origin Context</p>
-                  <p className="text-xs text-slate-600">{sym.originContext}</p>
+              <Link href={`/symbols/${sym.id}`}>
+                <div
+                  className="group bg-white border border-slate-200 rounded-xl p-4 hover:border-green-300 hover:shadow-sm transition-all cursor-pointer h-full flex flex-col"
+                  data-testid={`symbol-card-${sym.id}`}
+                >
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <ClassificationBadge classification={sym.classification} />
+                      <span className="text-[10px] font-mono text-slate-400 uppercase">{sym.category.replace(/_/g, ' ')}</span>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-green-700 shrink-0 transition-colors" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-slate-900 group-hover:text-green-800 mb-2 transition-colors">{sym.title}</h3>
+                  <p className="text-xs text-slate-500 leading-relaxed mb-3 flex-1">{sym.summary}</p>
+                  <div className="border-t border-slate-100 pt-3 space-y-2 mb-3">
+                    <div>
+                      <p className="text-[10px] text-slate-400 font-mono mb-1 uppercase tracking-wide">Origin Context</p>
+                      <p className="text-xs text-slate-600">{sym.originContext}</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-amber-700 font-mono mb-1 uppercase tracking-wide">Extremist Misuse</p>
+                      <p className="text-xs text-slate-600">{sym.extremistMisuse}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
+                    <VerificationBadge status={sym.verificationStatus} />
+                    <ConfidenceScore score={sym.confidenceScore} />
+                    <span className="text-[10px] text-slate-400 font-mono ml-auto">&#9679; Sourced</span>
+                    <span className="text-[10px] text-slate-400 font-mono">{sym.sourceCount} src</span>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[10px] text-amber-700 font-mono mb-1 uppercase tracking-wide">Extremist Misuse</p>
-                  <p className="text-xs text-slate-600">{sym.extremistMisuse}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 mt-3 pt-3 border-t border-slate-100">
-                <VerificationBadge status={sym.verificationStatus} />
-                <ConfidenceScore score={sym.confidenceScore} />
-                <span className="text-[10px] text-slate-400 font-mono">{sym.sourceCount} src</span>
-              </div>
+              </Link>
             </motion.div>
           ))}
         </div>

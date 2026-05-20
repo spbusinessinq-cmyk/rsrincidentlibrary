@@ -103,6 +103,7 @@ export function GroupDossiers() {
                 sourceCount={grp.sourceCount}
                 tags={grp.tags}
                 type="group"
+                href={`/dossiers/${grp.id}`}
                 extra={
                   <div className="mt-2 flex items-center gap-2 flex-wrap">
                     <span className={`text-[10px] font-semibold font-mono px-2 py-0.5 rounded-full border ${STATUS_COLORS[grp.status] ?? 'bg-slate-100 text-slate-500 border-slate-200'}`}>

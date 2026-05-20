@@ -25,6 +25,10 @@ import { DataSources } from "@/pages/DataSources";
 import { ImageEthics } from "@/pages/ImageEthics";
 import { MapPage } from "@/pages/MapPage";
 import { AdminCorrections } from "@/pages/AdminCorrections";
+import { SymbolDetail } from "@/pages/SymbolDetail";
+import { DossierDetail } from "@/pages/DossierDetail";
+import { SourceDetail } from "@/pages/SourceDetail";
+import { DocumentRoom } from "@/pages/DocumentRoom";
 
 const queryClient = new QueryClient();
 
@@ -41,12 +45,15 @@ function Router() {
 
       {/* Secondary library routes */}
       <Route path="/internet-culture" component={InternetCulture} />
+      <Route path="/symbols/:id" component={SymbolDetail} />
       <Route path="/symbols" component={SymbolIndex} />
       <Route path="/timeline" component={Timeline} />
       <Route path="/platform-watch" component={PlatformWatch} />
       <Route path="/case-files/:id" component={CaseFileDetail} />
       <Route path="/case-files" component={CaseFiles} />
+      <Route path="/sources/:id" component={SourceDetail} />
       <Route path="/source-vault" component={SourceVault} />
+      <Route path="/document-room" component={DocumentRoom} />
 
       {/* Research annex */}
       <Route path="/research-annex" component={ResearchAnnex} />
@@ -56,6 +63,7 @@ function Router() {
       <Route path="/image-ethics" component={ImageEthics} />
       <Route path="/corrections" component={Corrections} />
       <Route path="/admin/corrections" component={AdminCorrections} />
+      <Route path="/dossiers/:id" component={DossierDetail} />
 
       {/* Detail / search */}
       <Route path="/entry/:id" component={EntryDetail} />

@@ -20,6 +20,7 @@ const MORE_NAV = [
   { href: '/platform-watch', label: 'Platform Watch' },
   { href: '/case-files', label: 'Case Files' },
   { href: '/source-vault', label: 'Source Vault' },
+  { href: '/document-room', label: 'Document Room' },
 ];
 
 const RESEARCH_NAV = [

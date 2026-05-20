@@ -173,17 +173,17 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 17px;
+    line-height: 1.7;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply tracking-tight;
-    line-height: 1.25;
+    line-height: 1.22;
   }
 
   p {
-    line-height: 1.7;
+    line-height: 1.75;
   }
 }
 
@@ -278,14 +278,14 @@
   }
 
   .content-container {
-    max-width: 1180px;
+    max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
     padding: 48px 24px;
   }
 
   .article-container {
-    max-width: 840px;
+    max-width: 900px;
     margin-left: auto;
     margin-right: auto;
     padding: 56px 24px;

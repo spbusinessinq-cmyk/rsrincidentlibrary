@@ -80,6 +80,15 @@ export interface GroupEntry {
   lastUpdated: string;
 }
 
+export interface SymbolImageData {
+  imageUrl?: string;
+  caption?: string;
+  credit?: string;
+  license?: string;
+  sourceUrl?: string;
+  sensitivityLevel?: 'LOW' | 'MEDIUM' | 'HIGH';
+}
+
 export interface SymbolEntry {
   id: string;
   title: string;
@@ -94,6 +103,9 @@ export interface SymbolEntry {
   description: string;
   originContext: string;
   extremistMisuse: string;
+  commonEnvironments?: string[];
+  cautionNote?: string;
+  imageData?: SymbolImageData;
   tags: string[];
   sourceCount: number;
   confidenceScore: number;
@@ -188,6 +200,17 @@ export interface SourceEntry {
   verificationStatus: VerificationStatus;
   summary: string;
   relatedIds: string[];
+  url?: string;
+  pdfUrl?: string;
+  keyFindings?: string[];
+  citation?: string;
+  reliability?: string;
+  archiveStatus?: 'ACTIVE' | 'ARCHIVED' | 'UNAVAILABLE';
+  courtName?: string;
+  caseName?: string;
+  docketNumber?: string;
+  jurisdiction?: string;
+  rulingType?: string;
 }
 
 export type AnyEntry =
