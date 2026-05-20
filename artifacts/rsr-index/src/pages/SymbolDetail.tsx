@@ -61,56 +61,62 @@ export function SymbolDetail() {
         <h1 className="text-3xl font-bold text-slate-900 mb-4 leading-tight">{symbol.title}</h1>
         <p className="text-lg text-slate-600 leading-relaxed mb-8">{symbol.summary}</p>
 
-        {/* Image policy note */}
-        <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 mb-4">
-          <span className="text-[10px] font-mono text-slate-400 leading-relaxed">
-            External symbol databases may be cited as research sources. Images are only displayed when free-use licensing, public-domain status, or explicit permission is confirmed.{' '}
-            <a href="/image-ethics" className="underline hover:text-slate-600">Image policy</a>
-          </span>
-        </div>
-
-        {/* Controlled image display */}
+        {/* Reference diagram panel */}
         <div className="mb-8">
           {hasValidImage ? (
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
+            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
               {img!.sensitivityLevel === 'HIGH' && (
-                <div className="flex items-center gap-2 mb-4 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-                  <p className="text-sm text-amber-800">Sensitive symbol — shown in analytical context only. Not for decorative or promotional use.</p>
+                <div className="flex items-center gap-2 bg-amber-50 border-b border-amber-200 px-4 py-2.5">
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <p className="text-xs text-amber-800">Shown in analytical context only. Not for decorative or promotional use.</p>
                 </div>
               )}
-              <div className="flex justify-center mb-3">
+
+              {/* Diagram */}
+              <div className="flex justify-center bg-slate-50 border-b border-slate-100 px-6 py-8">
                 <img
                   src={img!.imageUrl}
-                  alt={`Controlled reference: ${symbol.title}`}
-                  className="max-h-36 max-w-xs object-contain grayscale opacity-60 rounded border border-slate-200"
+                  alt={`Educational reference diagram: ${symbol.title}`}
+                  className="max-h-56 max-w-sm w-full object-contain"
                 />
               </div>
-              <p className="text-sm text-slate-600 text-center mb-1">{img!.caption}</p>
-              <p className="text-xs text-slate-400 text-center font-mono">
-                Credit: {img!.credit} &middot; License: {img!.license} &middot;{' '}
-                <a href={img!.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">Source</a>
-              </p>
-              {img!.license === 'Original RSR INDEX educational asset' && (
-                <p className="text-[10px] text-slate-400 text-center font-mono mt-2 italic leading-relaxed">
-                  This visual is an original RSR INDEX educational reference, not an endorsement, reproduction of propaganda, or third-party database asset.
-                </p>
-              )}
+
+              {/* Caption + credit + disclaimer */}
+              <div className="px-5 py-4 space-y-2">
+                <p className="text-sm text-slate-700 leading-snug">{img!.caption}</p>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="text-[11px] text-slate-400 font-mono">Credit: {img!.credit}</span>
+                  <span className="text-slate-200 select-none">&middot;</span>
+                  <span className="text-[11px] text-slate-400 font-mono">License: {img!.license}</span>
+                  {img!.sourceUrl && (
+                    <>
+                      <span className="text-slate-200 select-none">&middot;</span>
+                      <a href={img!.sourceUrl} target="_blank" rel="noopener noreferrer"
+                        className="text-[11px] font-mono text-green-800 hover:text-green-900 underline underline-offset-2">
+                        Source
+                      </a>
+                    </>
+                  )}
+                </div>
+                <div className="pt-1 border-t border-slate-100">
+                  <p className="text-[11px] text-slate-400 font-mono leading-relaxed">
+                    Original RSR INDEX educational reference. Analytical use only. Not endorsement or propaganda reproduction.
+                  </p>
+                </div>
+              </div>
             </div>
           ) : (
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-start gap-4">
-              <div className="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <BookOpen className="w-5 h-5 text-slate-400" />
+            <div className="bg-white border border-slate-200 rounded-xl p-6 flex items-start gap-4">
+              <div className="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <BookOpen className="w-4 h-4 text-slate-400" />
               </div>
               <div>
-                <p className="font-medium text-slate-700 mb-1">Visual reference pending review</p>
-                <p className="text-sm text-slate-500 leading-relaxed mb-3">
-                  RSR INDEX only displays images with a verified free-use license, public-domain status,
-                  or documented government-source attribution. A licensed visual reference for this entry
-                  has not yet been cleared for display.
+                <p className="text-sm font-medium text-slate-600 mb-1">Visual reference unavailable — pending review.</p>
+                <p className="text-xs text-slate-400 leading-relaxed mb-3">
+                  An original educational reference diagram for this entry has not yet been prepared for display.
                 </p>
                 <Link href="/image-ethics">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-700 underline underline-offset-2 cursor-pointer transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-600 underline underline-offset-2 cursor-pointer transition-colors">
                     <ExternalLink className="w-3 h-3" />
                     RSR INDEX image policy
                   </span>
