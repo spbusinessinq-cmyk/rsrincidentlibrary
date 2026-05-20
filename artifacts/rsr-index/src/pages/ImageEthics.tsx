@@ -193,6 +193,29 @@ export function ImageEthics() {
           </div>
         </section>
 
+        {/* External symbol databases */}
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 mb-4">External Symbol Databases</h2>
+          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+            <p className="text-sm text-slate-700 leading-relaxed">
+              RSR INDEX cites external symbol databases — including the{' '}
+              <a href="https://globalextremism.org/global-extremist-symbols-database/" target="_blank" rel="noopener noreferrer" className="text-green-800 hover:underline">
+                Global Project Against Hate and Extremism (GPAHE) Symbols Database
+              </a>
+              {' '}— as research references for symbol identification and contextual analysis.
+            </p>
+            <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
+              <p className="text-sm text-amber-900 leading-relaxed">
+                <strong>Image policy:</strong> Images from external databases are not reproduced on RSR INDEX unless free-use licensing, public-domain status, or explicit written permission from the rights holder has been confirmed. Where licensing cannot be verified, RSR INDEX displays its own original educational SVG diagrams created for research purposes.
+              </p>
+            </div>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              License verification requests for GPAHE and other watchdog sources are tracked in the admin image review queue. Pending items can be submitted via the{' '}
+              <a href="/corrections" className="text-green-800 hover:underline">Corrections page</a>.
+            </p>
+          </div>
+        </section>
+
         {/* Attribution */}
         <section>
           <h2 className="text-xl font-bold text-slate-900 mb-4">Attribution Standard</h2>

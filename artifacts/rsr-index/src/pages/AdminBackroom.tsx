@@ -369,21 +369,83 @@ function SourceReviewQueue() {
 
 function ImageLicenseQueue() {
   const IMAGE_QUEUE = [
-    { id: 'img-01', entryTitle: '14/88 Numeric Code', missingFields: ['imageUrl', 'credit', 'license', 'sourceUrl'], status: 'pending' },
-    { id: 'img-02', entryTitle: 'Black Sun / Sonnenrad', missingFields: ['imageUrl', 'credit', 'sourceUrl'], status: 'pending' },
-    { id: 'img-03', entryTitle: 'Celtic Cross (Extremist Use)', missingFields: ['imageUrl', 'license'], status: 'pending' },
-    { id: 'img-04', entryTitle: 'OK Hand Sign (Weaponized)', missingFields: ['imageUrl', 'credit', 'license', 'sourceUrl'], status: 'pending' },
-    { id: 'img-05', entryTitle: 'Pepe the Frog (Extremist Variants)', missingFields: ['imageUrl', 'credit', 'sourceUrl'], status: 'pending' },
-    { id: 'img-06', entryTitle: 'Triple Parentheses Echo', missingFields: ['imageUrl', 'credit', 'license', 'sourceUrl'], status: 'pending' },
-    { id: 'img-07', entryTitle: 'Confederate Battle Flag', missingFields: ['credit', 'license'], status: 'review' },
+    {
+      id: 'img-gpahe-01',
+      entryTitle: 'Black Sun / Sonnenrad — GPAHE reference image',
+      source: 'GPAHE',
+      action: 'Request permission / verify license for GPAHE image.',
+      missingFields: ['written-permission'],
+      status: 'pending',
+      note: 'RSR INDEX currently uses Wikimedia Commons public-domain image. GPAHE reference image pending license confirmation.',
+    },
+    {
+      id: 'img-gpahe-02',
+      entryTitle: 'SS Lightning Bolt (Sig Rune) — GPAHE reference image',
+      source: 'GPAHE',
+      action: 'Request permission / verify license for GPAHE image.',
+      missingFields: ['written-permission'],
+      status: 'pending',
+      note: 'RSR INDEX currently uses Wikimedia Commons public-domain image. GPAHE image pending.',
+    },
+    {
+      id: 'img-gpahe-03',
+      entryTitle: 'Pepe the Frog — copyright Matt Furie',
+      source: 'Matt Furie / Boy\'s Club',
+      action: 'License required from copyright holder. Cannot display without written permission.',
+      missingFields: ['copyright-license'],
+      status: 'blocked',
+      note: 'Copyright Matt Furie. RSR INDEX does not reproduce Pepe imagery without license. No GPAHE image usable here.',
+    },
+    {
+      id: 'img-gpahe-04',
+      entryTitle: 'Atomwaffen Division Skull — GPAHE reference image',
+      source: 'GPAHE',
+      action: 'Request permission / verify license for GPAHE image.',
+      missingFields: ['written-permission'],
+      status: 'pending',
+      note: 'Proscribed organization propaganda. License request pending. No image displayed until clearance confirmed.',
+    },
+    {
+      id: 'img-gpahe-05',
+      entryTitle: 'Bowlcut / Bowl Icon — ethical exclusion',
+      source: 'N/A',
+      action: 'No license action needed — ethical exclusion regardless of licensing.',
+      missingFields: [],
+      status: 'excluded',
+      note: 'Derived from attacker photographs. RSR INDEX policy prohibits attacker-derived imagery under any circumstances.',
+    },
+    {
+      id: 'img-gpahe-06',
+      entryTitle: 'Kek / Cult of Kek — copyright and ethical review',
+      source: 'Matt Furie (Pepe-adjacent)',
+      action: 'Request independent license or identify non-copyright visual reference.',
+      missingFields: ['copyright-license'],
+      status: 'pending',
+      note: 'Visual references tied to Pepe (copyright Matt Furie) or to attacker-adjacent materials.',
+    },
+    {
+      id: 'img-07',
+      entryTitle: 'Confederate Battle Flag',
+      source: 'Wikimedia Commons',
+      action: 'Verify public-domain status and add source URL.',
+      missingFields: ['credit', 'license'],
+      status: 'review',
+      note: 'Historical government flag — likely public domain. Verify and document.',
+    },
   ];
 
-  const FIELD_LABELS: Record<string, string> = {
-    imageUrl: 'Image URL',
-    caption: 'Caption',
-    credit: 'Credit',
-    license: 'License',
-    sourceUrl: 'Source URL',
+  const STATUS_STYLES: Record<string, string> = {
+    pending: 'bg-slate-100 text-slate-600 border-slate-200',
+    review: 'bg-amber-50 text-amber-800 border-amber-200',
+    blocked: 'bg-red-50 text-red-700 border-red-200',
+    excluded: 'bg-slate-100 text-slate-500 border-slate-200',
+  };
+
+  const STATUS_LABELS: Record<string, string> = {
+    pending: 'PENDING LICENSE',
+    review: 'UNDER REVIEW',
+    blocked: 'LICENSE BLOCKED',
+    excluded: 'ETHICAL EXCLUSION',
   };
 
   return (
@@ -392,8 +454,8 @@ function ImageLicenseQueue() {
         <div className="flex items-start gap-2">
           <Image className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
           <p className="text-sm text-amber-800 leading-relaxed">
-            Symbol images are withheld until all required license fields are verified: imageUrl, caption, credit, license type (CC BY / CC BY-SA / PD / Gov), and source URL.
-            Only free-use, public-domain, and government-source images may be displayed.
+            Symbol images are withheld until all required license fields are verified. External databases such as GPAHE are cited as research references — their images are not reproduced without explicit permission.
+            Only free-use, public-domain, government-source, or explicitly permitted images may be displayed.
           </p>
         </div>
       </div>
@@ -402,32 +464,42 @@ function ImageLicenseQueue() {
         {IMAGE_QUEUE.map((item, i) => (
           <motion.div key={item.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className="bg-white border border-slate-200 rounded-xl p-5">
             <div className="flex items-start justify-between gap-4">
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className={`text-[10px] font-semibold font-mono px-2 py-0.5 rounded border ${item.status === 'review' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
-                    {item.status === 'review' ? 'UNDER REVIEW' : 'PENDING'}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-2 flex-wrap">
+                  <span className={`text-[10px] font-semibold font-mono px-2 py-0.5 rounded border ${STATUS_STYLES[item.status] ?? STATUS_STYLES['pending']}`}>
+                    {STATUS_LABELS[item.status] ?? item.status.toUpperCase()}
                   </span>
+                  {item.source && (
+                    <span className="text-[10px] font-mono text-slate-400 bg-slate-50 border border-slate-200 rounded px-2 py-0.5">
+                      Source: {item.source}
+                    </span>
+                  )}
                 </div>
-                <h3 className="text-sm font-semibold text-slate-900 mb-2">{item.entryTitle}</h3>
-                <div>
-                  <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wide mb-1.5">Missing required fields:</p>
-                  <div className="flex flex-wrap gap-1.5">
+                <h3 className="text-sm font-semibold text-slate-900 mb-1">{item.entryTitle}</h3>
+                <p className="text-xs text-slate-600 mb-2 leading-relaxed">{item.action}</p>
+                {item.note && (
+                  <p className="text-[10px] text-slate-400 font-mono leading-relaxed italic">{item.note}</p>
+                )}
+                {item.missingFields.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
                     {item.missingFields.map(f => (
                       <span key={f} className="text-[10px] font-mono bg-red-50 border border-red-200 text-red-700 rounded px-2 py-0.5">
-                        {FIELD_LABELS[f] ?? f}
+                        {f.replace(/-/g, ' ')}
                       </span>
                     ))}
                   </div>
+                )}
+              </div>
+              {item.status !== 'excluded' && (
+                <div className="flex flex-col gap-2 shrink-0">
+                  <button className="text-xs text-green-800 border border-green-200 rounded-lg px-3 py-1.5 hover:bg-green-50 transition-colors" onClick={() => logAction('IMAGE_APPROVE', item.entryTitle, 'License verified — approved for display')}>
+                    Approve
+                  </button>
+                  <button className="text-xs text-red-600 border border-red-200 rounded-lg px-3 py-1.5 hover:bg-red-50 transition-colors" onClick={() => logAction('IMAGE_REJECT', item.entryTitle, 'Image rejected — will not display')}>
+                    Reject
+                  </button>
                 </div>
-              </div>
-              <div className="flex flex-col gap-2 shrink-0">
-                <button className="text-xs text-green-800 border border-green-200 rounded-lg px-3 py-1.5 hover:bg-green-50 transition-colors" onClick={() => logAction('IMAGE_APPROVE', item.entryTitle, 'Approved pending full fields')}>
-                  Approve
-                </button>
-                <button className="text-xs text-red-600 border border-red-200 rounded-lg px-3 py-1.5 hover:bg-red-50 transition-colors" onClick={() => logAction('IMAGE_REJECT', item.entryTitle, 'Image rejected')}>
-                  Reject
-                </button>
-              </div>
+              )}
             </div>
           </motion.div>
         ))}

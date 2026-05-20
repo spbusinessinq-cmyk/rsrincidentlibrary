@@ -32,6 +32,18 @@ export interface SourceRecord {
 
 export const sourceRegistry: SourceRecord[] = [
   {
+    id: 'src-gpahe-symbols',
+    title: 'Global Extremist Symbols Database',
+    publisher: 'Global Project Against Hate and Extremism (GPAHE)',
+    sourceType: 'Watchdog Database',
+    url: 'https://globalextremism.org/global-extremist-symbols-database/',
+    datePublished: '2022-01-01',
+    dateAccessed: '2025-05-01',
+    reliability: 'TIER_2',
+    notes: 'Used for symbol identification, context verification, and cross-referencing extremist symbol classifications. Images from GPAHE are not reproduced unless explicit licensing or permission is confirmed. RSR INDEX uses its own original educational SVG diagrams for all symbol visual references.',
+    usedFor: ['symbols'],
+  },
+  {
     id: 'src-fbi-as-2023',
     title: 'FBI Active Shooter Incidents in the United States — 2023',
     publisher: 'Federal Bureau of Investigation',

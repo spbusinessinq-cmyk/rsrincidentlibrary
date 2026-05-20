@@ -6,6 +6,7 @@ import { VerificationBadge } from '@/components/shared/VerificationBadge';
 import { ConfidenceScore } from '@/components/shared/ConfidenceScore';
 import { SourceCountBadge } from '@/components/shared/SourceCountBadge';
 import { symbols } from '@/data/symbols';
+import { gpaheSymbols } from '@/data/imports/gpaheSymbols.manual';
 
 const CATEGORY_LABELS: Record<string, string> = {
   NUMERIC_DOGWHISTLE: 'Numeric Dogwhistle',
@@ -37,6 +38,7 @@ export function SymbolDetail() {
 
   const img = symbol.imageData;
   const hasValidImage = symbol.imageStatus === 'approved' && !!(img?.imageUrl);
+  const gpaheRecord = gpaheSymbols.find(g => g.rsrSymbolId === symbol.id);
 
   return (
     <Layout>
@@ -62,7 +64,8 @@ export function SymbolDetail() {
         {/* Image policy note */}
         <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 mb-4">
           <span className="text-[10px] font-mono text-slate-400 leading-relaxed">
-            RSR INDEX only displays images with verified free-use licensing, public-domain status, government-source attribution, or documented permission.
+            External symbol databases may be cited as research sources. Images are only displayed when free-use licensing, public-domain status, or explicit permission is confirmed.{' '}
+            <a href="/image-ethics" className="underline hover:text-slate-600">Image policy</a>
           </span>
         </div>
 
@@ -197,11 +200,24 @@ export function SymbolDetail() {
               <ArrowLeft className="w-4 h-4" /> Back to Symbol Index
             </button>
           </Link>
-          <Link href="/corrections">
-            <button className="flex items-center gap-1.5 text-xs text-green-800 hover:text-green-900 border border-green-300 rounded-lg px-3 py-1.5 transition-colors hover:bg-green-50">
-              <FileText className="w-3 h-3" /> Submit Correction
-            </button>
-          </Link>
+          <div className="flex items-center gap-2 flex-wrap">
+            {gpaheRecord && (
+              <a
+                href={gpaheRecord.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-900 border border-slate-200 rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-50 hover:border-slate-300"
+              >
+                <ExternalLink className="w-3 h-3" />
+                GPAHE Reference
+              </a>
+            )}
+            <Link href="/corrections">
+              <button className="flex items-center gap-1.5 text-xs text-green-800 hover:text-green-900 border border-green-300 rounded-lg px-3 py-1.5 transition-colors hover:bg-green-50">
+                <FileText className="w-3 h-3" /> Submit Correction
+              </button>
+            </Link>
+          </div>
         </div>
       </div>
     </Layout>
