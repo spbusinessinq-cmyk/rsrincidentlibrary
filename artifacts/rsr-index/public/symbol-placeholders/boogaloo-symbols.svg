@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-family="Georgia, serif">
+  <rect width="320" height="200" fill="#f9f8f5" rx="8"/>
+  <rect x="8" y="8" width="304" height="184" fill="none" stroke="#ddd9cf" stroke-width="1" rx="6"/>
+  <text x="160" y="26" font-size="8" fill="#bbb" text-anchor="middle" font-family="'Courier New', monospace" letter-spacing="2">MEME SYMBOL CLUSTER — EDUCATIONAL REFERENCE</text>
+  <line x1="24" y1="32" x2="296" y2="32" stroke="#e5e1d8" stroke-width="0.5"/>
+  <rect x="32" y="46" width="104" height="88" rx="6" fill="#fff" stroke="#e0dcd4" stroke-width="1"/>
+  <text x="84" y="68" font-size="9" fill="#888" text-anchor="middle" font-family="'Courier New', monospace">HAWAIIAN SHIRT</text>
+  <rect x="46" y="78" width="76" height="44" rx="3" fill="#f0e8d0" stroke="#d4c8a0" stroke-width="1"/>
+  <text x="84" y="104" font-size="22" text-anchor="middle">🌺</text>
+  <text x="84" y="124" font-size="8" fill="#aaa" text-anchor="middle" font-style="italic">Identity signal</text>
+  <rect x="182" y="46" width="104" height="88" rx="6" fill="#fff" stroke="#e0dcd4" stroke-width="1"/>
+  <text x="234" y="68" font-size="9" fill="#888" text-anchor="middle" font-family="'Courier New', monospace">IGLOO REFERENCE</text>
+  <polygon points="234,78 200,116 268,116" fill="none" stroke="#8ab4cc" stroke-width="1.5"/>
+  <rect x="218" y="100" width="32" height="16" rx="8" fill="none" stroke="#8ab4cc" stroke-width="1.5"/>
+  <text x="234" y="124" font-size="8" fill="#aaa" text-anchor="middle" font-style="italic">Coded reference</text>
+  <text x="160" y="155" font-size="8.5" fill="#888" text-anchor="middle">Both symbols exploit surface absurdity to evade content moderation</text>
+  <text x="160" y="169" font-size="8.5" fill="#888" text-anchor="middle">while signaling anti-government extremist affiliation.</text>
+  <text x="160" y="187" font-size="7.5" fill="#bbb" text-anchor="middle" font-family="'Courier New', monospace">RSR INDEX · Analytical Reference Only · Not Propaganda</text>
+</svg>

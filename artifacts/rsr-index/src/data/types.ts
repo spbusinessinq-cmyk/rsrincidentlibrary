@@ -81,13 +81,12 @@ export interface GroupEntry {
 }
 
 export interface SymbolImageData {
-  status?: 'approved' | 'pending' | 'withheld';
-  imageUrl?: string;
-  caption?: string;
-  credit?: string;
-  license?: string;
-  sourceUrl?: string;
-  sensitivityLevel?: 'LOW' | 'MEDIUM' | 'HIGH';
+  imageUrl: string;
+  caption: string;
+  credit: string;
+  license: string;
+  sourceUrl: string;
+  sensitivityLevel: 'LOW' | 'MEDIUM' | 'HIGH';
 }
 
 export interface SymbolEntry {
@@ -106,6 +105,7 @@ export interface SymbolEntry {
   extremistMisuse: string;
   commonEnvironments?: string[];
   cautionNote?: string;
+  imageStatus: 'approved' | 'needs-license-review';
   imageData?: SymbolImageData;
   tags: string[];
   sourceCount: number;

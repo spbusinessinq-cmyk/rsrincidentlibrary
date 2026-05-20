@@ -36,14 +36,7 @@ export function SymbolDetail() {
   }
 
   const img = symbol.imageData;
-  const hasValidImage = !!(
-    img &&
-    img.status === 'approved' &&
-    img.imageUrl &&
-    img.credit &&
-    img.license &&
-    img.sourceUrl
-  );
+  const hasValidImage = symbol.imageStatus === 'approved' && !!(img?.imageUrl);
 
   return (
     <Layout>

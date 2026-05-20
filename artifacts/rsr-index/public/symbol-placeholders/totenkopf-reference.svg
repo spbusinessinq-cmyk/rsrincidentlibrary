@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-family="Georgia, serif">
+  <rect width="320" height="200" fill="#f9f8f5" rx="8"/>
+  <rect x="8" y="8" width="304" height="184" fill="none" stroke="#ddd9cf" stroke-width="1" rx="6"/>
+  <text x="160" y="26" font-size="8" fill="#bbb" text-anchor="middle" font-family="'Courier New', monospace" letter-spacing="2">HISTORICAL SYMBOL — EDUCATIONAL SCHEMATIC</text>
+  <line x1="24" y1="32" x2="296" y2="32" stroke="#e5e1d8" stroke-width="0.5"/>
+  <ellipse cx="160" cy="90" rx="36" ry="40" fill="none" stroke="#555" stroke-width="2"/>
+  <ellipse cx="148" cy="90" rx="9" ry="10" fill="none" stroke="#555" stroke-width="1.5"/>
+  <ellipse cx="172" cy="90" rx="9" ry="10" fill="none" stroke="#555" stroke-width="1.5"/>
+  <path d="M 148 108 Q 148 116 155 116 L 165 116 Q 172 116 172 108" fill="none" stroke="#555" stroke-width="1.5"/>
+  <line x1="155" y1="116" x2="155" y2="122" stroke="#555" stroke-width="1.5"/>
+  <line x1="160" y1="116" x2="160" y2="122" stroke="#555" stroke-width="1.5"/>
+  <line x1="165" y1="116" x2="165" y2="122" stroke="#555" stroke-width="1.5"/>
+  <rect x="40" y="50" width="68" height="16" rx="3" fill="#fffaf0" stroke="#e5dfc8" stroke-width="1"/>
+  <text x="74" y="61" font-size="7.5" fill="#999" text-anchor="middle" font-family="'Courier New', monospace">SCHEMATIC ONLY</text>
+  <text x="160" y="152" font-size="8.5" fill="#888" text-anchor="middle">SS Totenkopf design distinct from generic skull imagery in fashion</text>
+  <text x="160" y="165" font-size="8.5" fill="#888" text-anchor="middle">and popular culture. Specific design variants require identification.</text>
+  <text x="160" y="184" font-size="7.5" fill="#bbb" text-anchor="middle" font-family="'Courier New', monospace">RSR INDEX · Analytical Reference Only · Not Propaganda</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" font-family="Georgia, serif">
+  <rect width="320" height="180" fill="#f9f8f5" rx="8"/>
+  <rect x="8" y="8" width="304" height="164" fill="none" stroke="#ddd9cf" stroke-width="1" rx="6"/>
+  <text x="160" y="26" font-size="8" fill="#bbb" text-anchor="middle" font-family="'Courier New', monospace" letter-spacing="2">CODED SLOGAN — EDUCATIONAL REFERENCE</text>
+  <line x1="24" y1="32" x2="296" y2="32" stroke="#e5e1d8" stroke-width="0.5"/>
+  <rect x="30" y="48" width="260" height="52" fill="#fff" stroke="#e0dcd4" stroke-width="1" rx="4"/>
+  <text x="40" y="65" font-size="10" fill="#333" font-style="italic">" Surface-level neutral phrasing "</text>
+  <text x="40" y="85" font-size="8.5" fill="#999">→ Encodes extremist ideology beneath apparent neutrality</text>
+  <line x1="30" y1="116" x2="290" y2="116" stroke="#e5e1d8" stroke-width="0.5"/>
+  <text x="160" y="132" font-size="9" fill="#777" text-anchor="middle">Coded slogans use deliberate ambiguity as a rhetorical tool.</text>
+  <text x="160" y="148" font-size="9" fill="#777" text-anchor="middle">Context, pattern of use, and co-occurring signals required.</text>
+  <text x="160" y="166" font-size="7.5" fill="#bbb" text-anchor="middle" font-family="'Courier New', monospace">RSR INDEX · Analytical Reference Only · Not Propaganda</text>
+</svg>

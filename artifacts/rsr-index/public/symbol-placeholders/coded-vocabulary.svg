@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-family="'Courier New', monospace">
+  <rect width="320" height="200" fill="#f9f8f5" rx="8"/>
+  <rect x="8" y="8" width="304" height="184" fill="none" stroke="#ddd9cf" stroke-width="1" rx="6"/>
+  <text x="160" y="26" font-size="8" fill="#bbb" text-anchor="middle" letter-spacing="2">CODED VOCABULARY — EDUCATIONAL REFERENCE</text>
+  <line x1="24" y1="32" x2="296" y2="32" stroke="#e5e1d8" stroke-width="0.5"/>
+  <rect x="20" y="42" width="82" height="22" rx="11" fill="#f0ede6" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="61" y="57" font-size="9" fill="#444" text-anchor="middle">chad / stacy</text>
+  <rect x="116" y="42" width="82" height="22" rx="11" fill="#f0ede6" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="157" y="57" font-size="9" fill="#444" text-anchor="middle">blackpill</text>
+  <rect x="212" y="42" width="82" height="22" rx="11" fill="#f0ede6" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="253" y="57" font-size="9" fill="#444" text-anchor="middle">normie</text>
+  <rect x="20" y="76" width="82" height="22" rx="11" fill="#f0ede6" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="61" y="91" font-size="9" fill="#444" text-anchor="middle">LMS theory</text>
+  <rect x="116" y="76" width="82" height="22" rx="11" fill="#f0ede6" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="157" y="91" font-size="9" fill="#444" text-anchor="middle">gymcel</text>
+  <rect x="212" y="76" width="82" height="22" rx="11" fill="#f0ede6" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="253" y="91" font-size="9" fill="#444" text-anchor="middle">"ER" / "saint"</text>
+  <rect x="68" y="110" width="82" height="22" rx="11" fill="#f0ede6" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="109" y="125" font-size="9" fill="#444" text-anchor="middle">hypergamy</text>
+  <rect x="164" y="110" width="82" height="22" rx="11" fill="#f0ede6" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="205" y="125" font-size="9" fill="#444" text-anchor="middle">redpilled</text>
+  <text x="160" y="155" font-size="8.5" fill="#aaa" text-anchor="middle" font-style="italic">Terms shown for threat-assessment identification only.</text>
+  <text x="160" y="169" font-size="8.5" fill="#aaa" text-anchor="middle" font-style="italic">Each carries specific ideological weight within the community.</text>
+  <text x="160" y="187" font-size="7.5" fill="#bbb" text-anchor="middle">RSR INDEX · Analytical Reference Only · Not Propaganda</text>
+</svg>
