@@ -81,6 +81,7 @@ export interface GroupEntry {
 }
 
 export interface SymbolImageData {
+  status?: 'approved' | 'pending' | 'withheld';
   imageUrl?: string;
   caption?: string;
   credit?: string;

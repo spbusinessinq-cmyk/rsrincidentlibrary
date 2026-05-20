@@ -27,6 +27,7 @@ export const symbols: SymbolEntry[] = [
     extremistMisuse: 'Appears in neo-Nazi and accelerationist contexts globally. Found in materials connected to multiple far-right perpetrators.',
     tags: ['neo-nazism', 'occult', 'visual-symbol', 'white-nationalism', 'tattoo'],
     imageData: {
+      status: 'approved',
       imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Schwarze_Sonne.svg/200px-Schwarze_Sonne.svg.png',
       caption: 'Schwarze Sonne (Black Sun) — the 12-armed radial design used in SS-Wewelsburg Castle, 1930s. Reproduced for research and threat-assessment education only.',
       credit: 'Wikimedia Commons',
@@ -110,6 +111,7 @@ export const symbols: SymbolEntry[] = [
     extremistMisuse: 'Used globally by neo-Nazi and white nationalist groups as an organizational identifier. Appears in tattoos, clothing, and insignia.',
     tags: ['nazi-symbolism', 'runic', 'ss', 'white-nationalism', 'tattoo'],
     imageData: {
+      status: 'approved',
       imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/SS-Insignia.svg/120px-SS-Insignia.svg.png',
       caption: 'SS double-lightning-bolt insignia (Schutzstaffel), Third Reich. Displayed for research and threat-assessment education only.',
       credit: 'Wikimedia Commons',

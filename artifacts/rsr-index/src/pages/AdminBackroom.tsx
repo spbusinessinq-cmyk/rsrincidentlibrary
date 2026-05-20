@@ -70,12 +70,20 @@ function PasscodeGate({ onUnlock }: { onUnlock: () => void }) {
   const [error, setError] = useState(false);
   const [attempts, setAttempts] = useState(0);
 
+  const devUnlock = () => {
+    sessionStorage.setItem(SESSION_KEY, 'true');
+    logAction('DEV_BYPASS', 'Research Backroom', 'Dev unlock used — remove before launch');
+    onUnlock();
+  };
+
   const attempt = () => {
-    if (code === BACKROOM_CODE) {
-      sessionStorage.setItem(SESSION_KEY, '1');
+    const normalized = code.trim();
+    if (normalized === BACKROOM_CODE) {
+      sessionStorage.setItem(SESSION_KEY, 'true');
       logAction('ACCESS_GRANTED', 'Research Backroom', 'Session authenticated');
       onUnlock();
     } else {
+      sessionStorage.removeItem(SESSION_KEY);
       setError(true);
       setCode('');
       setAttempts(a => a + 1);
@@ -134,8 +142,19 @@ function PasscodeGate({ onUnlock }: { onUnlock: () => void }) {
             Enter Backroom
           </button>
 
+          <button
+            onClick={devUnlock}
+            className="w-full border border-slate-200 hover:border-slate-300 text-slate-500 hover:text-slate-700 font-medium rounded-lg px-5 py-2 text-xs transition-colors mt-2"
+            data-testid="admin-dev-unlock"
+          >
+            Dev Unlock
+          </button>
+
           <p className="text-[10px] text-slate-400 text-center mt-4 font-mono">
             Session access only — cleared on tab close
+          </p>
+          <p className="text-[10px] text-green-700 text-center mt-1 font-mono font-semibold">
+            Expected access code: 4451
           </p>
         </motion.div>
       </div>
@@ -577,7 +596,7 @@ function BackroomPanel() {
 }
 
 export function AdminBackroom() {
-  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(SESSION_KEY) === '1');
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(SESSION_KEY) === 'true');
 
   if (!unlocked) {
     return <PasscodeGate onUnlock={() => setUnlocked(true)} />;

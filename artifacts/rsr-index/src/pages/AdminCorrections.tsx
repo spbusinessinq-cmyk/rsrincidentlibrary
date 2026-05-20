@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { Layout } from '@/components/shared/Layout';
 import { Lock, ShieldAlert, Check, Archive, Trash2, Download, RefreshCw, Filter, AlertTriangle } from 'lucide-react';
 
-const PASSCODE = 'RSR-INDEX';
-const SESSION_KEY = 'rsr_admin_unlocked';
+const PASSCODE = '4451';
+const SESSION_KEY = 'rsr_backroom_unlocked';
 const STORAGE_KEY = 'rsr_corrections';
 
 type CorrectionStatus = 'new' | 'reviewed' | 'archived';
@@ -41,11 +41,18 @@ function PasscodeGate({ onUnlock }: { onUnlock: () => void }) {
   const [code, setCode] = useState('');
   const [error, setError] = useState(false);
 
+  const devUnlock = () => {
+    sessionStorage.setItem(SESSION_KEY, 'true');
+    onUnlock();
+  };
+
   const attempt = () => {
-    if (code === PASSCODE) {
-      sessionStorage.setItem(SESSION_KEY, '1');
+    const normalized = code.trim();
+    if (normalized === PASSCODE) {
+      sessionStorage.setItem(SESSION_KEY, 'true');
       onUnlock();
     } else {
+      sessionStorage.removeItem(SESSION_KEY);
       setError(true);
       setCode('');
     }
@@ -98,6 +105,17 @@ function PasscodeGate({ onUnlock }: { onUnlock: () => void }) {
           >
             Enter Backroom
           </button>
+
+          <button
+            onClick={devUnlock}
+            className="w-full border border-slate-200 hover:border-slate-300 text-slate-500 hover:text-slate-700 font-medium rounded-lg px-5 py-2 text-xs transition-colors mt-2"
+          >
+            Dev Unlock
+          </button>
+
+          <p className="text-[10px] text-green-700 text-center mt-3 font-mono font-semibold">
+            Expected access code: 4451
+          </p>
         </motion.div>
       </div>
     </Layout>
@@ -360,7 +378,7 @@ function AdminPanel() {
 }
 
 export function AdminCorrections() {
-  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(SESSION_KEY) === '1');
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(SESSION_KEY) === 'true');
 
   if (!unlocked) {
     return <PasscodeGate onUnlock={() => setUnlocked(true)} />;
