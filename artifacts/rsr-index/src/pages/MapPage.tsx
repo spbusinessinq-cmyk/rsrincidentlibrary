@@ -119,8 +119,8 @@ export function MapPage() {
         </h2>
         <div className="space-y-3">
           {filtered.map(inc => (
-            <Link key={inc.id} href="/incidents">
-              <div className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer">
+            <Link key={inc.id} href={`/incidents/${inc.id}`}>
+              <div className="bg-white border border-slate-200 rounded-xl p-4 hover:border-green-300 hover:shadow-sm transition-all cursor-pointer">
                 <div className="flex flex-col sm:flex-row sm:items-start gap-3">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2 flex-wrap">

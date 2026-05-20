@@ -57,10 +57,11 @@ export function SearchModal({ open, onClose }: Props) {
 
   const getHref = (type: string, id: string) => {
     if (type === 'case-file') return `/case-files/${id}`;
-    if (type === 'incident') return `/incidents`;
-    if (type === 'ideology') return `/ideologies`;
-    if (type === 'group') return `/dossiers`;
-    if (type === 'symbol') return `/symbols`;
+    if (type === 'incident') return `/incidents/${id}`;
+    if (type === 'ideology') return `/entry/${id}`;
+    if (type === 'group') return `/dossiers/${id}`;
+    if (type === 'symbol') return `/symbols/${id}`;
+    if (type === 'internet-culture') return `/entry/${id}`;
     return `/entry/${id}`;
   };
 

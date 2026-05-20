@@ -1,0 +1,149 @@
+FINAL FINAL QA PASS — RSR INDEX
+
+Fix only what is still broken. Keep scope tight.
+
+1. MAP FIX
+The map is still repeating horizontally / infinitely zoomed out.
+Fix Leaflet settings:
+- set maxBounds to world bounds: [[-85, -180], [85, 180]]
+- set maxBoundsViscosity: 1.0
+- set minZoom so world fits once, not repeated
+- set worldCopyJump: false
+- set noWrap: true on tileLayer
+- use maxZoom 12
+- default center: [39, -98]
+- default zoom: 3 for U.S.-focused view
+- make map height 520px desktop / 360px mobile
+- no gray empty bands
+- no repeating world copies
+
+2. KEEP CURRENT READABLE ZOOM
+The current zoom/readability shown in screenshots is correct.
+Do NOT shrink the site again.
+Keep:
+- 17px base font
+- readable card text
+- large article layout
+- 1200px content max width
+- 900px article max width
+
+3. FREE / LEGAL IMAGE ONLY SYSTEM
+Images must only render if free/legal.
+
+Allowed:
+- Wikimedia Commons with license
+- public domain government photos
+- official government/public-domain images
+- original uploaded images
+- CC BY / CC BY-SA / public domain / government work
+
+Required fields:
+- imageUrl
+- caption
+- credit
+- license
+- sourceUrl
+
+If any field is missing:
+show “Image withheld pending license review.”
+
+Add a visible image policy note:
+“RSR INDEX only displays images with verified free-use licensing, public-domain status, government-source attribution, or documented permission.”
+
+Do not use:
+- copyrighted news images
+- random Google images
+- attacker glamour photos
+- manifesto covers
+- propaganda graphics as decoration
+
+4. SYMBOL IMAGES
+Add controlled symbol thumbnails only where legal/free image data exists.
+Keep them small, boxed, contextual, not decorative.
+Every symbol image must show credit/license/source.
+
+5. CORRECTIONS BACKROOM
+Create frontend-only correction admin.
+
+Routes:
+- /corrections
+- /admin/corrections
+
+Correction form saves to localStorage:
+{
+ id,
+ entryTitle,
+ correctionType,
+ explanation,
+ sourceLink,
+ name,
+ email,
+ urgency,
+ status: "new",
+ submittedAt
+}
+
+Admin gate:
+- passcode: RSR-INDEX
+- store unlock in sessionStorage only
+- label clearly: “Prototype local admin only — not real security.”
+
+Admin page features:
+- list submissions
+- filter new / reviewed / archived
+- mark reviewed
+- archive
+- delete
+- export JSON
+- clear all with confirmation
+
+6. EVERYTHING CLICKABLE QA
+Verify all cards click:
+- Symbol cards
+- Group dossier cards
+- Incident cards
+- Source cards
+- Document Room cards
+- Research Annex cards
+- Case files
+- Platform cards
+- Search results
+
+No dead cards.
+
+7. SOURCE / COURT RECORD QA
+If a court record exists, user must be able to open its source detail page.
+Each source detail page needs:
+- title
+- publisher
+- court/case metadata if available
+- summary
+- key findings
+- citation
+- original source link
+- PDF/embed slot if pdfUrl exists
+
+Do not fake PDFs. If pdfUrl is empty, show:
+“Document viewer unavailable until a verified public PDF URL is attached.”
+
+8. FINAL VISUAL QA
+- Main site light academic style
+- No black cards outside Research Annex
+- Symbol Index light
+- Platform Watch light
+- Source Vault light
+- Search readable
+- Detail pages readable
+- Header not cramped
+- Footer includes Document Room and Research Backroom
+
+9. SAFETY LINE
+Add this to footer and methodology:
+“RSR INDEX documents public-source information for research, prevention, and accountability. It does not publish private addresses, doxxing material, tactical instructions, or propaganda for recruitment.”
+
+10. BUILD CHECK
+Run:
+npm run build
+npm run typecheck
+
+Fix all errors before final response.

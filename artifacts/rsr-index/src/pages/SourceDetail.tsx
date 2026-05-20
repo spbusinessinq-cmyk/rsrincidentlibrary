@@ -147,14 +147,23 @@ export function SourceDetail() {
         )}
 
         {/* PDF viewer */}
-        {src.pdfUrl && (
-          <div className="mb-6">
-            <h2 className="text-xs font-semibold text-slate-500 font-mono uppercase tracking-widest mb-3">Document Viewer</h2>
+        <div className="mb-6">
+          <h2 className="text-xs font-semibold text-slate-500 font-mono uppercase tracking-widest mb-3">Document Viewer</h2>
+          {src.pdfUrl ? (
             <div className="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
               <iframe src={src.pdfUrl} title={src.title} className="w-full h-96" loading="lazy" />
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center">
+              <FileText className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+              <p className="font-medium text-slate-500 mb-1">Document viewer unavailable</p>
+              <p className="text-sm text-slate-400 leading-relaxed max-w-sm mx-auto">
+                A verified public PDF URL has not been attached to this record.
+                Use the source link below to access the original document directly.
+              </p>
+            </div>
+          )}
+        </div>
 
         {/* Citation */}
         {src.citation && (

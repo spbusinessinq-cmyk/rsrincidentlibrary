@@ -1,4 +1,5 @@
 import { useState, useMemo, lazy, Suspense } from 'react';
+import { Link } from 'wouter';
 import { AlertTriangle, Eye, EyeOff, Filter, MapPin } from 'lucide-react';
 import { Layout } from '@/components/shared/Layout';
 import { PageHeader } from '@/components/shared/PageHeader';
@@ -152,49 +153,50 @@ export function IncidentIntelligence() {
         <h2 className="text-lg font-bold text-slate-900 mb-4">Incident Records</h2>
         <div className="space-y-3">
           {filtered.map(inc => (
-            <div
-              key={inc.id}
-              className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-colors"
-              data-testid={`incident-row-${inc.id}`}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap mb-1.5">
-                    <ClassificationBadge classification={inc.classification} />
-                    <span className="text-xs text-slate-500 font-mono">{inc.type.replace(/_/g, ' ')}</span>
-                    <span className="text-xs text-slate-400">{inc.date}</span>
+            <Link key={inc.id} href={`/incidents/${inc.id}`}>
+              <div
+                className="bg-white border border-slate-200 rounded-xl p-4 hover:border-green-300 hover:shadow-sm transition-all cursor-pointer"
+                data-testid={`incident-row-${inc.id}`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap mb-1.5">
+                      <ClassificationBadge classification={inc.classification} />
+                      <span className="text-xs text-slate-500 font-mono">{inc.type.replace(/_/g, ' ')}</span>
+                      <span className="text-xs text-slate-400">{inc.date}</span>
+                    </div>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-1 group-hover:text-green-800">
+                      {victimMode ? `[Incident] ${inc.location.city}, ${inc.location.country}` : inc.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      {victimMode ? inc.victimCenteredNote : inc.summary}
+                    </p>
                   </div>
-                  <h3 className="text-sm font-semibold text-slate-900 mb-1">
-                    {victimMode ? `[Incident] ${inc.location.city}, ${inc.location.country}` : inc.title}
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    {victimMode ? inc.victimCenteredNote : inc.summary}
-                  </p>
+                  <div className="shrink-0 text-right">
+                    <div className="text-base font-bold text-red-700 tabular-nums">{inc.casualties.killed}</div>
+                    <div className="text-[10px] text-slate-400 font-mono">killed</div>
+                    <div className="text-base font-bold text-amber-700 tabular-nums mt-1">{inc.casualties.injured}</div>
+                    <div className="text-[10px] text-slate-400 font-mono">injured</div>
+                  </div>
                 </div>
-                <div className="shrink-0 text-right">
-                  <div className="text-base font-bold text-red-700 tabular-nums">{inc.casualties.killed}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">killed</div>
-                  <div className="text-base font-bold text-amber-700 tabular-nums mt-1">{inc.casualties.injured}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">injured</div>
+                <div className="mt-3 pt-2 border-t border-slate-100 flex items-center gap-3">
+                  <ConfidenceScore score={inc.confidenceScore} />
+                  <span className="text-xs text-slate-400 font-mono">{inc.sourceCount} sources</span>
                 </div>
+                {!victimMode && inc.institutionalFailures.length > 0 && (
+                  <div className="mt-2">
+                    <p className="text-[10px] text-slate-400 font-mono mb-1">Documented institutional failures:</p>
+                    <ul className="space-y-0.5">
+                      {inc.institutionalFailures.slice(0, 2).map((f, i) => (
+                        <li key={i} className="text-xs text-slate-500 flex items-start gap-1.5">
+                          <span className="text-red-500 mt-0.5 shrink-0">—</span> {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
-              <div className="mt-3 pt-2 border-t border-slate-100 flex items-center gap-3">
-                <ConfidenceScore score={inc.confidenceScore} />
-                <span className="text-xs text-slate-400 font-mono">{inc.sourceCount} sources</span>
-              </div>
-              {!victimMode && inc.institutionalFailures.length > 0 && (
-                <div className="mt-2">
-                  <p className="text-[10px] text-slate-400 font-mono mb-1">Documented institutional failures:</p>
-                  <ul className="space-y-0.5">
-                    {inc.institutionalFailures.slice(0, 2).map((f, i) => (
-                      <li key={i} className="text-xs text-slate-500 flex items-start gap-1.5">
-                        <span className="text-red-500 mt-0.5 shrink-0">—</span> {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+            </Link>
           ))}
         </div>
       </div>

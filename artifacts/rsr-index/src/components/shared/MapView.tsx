@@ -21,7 +21,7 @@ const TYPE_COLORS: Record<string, string> = {
   IDEOLOGICAL_VIOLENCE: '#ef4444',
 };
 
-export function MapView({ incidents, victimCentered, victimMode, height = '420px' }: Props) {
+export function MapView({ incidents, victimCentered, victimMode, height = '520px' }: Props) {
   const isVictimCentered = victimCentered ?? victimMode ?? false;
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<ReturnType<typeof import('leaflet').map> | null>(null);
@@ -33,25 +33,35 @@ export function MapView({ incidents, victimCentered, victimMode, height = '420px
     const init = async () => {
       L = (await import('leaflet')).default;
 
-      // Fix default icon
+      // Fix default icon paths
       delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
       L.Icon.Default.mergeOptions({ iconRetinaUrl: '', iconUrl: '', shadowUrl: '' });
 
       if (!containerRef.current || !mounted) return;
 
+      const worldBounds = L.latLngBounds(
+        L.latLng(-85, -180),
+        L.latLng(85, 180)
+      );
+
       const map = L.map(containerRef.current, {
-        center: [30, 0],
-        zoom: 2,
+        center: [39, -98],
+        zoom: 3,
+        minZoom: 2,
+        maxZoom: 12,
         zoomControl: true,
         scrollWheelZoom: true,
+        worldCopyJump: false,
+        maxBounds: worldBounds,
+        maxBoundsViscosity: 1.0,
       });
       mapRef.current = map;
 
-      // Light tile provider
       L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
         subdomains: 'abcd',
-        maxZoom: 19,
+        maxZoom: 12,
+        noWrap: true,
       }).addTo(map);
 
       incidents.forEach(inc => {
@@ -64,25 +74,25 @@ export function MapView({ incidents, victimCentered, victimMode, height = '420px
           weight: 2,
         });
 
-        const baseStyle = 'font-family:system-ui,sans-serif;font-size:12px;min-width:240px;';
+        const baseStyle = 'font-family:system-ui,sans-serif;font-size:12px;min-width:220px;max-width:300px;';
 
         const popupContent = isVictimCentered
           ? `<div style="${baseStyle}padding:12px;">
               <div style="font-size:9px;letter-spacing:2px;color:#15803d;font-weight:700;margin-bottom:6px;text-transform:uppercase;">Victim-Centered View</div>
-              <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#0f172a;">${inc.location.city}, ${inc.location.country}</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#0f172a;">${inc.location.city}${inc.location.state ? ', ' + inc.location.state : ''}, ${inc.location.country}</div>
               <div style="color:#64748b;margin-bottom:8px;font-size:11px;">${inc.date}</div>
               <div style="color:#dc2626;margin-bottom:8px;font-weight:600;">${inc.casualties.killed} killed &bull; ${inc.casualties.injured} injured</div>
               <div style="color:#475569;font-size:11px;line-height:1.6;">${inc.victimCenteredNote}</div>
             </div>`
           : `<div style="${baseStyle}padding:12px;">
               <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#0f172a;">${inc.title}</div>
-              <div style="color:#64748b;margin-bottom:6px;font-size:11px;">${inc.date} &mdash; ${inc.location.city}, ${inc.location.country}</div>
+              <div style="color:#64748b;margin-bottom:6px;font-size:11px;">${inc.date} &mdash; ${inc.location.city}${inc.location.state ? ', ' + inc.location.state : ''}</div>
               <div style="color:#dc2626;margin-bottom:8px;font-weight:600;">${inc.casualties.killed} killed &bull; ${inc.casualties.injured} injured</div>
-              <div style="color:#475569;font-size:11px;margin-bottom:4px;"><strong>Motive:</strong> ${inc.motive}</div>
-              <div style="font-size:11px;color:#64748b;line-height:1.5;">${inc.summary.substring(0, 160)}...</div>
+              <div style="color:#475569;font-size:11px;margin-bottom:4px;"><strong>Ideology:</strong> ${inc.ideology}</div>
+              <div style="font-size:11px;color:#64748b;line-height:1.5;">${inc.summary.substring(0, 180)}...</div>
             </div>`;
 
-        marker.bindPopup(popupContent, { maxWidth: 300 });
+        marker.bindPopup(popupContent, { maxWidth: 320 });
         marker.addTo(map);
       });
     };

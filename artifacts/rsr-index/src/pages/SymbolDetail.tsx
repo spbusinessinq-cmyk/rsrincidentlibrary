@@ -59,6 +59,13 @@ export function SymbolDetail() {
         <h1 className="text-3xl font-bold text-slate-900 mb-4 leading-tight">{symbol.title}</h1>
         <p className="text-lg text-slate-600 leading-relaxed mb-8">{symbol.summary}</p>
 
+        {/* Image policy note */}
+        <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 mb-4">
+          <span className="text-[10px] font-mono text-slate-400 leading-relaxed">
+            RSR INDEX only displays images with verified free-use licensing, public-domain status, government-source attribution, or documented permission.
+          </span>
+        </div>
+
         {/* Controlled image display */}
         <div className="mb-8">
           {hasValidImage ? (

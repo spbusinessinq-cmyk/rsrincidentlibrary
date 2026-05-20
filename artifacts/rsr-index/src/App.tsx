@@ -29,6 +29,8 @@ import { SymbolDetail } from "@/pages/SymbolDetail";
 import { DossierDetail } from "@/pages/DossierDetail";
 import { SourceDetail } from "@/pages/SourceDetail";
 import { DocumentRoom } from "@/pages/DocumentRoom";
+import { IncidentDetail } from "@/pages/IncidentDetail";
+import { PlatformDetail } from "@/pages/PlatformDetail";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +40,7 @@ function Router() {
       {/* Primary routes */}
       <Route path="/" component={HomePage} />
       <Route path="/library" component={Library} />
+      <Route path="/incidents/:id" component={IncidentDetail} />
       <Route path="/incidents" component={IncidentIntelligence} />
       <Route path="/ideologies" component={IdeologyArchive} />
       <Route path="/dossiers" component={GroupDossiers} />
@@ -48,6 +51,7 @@ function Router() {
       <Route path="/symbols/:id" component={SymbolDetail} />
       <Route path="/symbols" component={SymbolIndex} />
       <Route path="/timeline" component={Timeline} />
+      <Route path="/platforms/:id" component={PlatformDetail} />
       <Route path="/platform-watch" component={PlatformWatch} />
       <Route path="/case-files/:id" component={CaseFileDetail} />
       <Route path="/case-files" component={CaseFiles} />
