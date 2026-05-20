@@ -1,5 +1,5 @@
 import { useRoute, Link } from 'wouter';
-import { Hash, ArrowLeft, ChevronRight, AlertTriangle, FileText } from 'lucide-react';
+import { Hash, ArrowLeft, ChevronRight, AlertTriangle, FileText, BookOpen, ExternalLink } from 'lucide-react';
 import { Layout } from '@/components/shared/Layout';
 import { ClassificationBadge } from '@/components/shared/ClassificationBadge';
 import { VerificationBadge } from '@/components/shared/VerificationBadge';
@@ -90,15 +90,24 @@ export function SymbolDetail() {
               </p>
             </div>
           ) : (
-            <div className="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-8 text-center">
-              <div className="w-14 h-14 rounded-xl bg-slate-200 mx-auto mb-3 flex items-center justify-center">
-                <Hash className="w-7 h-7 text-slate-400" />
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-start gap-4">
+              <div className="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <BookOpen className="w-5 h-5 text-slate-400" />
               </div>
-              <p className="font-medium text-slate-600 mb-1">Image withheld pending license review</p>
-              <p className="text-sm text-slate-400 leading-relaxed max-w-sm mx-auto">
-                RSR INDEX displays symbol images only when a valid license, credit, and source URL are on file.
-                This entry is awaiting image rights verification.
-              </p>
+              <div>
+                <p className="font-medium text-slate-700 mb-1">Visual reference pending review</p>
+                <p className="text-sm text-slate-500 leading-relaxed mb-3">
+                  RSR INDEX only displays images with a verified free-use license, public-domain status,
+                  or documented government-source attribution. A licensed visual reference for this entry
+                  has not yet been cleared for display.
+                </p>
+                <Link href="/image-ethics">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-700 underline underline-offset-2 cursor-pointer transition-colors">
+                    <ExternalLink className="w-3 h-3" />
+                    RSR INDEX image policy
+                  </span>
+                </Link>
+              </div>
             </div>
           )}
         </div>

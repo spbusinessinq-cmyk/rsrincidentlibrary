@@ -8,7 +8,7 @@ import {
   ChevronRight, Clock, Eye
 } from 'lucide-react';
 
-const PASSCODE = '4451[;EAERE';
+const BACKROOM_CODE = '4451';
 const SESSION_KEY = 'rsr_backroom_unlocked';
 const CORRECTIONS_KEY = 'rsr_corrections';
 const AUDIT_LOG_KEY = 'rsr_audit_log';
@@ -71,7 +71,7 @@ function PasscodeGate({ onUnlock }: { onUnlock: () => void }) {
   const [attempts, setAttempts] = useState(0);
 
   const attempt = () => {
-    if (code === PASSCODE) {
+    if (code === BACKROOM_CODE) {
       sessionStorage.setItem(SESSION_KEY, '1');
       logAction('ACCESS_GRANTED', 'Research Backroom', 'Session authenticated');
       onUnlock();
