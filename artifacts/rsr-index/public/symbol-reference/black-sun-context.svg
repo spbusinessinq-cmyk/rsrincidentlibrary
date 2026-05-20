@@ -1,48 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
-  <rect width="400" height="320" fill="#f8fafc"/>
-  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
-  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380">
+  <rect width="500" height="380" fill="#111827"/>
+  <!-- grid -->
+  <g stroke="#1b2332" stroke-width="0.5">
+    <line x1="50" y1="30" x2="50" y2="330"/><line x1="100" y1="30" x2="100" y2="330"/>
+    <line x1="150" y1="30" x2="150" y2="330"/><line x1="200" y1="30" x2="200" y2="330"/>
+    <line x1="250" y1="30" x2="250" y2="330"/><line x1="300" y1="30" x2="300" y2="330"/>
+    <line x1="350" y1="30" x2="350" y2="330"/><line x1="400" y1="30" x2="400" y2="330"/>
+    <line x1="450" y1="30" x2="450" y2="330"/>
+    <line x1="0" y1="80" x2="500" y2="80"/><line x1="0" y1="130" x2="500" y2="130"/>
+    <line x1="0" y1="180" x2="500" y2="180"/><line x1="0" y1="230" x2="500" y2="230"/>
+    <line x1="0" y1="280" x2="500" y2="280"/>
+  </g>
+  <!-- tick marks top -->
+  <g stroke="#2d3e52" stroke-width="1">
+    <line x1="50" y1="30" x2="50" y2="36"/><line x1="100" y1="30" x2="100" y2="36"/>
+    <line x1="150" y1="30" x2="150" y2="36"/><line x1="200" y1="30" x2="200" y2="36"/>
+    <line x1="250" y1="30" x2="250" y2="36"/><line x1="300" y1="30" x2="300" y2="36"/>
+    <line x1="350" y1="30" x2="350" y2="36"/><line x1="400" y1="30" x2="400" y2="36"/>
+    <line x1="450" y1="30" x2="450" y2="36"/>
+  </g>
+  <!-- tick marks bottom -->
+  <g stroke="#2d3e52" stroke-width="1">
+    <line x1="50" y1="330" x2="50" y2="324"/><line x1="100" y1="330" x2="100" y2="324"/>
+    <line x1="150" y1="330" x2="150" y2="324"/><line x1="200" y1="330" x2="200" y2="324"/>
+    <line x1="250" y1="330" x2="250" y2="324"/><line x1="300" y1="330" x2="300" y2="324"/>
+    <line x1="350" y1="330" x2="350" y2="324"/><line x1="400" y1="330" x2="400" y2="324"/>
+    <line x1="450" y1="330" x2="450" y2="324"/>
+  </g>
+  <!-- header -->
+  <rect width="500" height="30" fill="#0d1420"/>
+  <line x1="0" y1="30" x2="500" y2="30" stroke="#2d3e52" stroke-width="0.8"/>
+  <text x="14" y="20" font-family="monospace" font-size="10" fill="#4a6480" letter-spacing="1.5">RSR INDEX  VISUAL REFERENCE</text>
+  <text x="486" y="20" font-family="monospace" font-size="9" fill="#2d3e52" text-anchor="end">SYM-BLACK-SUN</text>
 
-  <!-- 12-armed radial wheel -->
-  <g transform="translate(200,168)">
-    <!-- outer ring -->
-    <circle cx="0" cy="0" r="90" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
-    <!-- inner ring -->
-    <circle cx="0" cy="0" r="28" stroke="#94a3b8" stroke-width="1.5" fill="#f1f5f9"/>
-    <!-- 12 spokes with kite ends -->
-    <g stroke="#64748b" stroke-width="1.5">
-      <line x1="0" y1="-28" x2="0" y2="-90"/>
-      <line x1="0" y1="28" x2="0" y2="90"/>
-      <line x1="-28" y1="0" x2="-90" y2="0"/>
-      <line x1="28" y1="0" x2="90" y2="0"/>
-      <line x1="-19.8" y1="-19.8" x2="-63.6" y2="-63.6"/>
-      <line x1="19.8" y1="19.8" x2="63.6" y2="63.6"/>
-      <line x1="19.8" y1="-19.8" x2="63.6" y2="-63.6"/>
-      <line x1="-19.8" y1="19.8" x2="-63.6" y2="63.6"/>
-      <line x1="-26.8" y1="-7.2" x2="-85.7" y2="-23"/>
-      <line x1="26.8" y1="7.2" x2="85.7" y2="23"/>
-      <line x1="7.2" y1="-26.8" x2="23" y2="-85.7"/>
-      <line x1="-7.2" y1="26.8" x2="-23" y2="85.7"/>
+  <!-- center crosshair -->
+  <line x1="244" y1="180" x2="256" y2="180" stroke="#2e4a62" stroke-width="0.8"/>
+  <line x1="250" y1="174" x2="250" y2="186" stroke="#2e4a62" stroke-width="0.8"/>
+
+  <!-- 12-armed radial wheel (large) -->
+  <g transform="translate(250,180)">
+    <circle cx="0" cy="0" r="108" stroke="#9caabb" stroke-width="1.5" fill="none"/>
+    <circle cx="0" cy="0" r="30" stroke="#9caabb" stroke-width="1.5" fill="#1a2338"/>
+    <!-- 12 spokes -->
+    <g stroke="#9caabb" stroke-width="1.5">
+      <line x1="0" y1="-30" x2="0" y2="-108"/>
+      <line x1="0" y1="30" x2="0" y2="108"/>
+      <line x1="-30" y1="0" x2="-108" y2="0"/>
+      <line x1="30" y1="0" x2="108" y2="0"/>
+      <line x1="-21.2" y1="-21.2" x2="-76.4" y2="-76.4"/>
+      <line x1="21.2" y1="21.2" x2="76.4" y2="76.4"/>
+      <line x1="21.2" y1="-21.2" x2="76.4" y2="-76.4"/>
+      <line x1="-21.2" y1="21.2" x2="-76.4" y2="76.4"/>
+      <line x1="-28.6" y1="-7.6" x2="-103.2" y2="-27.6"/>
+      <line x1="28.6" y1="7.6" x2="103.2" y2="27.6"/>
+      <line x1="7.6" y1="-28.6" x2="27.6" y2="-103.2"/>
+      <line x1="-7.6" y1="28.6" x2="-27.6" y2="103.2"/>
     </g>
-    <!-- kite tips at ends of each arm -->
-    <g fill="#cbd5e1" stroke="#94a3b8" stroke-width="1">
-      <polygon points="0,-80 -7,-90 0,-100 7,-90"/>
-      <polygon points="0,80 -7,90 0,100 7,90"/>
-      <polygon points="-80,0 -90,-7 -100,0 -90,7"/>
-      <polygon points="80,0 90,-7 100,0 90,7"/>
-      <polygon points="-56.6,-56.6 -63.6,-65 -70.7,-56.6 -63.6,-49"/>
-      <polygon points="56.6,56.6 63.6,65 70.7,56.6 63.6,49"/>
-      <polygon points="56.6,-56.6 63.6,-65 70.7,-56.6 63.6,-49"/>
-      <polygon points="-56.6,56.6 -63.6,65 -70.7,56.6 -63.6,49"/>
+    <!-- kite tips -->
+    <g fill="#6d8299" stroke="#9caabb" stroke-width="1">
+      <polygon points="0,-96 -7,-108 0,-120 7,-108"/>
+      <polygon points="0,96 -7,108 0,120 7,108"/>
+      <polygon points="-96,0 -108,-7 -120,0 -108,7"/>
+      <polygon points="96,0 108,-7 120,0 108,7"/>
+      <polygon points="-67.9,-67.9 -76.4,-76.4 -67.9,-84.9 -59.4,-76.4"/>
+      <polygon points="67.9,67.9 76.4,76.4 67.9,84.9 59.4,76.4"/>
+      <polygon points="67.9,-67.9 76.4,-76.4 67.9,-84.9 59.4,-76.4"/>
+      <polygon points="-67.9,67.9 -76.4,76.4 -67.9,84.9 -59.4,76.4"/>
     </g>
   </g>
 
-  <!-- annotation line -->
-  <line x1="308" y1="168" x2="340" y2="148" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
-  <text x="342" y="146" font-family="monospace" font-size="8" fill="#94a3b8">12 arms</text>
-  <line x1="228" y1="140" x2="340" y2="115" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
-  <text x="310" y="113" font-family="monospace" font-size="8" fill="#94a3b8">radial design</text>
+  <!-- annotation lines -->
+  <line x1="358" y1="180" x2="400" y2="155" stroke="#2e4a62" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <line x1="400" y1="155" x2="420" y2="155" stroke="#2e4a62" stroke-width="0.8"/>
+  <line x1="250" y1="72" x2="250" y2="52" stroke="#2e4a62" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <line x1="230" y1="52" x2="270" y2="52" stroke="#2e4a62" stroke-width="0.8"/>
 
-  <line x1="40" y1="292" x2="360" y2="292" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="200" y="307" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+  <!-- classification strip -->
+  <rect y="330" width="500" height="50" fill="#0d1420"/>
+  <line x1="0" y1="330" x2="500" y2="330" stroke="#2d3e52" stroke-width="0.8"/>
+  <line x1="167" y1="330" x2="167" y2="380" stroke="#1e2d40" stroke-width="0.8"/>
+  <line x1="334" y1="330" x2="334" y2="380" stroke="#1e2d40" stroke-width="0.8"/>
+  <text x="14" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">SYMBOL TYPE</text>
+  <text x="14" y="364" font-family="monospace" font-size="10" fill="#7a9ab8">VISUAL SYMBOL</text>
+  <text x="181" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">MISUSE CONTEXT</text>
+  <text x="181" y="364" font-family="monospace" font-size="10" fill="#7a9ab8">NEO-NAZI IDENTITY</text>
+  <text x="348" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">WATCHLIST STATUS</text>
+  <text x="348" y="364" font-family="monospace" font-size="10" fill="#c47a4a">EXTREMIST</text>
 </svg>

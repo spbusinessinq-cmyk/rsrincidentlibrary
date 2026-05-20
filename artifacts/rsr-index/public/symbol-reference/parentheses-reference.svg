@@ -1,28 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
-  <rect width="400" height="320" fill="#f8fafc"/>
-  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
-  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380">
+  <rect width="500" height="380" fill="#111827"/>
+  <g stroke="#1b2332" stroke-width="0.5">
+    <line x1="50" y1="30" x2="50" y2="330"/><line x1="100" y1="30" x2="100" y2="330"/>
+    <line x1="150" y1="30" x2="150" y2="330"/><line x1="200" y1="30" x2="200" y2="330"/>
+    <line x1="250" y1="30" x2="250" y2="330"/><line x1="300" y1="30" x2="300" y2="330"/>
+    <line x1="350" y1="30" x2="350" y2="330"/><line x1="400" y1="30" x2="400" y2="330"/>
+    <line x1="450" y1="30" x2="450" y2="330"/>
+    <line x1="0" y1="80" x2="500" y2="80"/><line x1="0" y1="130" x2="500" y2="130"/>
+    <line x1="0" y1="180" x2="500" y2="180"/><line x1="0" y1="230" x2="500" y2="230"/>
+    <line x1="0" y1="280" x2="500" y2="280"/>
+  </g>
+  <g stroke="#2d3e52" stroke-width="1">
+    <line x1="50" y1="30" x2="50" y2="36"/><line x1="100" y1="30" x2="100" y2="36"/>
+    <line x1="150" y1="30" x2="150" y2="36"/><line x1="200" y1="30" x2="200" y2="36"/>
+    <line x1="250" y1="30" x2="250" y2="36"/><line x1="300" y1="30" x2="300" y2="36"/>
+    <line x1="350" y1="30" x2="350" y2="36"/><line x1="400" y1="30" x2="400" y2="36"/>
+    <line x1="450" y1="30" x2="450" y2="36"/>
+    <line x1="50" y1="330" x2="50" y2="324"/><line x1="100" y1="330" x2="100" y2="324"/>
+    <line x1="150" y1="330" x2="150" y2="324"/><line x1="200" y1="330" x2="200" y2="324"/>
+    <line x1="250" y1="330" x2="250" y2="324"/><line x1="300" y1="330" x2="300" y2="324"/>
+    <line x1="350" y1="330" x2="350" y2="324"/><line x1="400" y1="330" x2="400" y2="324"/>
+    <line x1="450" y1="330" x2="450" y2="324"/>
+  </g>
+  <rect width="500" height="30" fill="#0d1420"/>
+  <line x1="0" y1="30" x2="500" y2="30" stroke="#2d3e52" stroke-width="0.8"/>
+  <text x="14" y="20" font-family="monospace" font-size="10" fill="#4a6480" letter-spacing="1.5">RSR INDEX  VISUAL REFERENCE</text>
+  <text x="486" y="20" font-family="monospace" font-size="9" fill="#2d3e52" text-anchor="end">SYM-TRIPLE-PARENS</text>
 
-  <!-- Triple parentheses illustration -->
-  <!-- Outer pair -->
-  <text x="60" y="200" font-family="monospace" font-size="100" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1">(((</text>
-  <text x="248" y="200" font-family="monospace" font-size="100" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1">)))</text>
+  <!-- triple parentheses — large monospace display -->
+  <text x="55" y="250" font-family="monospace" font-size="170" fill="#1e2d40" font-weight="bold">((</text>
+  <text x="308" y="250" font-family="monospace" font-size="170" fill="#1e2d40" font-weight="bold">))</text>
+  <!-- inner pair lighter -->
+  <text x="108" y="242" font-family="monospace" font-size="140" fill="#283a50">((</text>
+  <text x="292" y="242" font-family="monospace" font-size="140" fill="#283a50">))</text>
+  <!-- target zone -->
+  <rect x="196" y="112" width="108" height="104" rx="3" fill="#1a2338" stroke="#2e4a62" stroke-width="1" stroke-dasharray="4,3"/>
 
-  <!-- Label for inner text placeholder -->
-  <rect x="155" y="110" width="90" height="80" rx="4" fill="#fef9c3" stroke="#fbbf24" stroke-width="1.5"/>
-  <text x="200" y="148" font-family="monospace" font-size="10" fill="#92400e" text-anchor="middle">target</text>
-  <text x="200" y="163" font-family="monospace" font-size="10" fill="#92400e" text-anchor="middle">name</text>
+  <!-- annotation lines -->
+  <line x1="82" y1="165" x2="56" y2="120" stroke="#2e4a62" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <line x1="36" y1="120" x2="56" y2="120" stroke="#2e4a62" stroke-width="0.8"/>
+  <line x1="250" y1="112" x2="250" y2="60" stroke="#2e4a62" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <line x1="225" y1="60" x2="275" y2="60" stroke="#2e4a62" stroke-width="0.8"/>
 
-  <!-- Brace labels -->
-  <line x1="65" y1="218" x2="65" y2="236" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="65" y="250" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">outer</text>
-  <line x1="118" y1="218" x2="118" y2="236" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="118" y="250" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">middle</text>
-  <line x1="155" y1="218" x2="155" y2="236" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="155" y="250" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">inner</text>
-
-  <text x="200" y="275" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">Typographic harassment convention — unambiguously antisemitic origin</text>
-
-  <line x1="40" y1="290" x2="360" y2="290" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="200" y="305" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+  <rect y="330" width="500" height="50" fill="#0d1420"/>
+  <line x1="0" y1="330" x2="500" y2="330" stroke="#2d3e52" stroke-width="0.8"/>
+  <line x1="167" y1="330" x2="167" y2="380" stroke="#1e2d40" stroke-width="0.8"/>
+  <line x1="334" y1="330" x2="334" y2="380" stroke="#1e2d40" stroke-width="0.8"/>
+  <text x="14" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">SYMBOL TYPE</text>
+  <text x="14" y="364" font-family="monospace" font-size="10" fill="#7a9ab8">CODED SLOGAN</text>
+  <text x="181" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">MISUSE CONTEXT</text>
+  <text x="181" y="364" font-family="monospace" font-size="10" fill="#7a9ab8">ANTISEMITIC TARGETING</text>
+  <text x="348" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">WATCHLIST STATUS</text>
+  <text x="348" y="364" font-family="monospace" font-size="10" fill="#c47a4a">EXTREMIST</text>
 </svg>

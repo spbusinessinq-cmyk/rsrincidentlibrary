@@ -1,47 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
-  <rect width="400" height="320" fill="#f8fafc"/>
-  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
-  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380">
+  <rect width="500" height="380" fill="#111827"/>
+  <g stroke="#1b2332" stroke-width="0.5">
+    <line x1="50" y1="30" x2="50" y2="330"/><line x1="100" y1="30" x2="100" y2="330"/>
+    <line x1="150" y1="30" x2="150" y2="330"/><line x1="200" y1="30" x2="200" y2="330"/>
+    <line x1="250" y1="30" x2="250" y2="330"/><line x1="300" y1="30" x2="300" y2="330"/>
+    <line x1="350" y1="30" x2="350" y2="330"/><line x1="400" y1="30" x2="400" y2="330"/>
+    <line x1="450" y1="30" x2="450" y2="330"/>
+    <line x1="0" y1="80" x2="500" y2="80"/><line x1="0" y1="130" x2="500" y2="130"/>
+    <line x1="0" y1="180" x2="500" y2="180"/><line x1="0" y1="230" x2="500" y2="230"/>
+    <line x1="0" y1="280" x2="500" y2="280"/>
+  </g>
+  <g stroke="#2d3e52" stroke-width="1">
+    <line x1="50" y1="30" x2="50" y2="36"/><line x1="100" y1="30" x2="100" y2="36"/>
+    <line x1="150" y1="30" x2="150" y2="36"/><line x1="200" y1="30" x2="200" y2="36"/>
+    <line x1="250" y1="30" x2="250" y2="36"/><line x1="300" y1="30" x2="300" y2="36"/>
+    <line x1="350" y1="30" x2="350" y2="36"/><line x1="400" y1="30" x2="400" y2="36"/>
+    <line x1="450" y1="30" x2="450" y2="36"/>
+    <line x1="50" y1="330" x2="50" y2="324"/><line x1="100" y1="330" x2="100" y2="324"/>
+    <line x1="150" y1="330" x2="150" y2="324"/><line x1="200" y1="330" x2="200" y2="324"/>
+    <line x1="250" y1="330" x2="250" y2="324"/><line x1="300" y1="330" x2="300" y2="324"/>
+    <line x1="350" y1="330" x2="350" y2="324"/><line x1="400" y1="330" x2="400" y2="324"/>
+    <line x1="450" y1="330" x2="450" y2="324"/>
+  </g>
+  <rect width="500" height="30" fill="#0d1420"/>
+  <line x1="0" y1="30" x2="500" y2="30" stroke="#2d3e52" stroke-width="0.8"/>
+  <text x="14" y="20" font-family="monospace" font-size="10" fill="#4a6480" letter-spacing="1.5">RSR INDEX  VISUAL REFERENCE</text>
+  <text x="486" y="20" font-family="monospace" font-size="9" fill="#2d3e52" text-anchor="end">SYM-BOOGALOO</text>
 
-  <!-- Hawaiian shirt silhouette (left) -->
-  <g transform="translate(120,160)">
-    <!-- body of shirt -->
-    <path d="M -40,70 L -50,-30 L -28,-48 L 0,-32 L 28,-48 L 50,-30 L 40,70 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-    <!-- collar -->
-    <path d="M -14,-40 L 0,-20 L 14,-40" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
-    <!-- sleeve L -->
-    <path d="M -50,-30 L -72,-10 L -66,20 L -44,14 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-    <!-- sleeve R -->
-    <path d="M 50,-30 L 72,-10 L 66,20 L 44,14 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-    <!-- floral pattern marks (abstract) -->
-    <circle cx="-10" cy="10" r="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
-    <circle cx="10" cy="30" r="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
-    <circle cx="-20" cy="44" r="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
-    <circle cx="18" cy="10" r="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+  <!-- Hawaiian shirt (left) -->
+  <g transform="translate(126,182)">
+    <path d="M -52,90 L -62,-42 L -34,-62 L 0,-42 L 34,-62 L 62,-42 L 52,90 Z" fill="#1a2338" stroke="#9caabb" stroke-width="1.5"/>
+    <path d="M -18,-52 L 0,-26 L 18,-52" stroke="#9caabb" stroke-width="1.5" fill="none"/>
+    <path d="M -62,-42 L -88,-14 L -82,26 L -54,18 Z" fill="#1a2338" stroke="#9caabb" stroke-width="1.5"/>
+    <path d="M 62,-42 L 88,-14 L 82,26 L 54,18 Z" fill="#1a2338" stroke="#9caabb" stroke-width="1.5"/>
+    <!-- abstract pattern marks -->
+    <circle cx="-14" cy="12" r="7" fill="#222e40" stroke="#9caabb" stroke-width="0.8"/>
+    <circle cx="12" cy="38" r="6" fill="#222e40" stroke="#9caabb" stroke-width="0.8"/>
+    <circle cx="-22" cy="58" r="5" fill="#222e40" stroke="#9caabb" stroke-width="0.8"/>
+    <circle cx="20" cy="14" r="5" fill="#222e40" stroke="#9caabb" stroke-width="0.8"/>
+    <circle cx="-6" cy="74" r="4" fill="#222e40" stroke="#9caabb" stroke-width="0.8"/>
   </g>
 
-  <!-- Igloo silhouette (right) -->
-  <g transform="translate(280,160)">
+  <!-- Igloo (right) -->
+  <g transform="translate(370,182)">
     <!-- dome -->
-    <ellipse cx="0" cy="-10" rx="52" ry="46" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" clip-path="url(#top-half)"/>
-    <rect x="-52" y="-10" width="104" height="46" fill="#f1f5f9" stroke="none"/>
-    <path d="M -52,-10 Q -52,-56 0,-56 Q 52,-56 52,-10 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-    <!-- base line -->
-    <line x1="-52" y1="-10" x2="52" y2="-10" stroke="#94a3b8" stroke-width="1.5"/>
-    <!-- entrance tunnel -->
-    <path d="M -14,-10 L -14,30 Q 0,38 14,30 L 14,-10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-    <ellipse cx="0" cy="-10" rx="14" ry="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
-    <!-- snow blocks -->
-    <line x1="-52" y1="-28" x2="52" y2="-28" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="10,8"/>
-    <line x1="0" y1="-56" x2="0" y2="-10" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="10,8"/>
+    <path d="M -70,-12 Q -72,-80 0,-82 Q 72,-80 70,-12 Z" fill="#1a2338" stroke="#9caabb" stroke-width="1.5"/>
+    <!-- base -->
+    <line x1="-70" y1="-12" x2="70" y2="-12" stroke="#9caabb" stroke-width="1.5"/>
+    <!-- block lines -->
+    <line x1="-70" y1="-36" x2="70" y2="-36" stroke="#2d3e52" stroke-width="1" stroke-dasharray="14,10"/>
+    <line x1="0" y1="-82" x2="0" y2="-12" stroke="#2d3e52" stroke-width="1" stroke-dasharray="14,10"/>
+    <!-- entrance -->
+    <path d="M -18,-12 L -18,26 Q 0,36 18,26 L 18,-12" fill="#1a2338" stroke="#9caabb" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-12" rx="18" ry="10" fill="#0d1420" stroke="#9caabb" stroke-width="1"/>
+    <!-- ground line -->
+    <line x1="-72" y1="26" x2="72" y2="26" stroke="#2d3e52" stroke-width="1"/>
   </g>
 
-  <!-- labels below -->
-  <text x="120" y="254" font-family="monospace" font-size="9" fill="#64748b" text-anchor="middle">Hawaiian shirt</text>
-  <text x="120" y="265" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">surface-ambiguous signal</text>
-  <text x="280" y="254" font-family="monospace" font-size="9" fill="#64748b" text-anchor="middle">Igloo / "Big Luau"</text>
-  <text x="280" y="265" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">coded moderation evasion</text>
+  <!-- divider -->
+  <line x1="250" y1="80" x2="250" y2="310" stroke="#1e2d40" stroke-width="0.8" stroke-dasharray="6,4"/>
 
-  <line x1="40" y1="280" x2="360" y2="280" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="200" y="295" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+  <!-- annotation lines -->
+  <line x1="52" y1="182" x2="34" y2="156" stroke="#2e4a62" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <line x1="14" y1="156" x2="34" y2="156" stroke="#2e4a62" stroke-width="0.8"/>
+  <line x1="440" y1="140" x2="462" y2="116" stroke="#2e4a62" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <line x1="462" y1="116" x2="490" y2="116" stroke="#2e4a62" stroke-width="0.8"/>
+
+  <rect y="330" width="500" height="50" fill="#0d1420"/>
+  <line x1="0" y1="330" x2="500" y2="330" stroke="#2d3e52" stroke-width="0.8"/>
+  <line x1="167" y1="330" x2="167" y2="380" stroke="#1e2d40" stroke-width="0.8"/>
+  <line x1="334" y1="330" x2="334" y2="380" stroke="#1e2d40" stroke-width="0.8"/>
+  <text x="14" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">SYMBOL TYPE</text>
+  <text x="14" y="364" font-family="monospace" font-size="10" fill="#7a9ab8">MEME ICONOGRAPHY</text>
+  <text x="181" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">MISUSE CONTEXT</text>
+  <text x="181" y="364" font-family="monospace" font-size="10" fill="#7a9ab8">ANTI-GOV SIGNAL</text>
+  <text x="348" y="347" font-family="monospace" font-size="7" fill="#3a5068" letter-spacing="1.2">WATCHLIST STATUS</text>
+  <text x="348" y="364" font-family="monospace" font-size="10" fill="#a89040">WATCH</text>
 </svg>
