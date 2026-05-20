@@ -1,0 +1,530 @@
+Build a massive, production-quality intelligence encyclopedia website called “RSR INDEX”.
+
+IMPORTANT:
+This is NOT a propaganda site.
+This is NOT a glorification archive.
+This is NOT a political hit-piece platform.
+This is NOT a conspiracy dashboard.
+
+RSR INDEX is a serious public intelligence and research platform documenting:
+- fringe ideologies
+- extremist ecosystems
+- internet subcultures
+- digital radicalization
+- meme movements
+- online cult behavior
+- mass-casualty incident patterns
+- school shootings
+- ideological violence
+- hate-motivated attacks
+- institutional failures
+- internet-era social fragmentation
+
+The site must feel:
+- professional
+- analytical
+- institutional
+- intelligence-oriented
+- serious
+- source-based
+- victim-centered
+- academically aware
+- visually tactical but not edgy
+
+====================================================
+CORE DESIGN LANGUAGE
+====================================================
+
+Style:
+- Black-first interface
+- Graphite/steel panels
+- Minimal emerald green accents
+- Occasional amber/red severity indicators
+- Tactical command-center aesthetic
+- Premium intelligence-system feel
+- NOT neon cyberpunk
+- NOT hacker meme culture
+- NOT gaming UI
+
+Typography:
+- Orbitron for mastheads/headings
+- IBM Plex Mono for labels/data
+- Clean sans-serif for body text
+
+Visuals:
+- subtle scanlines
+- faint world-grid overlays
+- tactical HUD accents
+- thin borders
+- glass panels
+- low-motion ambient effects
+- serious intelligence atmosphere
+
+====================================================
+SITE NAME
+====================================================
+
+RSR INDEX
+
+Tagline:
+“Fringe Ideology • Incident Intelligence • Digital Ecosystems”
+
+Secondary description:
+“A public intelligence encyclopedia documenting fringe movements, extremist ecosystems, internet subcultures, mass-casualty incidents, and ideological radicalization patterns in the modern era.”
+
+====================================================
+CRITICAL EDITORIAL RULES
+====================================================
+
+DO NOT:
+- glorify attackers
+- present manifestos as content
+- provide tactical attack details
+- romanticize violence
+- create “cool villain” aesthetics
+- treat fringe ideology as automatically violent
+- label mainstream political groups as extremist
+- present unsourced claims as fact
+- include doxxing
+- include private addresses
+- exaggerate incidents
+- create partisan propaganda
+
+DO:
+- remain analytical
+- remain sourced
+- remain neutral in tone
+- focus on systems/patterns
+- distinguish fringe vs violent
+- focus on prevention and understanding
+- use confidence scoring
+- use source labeling
+- emphasize institutional accountability
+- center victims and public safety
+
+====================================================
+CLASSIFICATION SYSTEM
+====================================================
+
+Every entry must have a classification:
+
+1. PHILOSOPHICAL
+Fringe but nonviolent worldview.
+
+2. CULTURAL FRINGE
+Internet/community subculture with little or no violent connection.
+
+3. WATCH
+Potentially concerning rhetoric/pattern ecosystem.
+
+4. EXTREMIST
+Dehumanizing or openly radical ideology.
+
+5. VIOLENT / SECURITY-RELEVANT
+Connected to real-world plots, attacks, or terrorism.
+
+====================================================
+MAIN SITE STRUCTURE
+====================================================
+
+Build these major sections:
+
+1. Overview
+2. INDEX Library
+3. Incident Intelligence
+4. Ideology Archive
+5. Network Ecosystems
+6. Internet Culture
+7. Group Dossiers
+8. Symbol Index
+9. Timeline
+10. Platform Watch
+11. Case Files
+12. Source Vault
+13. Methodology
+14. Ethics & Safety
+
+====================================================
+HOMEPAGE
+====================================================
+
+Create a stunning serious homepage.
+
+Hero section:
+- Massive “RSR INDEX” title
+- Subline:
+“Fringe Ideology • Incident Intelligence • Digital Ecosystems”
+- Description:
+“A public intelligence encyclopedia documenting the online ecosystems, ideological movements, extremist currents, and incident patterns shaping the modern information age.”
+
+Status chips:
+- SOURCE VERIFIED
+- PUBLIC RESEARCH SYSTEM
+- VICTIM-CENTERED
+- NO GLORIFICATION
+- SIGNAL ANALYSIS ACTIVE
+
+Buttons:
+- Enter INDEX
+- Open Incident Map
+- Browse Ideologies
+- View Case Files
+
+Homepage sections:
+- Featured incidents
+- Emerging fringe ecosystems
+- Internet culture analysis
+- Recently updated dossiers
+- Timeline snapshots
+- Platform migration tracking
+- Incident map preview
+- Risk classification guide
+
+====================================================
+LIBRARY SYSTEM
+====================================================
+
+Build a massive searchable/filterable encyclopedia system.
+
+Entity types:
+- Ideology
+- Group
+- Incident
+- Symbol
+- Platform
+- Meme ecosystem
+- Internet movement
+- Case file
+- Timeline event
+
+Each entry gets:
+- title
+- summary
+- classification
+- source count
+- confidence score
+- related entities
+- tags
+- timeline references
+
+====================================================
+CATEGORIES TO INCLUDE
+====================================================
+
+Include realistic sample entries for ALL of these:
+
+IDEOLOGIES:
+- accelerationism
+- antinatalism
+- radical transhumanism
+- anti-civilization ideology
+- race-war ideology
+- eco-extremism
+- revolutionary communism
+- neo-fascism
+- ultranationalism
+- collapse/doomer ideology
+- blackpill ideology
+- techno-utopian extremism
+- religious extremism variants
+- anti-government extremism
+- conspiracy ecosystems
+
+INTERNET SUBCULTURES:
+- chan culture
+- meme radicalization
+- irony-poisoned politics
+- schizo-posting ecosystems
+- doomers
+- wojak ecosystems
+- blackpill communities
+- parasocial political cults
+- influencer cult communities
+- online ideological pipelines
+- algorithmic echo chambers
+
+GROUP DOSSIERS:
+- neo-Nazi ecosystems
+- accelerationist cells
+- violent incel ecosystems
+- extremist militia groups
+- anti-Muslim extremist ecosystems
+- antisemitic extremist groups
+- extremist anarchist currents
+- digital cult communities
+
+INCIDENT TYPES:
+- school shootings
+- mass shootings
+- religious-site attacks
+- hate-motivated attacks
+- ideological violence
+- political violence
+- vehicle attacks
+- attempted attacks
+- prevented plots
+- institutional failure incidents
+
+SYMBOLS:
+- extremist symbol misuse
+- crusader imagery misuse
+- black sun
+- numeric dog whistles
+- meme symbolism
+- coded slogans
+- extremist iconography
+- historical symbol misuse
+
+====================================================
+INCIDENT MAP
+====================================================
+
+Build an interactive incident map.
+
+Use:
+- Leaflet preferred
+- dark tactical map style
+- clustering support
+- incident pins
+- filter panel
+
+Filters:
+- year
+- motive
+- target type
+- ideology
+- casualty count
+- verified/disputed
+- classification
+
+Incident popup cards:
+- summary
+- casualties
+- warning signs
+- timeline
+- institutional failures
+- source count
+- confidence score
+- prevention lessons
+
+Include:
+“Victim-Centered Mode”
+When enabled:
+- hides attacker names
+- focuses on victims, timeline, prevention
+
+====================================================
+NETWORK VIEW
+====================================================
+
+Create a relationship visualization system.
+
+Show:
+- ideology connections
+- group overlaps
+- meme pipelines
+- platform migrations
+- incident links
+- symbol usage overlaps
+
+This should feel like:
+intelligence relationship mapping.
+
+====================================================
+TIMELINE SYSTEM
+====================================================
+
+Interactive timeline:
+- incidents
+- ideological milestones
+- online platform migrations
+- notable extremist events
+- internet culture shifts
+
+====================================================
+PLATFORM WATCH
+====================================================
+
+Track online migration ecosystems.
+
+Include sample tracking for:
+- Telegram
+- Discord
+- X/Twitter
+- TikTok
+- fringe boards
+- encrypted platforms
+- livestream ecosystems
+
+Focus:
+- migration patterns
+- amplification behavior
+- algorithmic spread
+- ecosystem formation
+
+====================================================
+CASE FILES
+====================================================
+
+Long-form investigative intelligence pages.
+
+Examples:
+- “School Shooter Leakage Patterns”
+- “Meme Radicalization Pipelines”
+- “Accelerationism in Digital Spaces”
+- “The Online Evolution of Violent Incel Ideology”
+- “Religious Symbol Appropriation in Extremist Ecosystems”
+
+====================================================
+SOURCE VAULT
+====================================================
+
+Mock source database.
+
+Source labels:
+- DOJ
+- FBI
+- DHS
+- Court Records
+- Academic Research
+- Local Reporting
+- Investigative Journalism
+- Public Statement
+- Archive
+- Watchdog Organization
+
+Every entry:
+- source count
+- confidence score
+- verification status
+
+Statuses:
+- VERIFIED
+- PARTIALLY VERIFIED
+- DISPUTED
+- ARCHIVAL
+- UNDER REVIEW
+
+====================================================
+METHODOLOGY PAGE
+====================================================
+
+Must include:
+- source discipline
+- confidence scoring
+- no glorification policy
+- corrections policy
+- victim-centered reporting
+- anti-doxxing policy
+- distinction between fringe and violent
+- analytical neutrality
+- prevention-oriented mission
+
+====================================================
+ETHICS PAGE
+====================================================
+
+Include serious disclaimers:
+- no operational attack details
+- no manifesto hosting
+- no extremist promotion
+- no harassment
+- no vigilantism
+- no private data publication
+- educational/public-safety purpose only
+
+====================================================
+UI FEATURES
+====================================================
+
+Global search:
+- fast fuzzy search
+- filters
+- tags
+- entity type sorting
+
+Badges:
+- classification badges
+- source count badges
+- confidence score badges
+- verified/disputed markers
+
+Panels:
+- dossier cards
+- tactical tables
+- intelligence summaries
+- timeline cards
+
+Animations:
+- subtle only
+- professional
+- no excessive glow spam
+
+====================================================
+TECH STACK
+====================================================
+
+Use:
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- lucide-react
+- Framer Motion
+- Leaflet
+- React Router or Wouter
+
+Structure:
+- /src/pages
+- /src/components
+- /src/data
+- /src/lib
+- /src/styles
+
+Create reusable:
+- dossier cards
+- classification badges
+- intelligence panels
+- map popups
+- timeline items
+- source labels
+
+====================================================
+DATA
+====================================================
+
+Create LARGE realistic mock datasets.
+At least:
+- 30 ideology entries
+- 25 incident entries
+- 20 group dossiers
+- 20 symbol entries
+- 15 internet culture entries
+- 10 case files
+- 50 timeline events
+
+All stored locally in structured TypeScript data files.
+
+====================================================
+IMPORTANT FINAL INSTRUCTIONS
+====================================================
+
+This must feel:
+- real
+- polished
+- deployable
+- institutional
+- credible
+- scalable
+
+Avoid:
+- cheesy hacker visuals
+- edgy internet humor
+- propaganda tone
+- oversimplification
+
+The site should feel like:
+“Wikipedia meets intelligence analysis meets sociology of the internet.”
+
+Deliver:
+A fully functioning, polished frontend prototype ready for deployment on Replit with working routing, realistic data, tactical UI, incident map, search/filter systems, dossier architecture, timeline, and source vault.

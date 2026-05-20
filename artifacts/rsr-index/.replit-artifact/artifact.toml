@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "RSR INDEX"
+version = "1.0.0"
+id = "artifacts/rsr-index"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25798
+
+[services.development]
+run = "pnpm --filter @workspace/rsr-index run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rsr-index", "run", "build" ]
+publicDir = "artifacts/rsr-index/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25798"
+BASE_PATH = "/"
