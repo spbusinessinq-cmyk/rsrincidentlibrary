@@ -1,0 +1,367 @@
+RSR INDEX — FINAL MASTER PASS + FULL QA AUDIT
+
+This is the final stabilization, realism, and production-polish pass for RSR INDEX.
+
+Goal:
+Make the platform feel complete, credible, readable, source-driven, and operational as a public research library.
+
+====================================================
+CRITICAL FINAL FIXES
+====================================================
+
+1. BACKROOM ACCESS SYSTEM
+Add frontend-only Research Backroom access.
+
+Routes:
+- /admin
+- /admin/corrections
+- /admin/review
+- /admin/logs
+
+Access code:
+4451[;EAERE
+
+Important:
+- Store authenticated state only in sessionStorage
+- Label clearly:
+“Prototype local access gate — not production security.”
+- No backend required
+- EdgeOne compatible
+- No server dependency
+
+Admin dashboard sections:
+A. Correction Queue
+- new
+- reviewed
+- archived
+- delete
+- export JSON
+
+B. Source Review Queue
+- entries missing source verification
+- entries missing image license
+- unresolved corrections
+
+C. Image License Queue
+- image withheld pending review
+- approve/reject
+- missing fields list
+
+D. Audit Log
+- correction submissions
+- review actions
+- archived actions
+- timestamps
+
+====================================================
+2. MASSIVE FINAL AUDIT
+====================================================
+
+Run a full QA audit on:
+- routes
+- clickable cards
+- broken links
+- missing images
+- missing licenses
+- contrast issues
+- mobile layout
+- map rendering
+- search results
+- filters
+- source detail pages
+- symbol detail pages
+- dossier detail pages
+- annex detail pages
+
+Fix:
+- any dead routes
+- any overlapping text
+- any unreadable text
+- any clipped cards
+- any scroll overflow
+- any broken dropdowns
+- any filter state issues
+- any duplicate spacing problems
+
+====================================================
+3. INCIDENT DATABASE EXPANSION
+====================================================
+
+Expand incidents significantly.
+
+Add real documented incidents including:
+- Palm Springs IVF Clinic Bombing (2025)
+- Christchurch mosque attacks
+- Pittsburgh synagogue shooting
+- Buffalo supermarket shooting
+- Charleston church shooting
+- Poway synagogue shooting
+- El Paso Walmart shooting
+- Tree of Life synagogue shooting
+- Uvalde
+- Parkland
+- Sandy Hook
+- Nashville Covenant School shooting
+- Oklahoma City bombing
+- Charleston Unite the Right violence
+- Jan 6 ideological violence entries where applicable
+- anti-government attacks
+- anti-Muslim attacks
+- anti-Semitic attacks
+- anti-LGBTQ hate attacks
+- anti-abortion violence
+- anti-IVF violence
+- vehicle attacks
+- bombing plots
+- prevented extremist plots
+
+Every incident:
+- source-linked
+- confidence scored
+- categorized
+- prevention lessons
+- institutional failures
+- related ideologies
+- related groups
+- related symbols
+
+====================================================
+4. SOURCE INGESTION EXPANSION
+====================================================
+
+Expand Source Vault heavily.
+
+Add:
+- DOJ releases
+- FBI active shooter reports
+- DHS threat assessments
+- START GTD references
+- Violence Project references
+- Gun Violence Archive references
+- ADL extremist symbol references
+- SPLC references
+- court records
+- academic papers
+- investigative journalism
+
+Every source:
+- clickable
+- readable
+- citation-ready
+- metadata visible
+- original source button
+
+====================================================
+5. DOCUMENT ROOM UPGRADE
+====================================================
+
+Document Room should feel like:
+“Public Records & Intelligence Archive”
+
+Add:
+- PDF icon system
+- document metadata
+- source preview snippets
+- document type labels
+- archive tags
+- court/jurisdiction labels
+- sortable tables
+- search within sources
+
+====================================================
+6. SYMBOL IMAGE SYSTEM
+====================================================
+
+Fix symbol image issue completely.
+
+Current issue:
+Pages still showing “Image withheld pending license review.”
+
+Solution:
+Populate images.seed.ts using ONLY:
+- Wikimedia Commons
+- public-domain
+- government/public-use
+- CC BY
+- CC BY-SA
+
+Each image:
+{
+ id,
+ imageUrl,
+ caption,
+ credit,
+ license,
+ sourceUrl,
+ sensitivityLevel,
+ usageNotes
+}
+
+Display:
+- muted grayscale thumbnails
+- small contextual image boxes
+- warning labels where necessary
+
+No decorative extremist imagery.
+
+====================================================
+7. MAP FINALIZATION
+====================================================
+
+Map must feel polished and realistic.
+
+Fix:
+- no repeating world map
+- no infinite wrap
+- no gray dead-space bands
+- clean bounded world map
+- smooth zoom
+- responsive mobile behavior
+- clustered markers
+- popup cards
+- clickable incidents
+
+Leaflet settings:
+- noWrap: true
+- worldCopyJump: false
+- maxBounds enabled
+- minZoom fixed
+- proper U.S.-centric default view
+
+====================================================
+8. RESEARCH ANNEX EXPANSION
+====================================================
+
+Research Annex should feel like:
+restricted academic archive.
+
+Add:
+- rhetoric pattern studies
+- dogwhistle database
+- manifesto analysis summaries
+- propaganda structure analysis
+- radicalization pathways
+- meme mutation studies
+- dehumanization language analysis
+- copycat behavior indicators
+
+NO:
+- full manifestos
+- tactical guides
+- recruitment content
+- raw propaganda dumps
+
+Each annex entry:
+- sensitivity level
+- redaction status
+- prevention relevance
+- patterns observed
+- related entries
+- sources
+- last reviewed
+
+====================================================
+9. SEARCH EXPERIENCE
+====================================================
+
+Search must feel world-class.
+
+Features:
+- global search modal/page
+- grouped results
+- highlighted matches
+- filters
+- sorting
+- recent searches
+- clickable tags
+- keyboard shortcut support
+
+Search across:
+- incidents
+- ideologies
+- symbols
+- groups
+- annex materials
+- sources
+- court records
+- case files
+
+====================================================
+10. SITE FEEL
+====================================================
+
+Final visual direction:
+NOT cyberpunk.
+NOT terminal.
+NOT dashboard.
+
+Should feel like:
+- investigative newsroom
+- public research institute
+- intelligence archive
+- academic threat library
+- public-safety documentation system
+
+Main site:
+- light academic
+- high readability
+- subtle green/navy identity
+
+Research Annex:
+- darker archive aesthetic
+- cream paper panels
+- muted warning tones
+- redacted-document atmosphere
+
+====================================================
+11. FOOTER / TRUST ELEMENTS
+====================================================
+
+Footer sections:
+- About
+- Methodology
+- Ethics
+- Data Sources
+- Corrections
+- Document Room
+- Research Backroom
+- Image Ethics
+- Licensing
+
+Trust strip:
+“Sourced • Victim-Centered • Non-Glorifying • Public Research”
+
+====================================================
+12. FINAL SAFETY POLICY
+====================================================
+
+Display prominently:
+
+“RSR INDEX documents public-source information for research, prevention, education, and accountability. The platform does not publish private addresses, doxxing material, tactical attack instructions, or propaganda intended for recruitment or glorification.”
+
+====================================================
+13. FINAL BUILD QA
+====================================================
+
+Run:
+npm run build
+npm run typecheck
+
+Fix ALL:
+- TypeScript errors
+- hydration issues
+- route issues
+- console warnings
+- mobile overflow
+- map rendering issues
+- image rendering issues
+
+Final result should feel:
+complete
+credible
+serious
+document-driven
+research-oriented
+readable
+fully navigable
+and deployable on EdgeOne immediately.

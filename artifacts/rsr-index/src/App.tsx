@@ -25,6 +25,7 @@ import { DataSources } from "@/pages/DataSources";
 import { ImageEthics } from "@/pages/ImageEthics";
 import { MapPage } from "@/pages/MapPage";
 import { AdminCorrections } from "@/pages/AdminCorrections";
+import { AdminBackroom } from "@/pages/AdminBackroom";
 import { SymbolDetail } from "@/pages/SymbolDetail";
 import { DossierDetail } from "@/pages/DossierDetail";
 import { SourceDetail } from "@/pages/SourceDetail";
@@ -67,6 +68,9 @@ function Router() {
       <Route path="/image-ethics" component={ImageEthics} />
       <Route path="/corrections" component={Corrections} />
       <Route path="/admin/corrections" component={AdminCorrections} />
+      <Route path="/admin/review" component={AdminBackroom} />
+      <Route path="/admin/logs" component={AdminBackroom} />
+      <Route path="/admin" component={AdminBackroom} />
       <Route path="/dossiers/:id" component={DossierDetail} />
 
       {/* Detail / search */}
