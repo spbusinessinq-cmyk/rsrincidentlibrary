@@ -1,0 +1,476 @@
+RSR INDEX — FINAL DEPLOYMENT PASS: DATA PIPELINE + 250–500 INCIDENT ARCHIVE + IMAGES + ADMIN
+
+This is the final paid pass. Keep scope disciplined. Finish the product into a deployable public research archive.
+
+Do not redesign the whole site again. Preserve the current light academic website style. Fix functionality, data architecture, images, and final QA.
+
+====================================================
+ABSOLUTE GOALS
+====================================================
+
+1. Add scalable incident pipeline.
+2. Add 250–500 sourced incident records if feasible using static seed/import files.
+3. Add newest major incidents manually, including:
+   - 2026 Islamic Center of San Diego shooting
+   - 2025 Palm Springs fertility clinic bombing
+4. Add legal/free-use image support and populate images where license data is confirmed.
+5. Keep image placeholders where license is not confirmed.
+6. Add admin/backroom using access code: 4451[;EAERE
+7. Make all records clickable.
+8. Fix map behavior permanently.
+9. Run build/typecheck and fix errors.
+
+====================================================
+BACKROOM ACCESS
+====================================================
+
+Create frontend-only admin/backroom.
+
+Routes:
+- /admin
+- /admin/corrections
+- /admin/review
+- /admin/images
+- /admin/logs
+
+Access code:
+4451[;EAERE
+
+Rules:
+- Store unlock only in sessionStorage.
+- Show label:
+“Prototype local access gate — not production security.”
+- No backend.
+- EdgeOne/static-host compatible.
+
+Admin features:
+- Correction queue from localStorage
+- Mark reviewed
+- Archive
+- Delete
+- Export JSON
+- Image license queue
+- Missing source queue
+- Audit log saved in localStorage
+
+====================================================
+INCIDENT PIPELINE
+====================================================
+
+Create scalable import architecture.
+
+Files:
+- /src/data/importSchema.ts
+- /src/data/imports/manualIncidents.ts
+- /src/data/imports/gtd.sample.json
+- /src/data/imports/gva.sample.json
+- /src/data/imports/violenceProject.sample.json
+- /src/data/imports/fbiActiveShooter.sample.json
+- /src/lib/incidentImport.ts
+- /src/lib/incidentDedupe.ts
+- /src/lib/incidentValidation.ts
+
+Normalized Incident schema:
+{
+  id,
+  title,
+  date,
+  year,
+  city,
+  state,
+  country,
+  latitude,
+  longitude,
+  category,
+  subcategories,
+  targetType,
+  killed,
+  injured,
+  perpetratorStatus,
+  motiveStatus,
+  verifiedMotive,
+  ideologyTags,
+  groupTags,
+  weaponMethodGeneral,
+  warningSigns,
+  institutionalFailures,
+  preventionLessons,
+  sourceIds,
+  sourceDataset,
+  verificationStatus,
+  confidenceScore,
+  lastReviewed
+}
+
+Import functions:
+- importManualIncidents()
+- importGTD()
+- importGunViolenceArchive()
+- importViolenceProject()
+- importFBIActiveShooter()
+- mergeIncidentImports()
+- dedupeIncidentsByDateLocationTitle()
+- validateIncidentRecord()
+
+Do not fake live ingestion.
+Use static seed/import files.
+
+====================================================
+INCIDENT COUNT TARGET
+====================================================
+
+Target 250–500 incident entries if feasible.
+
+Priority order:
+1. Manual curated ideological / mass-casualty incidents
+2. FBI active shooter style incidents
+3. U.S. hate-motivated attacks
+4. religious-site attacks
+5. school shootings
+6. anti-government attacks
+7. bombings
+8. vehicle attacks
+9. prevented plots
+10. international high-signal extremist attacks for comparison
+
+If full 250–500 cannot be safely written in one pass:
+- Build the pipeline
+- Add at least 75–150 high-quality seed records
+- Add clear import instructions and placeholder import files
+- Add Coverage page showing this is expandable
+
+Do not generate unsourced fake incidents.
+
+====================================================
+MANDATORY NEW INCIDENTS
+====================================================
+
+Add incident: 2026 Islamic Center of San Diego Shooting
+
+Data:
+- title: Islamic Center of San Diego Shooting
+- date: 2026-05-18
+- city: San Diego
+- state: California
+- country: United States
+- category: Religious Site Attack
+- subcategories: Hate-Motivated Attack, Mass-Casualty Incident, Online Radicalization
+- targetType: Islamic center / mosque / school-adjacent religious facility
+- killed: 3
+- injured: 0 confirmed public minimum; use null or 0 only if source model requires
+- perpetratorStatus: two suspects dead by apparent suicide
+- motiveStatus: under investigation / hate crime investigation
+- verifiedMotive: developing; public reporting describes extremist writings containing anti-Muslim, racist, antisemitic, and misogynistic content
+- warningSigns: one suspect’s mother reportedly warned authorities he was missing, armed, and suicidal before the attack
+- preventionLessons: threat escalation, religious-site security, school lockdown protocols, online extremist warning signs
+- relatedIdeologies: Online extremist meme culture, anti-Muslim hatred, antisemitism, misogynistic extremism, racist grievance ideology
+- relatedCaseFile: San Diego Islamic Center Attack — Online Hate Ecosystem Case File
+- victimCenteredDefault: true
+- do not foreground suspect names
+- sourceIds: Reuters, AP, Guardian, KPBS/local, official law enforcement source if available
+
+Source notes:
+Reuters reported the attack was being investigated as a hate crime and that security guard Amin Abdullah engaged the gunmen. AP reported Amin Abdullah, Nadir Awad, and Mansour Kaziha were killed while defending the mosque and that about 140 children were present. Guardian/AP reporting stated the teenage suspects later died from apparent self-inflicted gunshot wounds. Use public reporting but mark as DEVELOPING.
+
+Add incident: 2025 Palm Springs Fertility Clinic Bombing
+
+Data:
+- title: Palm Springs Fertility Clinic Bombing
+- date: 2025-05-17
+- city: Palm Springs
+- state: California
+- country: United States
+- category: Targeted Facility Attack
+- subcategories: Bombing, Domestic Terrorism, Anti-IVF / Reproductive Facility Attack, Ideological Violence
+- targetType: fertility clinic / reproductive healthcare facility
+- killed: 1 perpetrator
+- injured: 4
+- motiveStatus: publicly reported / federal terrorism investigation
+- verifiedMotive: anti-natalist, promortalist/efilist, anti-procreation / nihilistic ideology
+- relatedIdeologies: Antinatalism, Promortalism, Efilism, Nihilistic Extremism, Anti-IVF Violence
+- sourceIds: DOJ, FBI/public statements, AP/local reporting
+- do not host manifesto/audio
+- no tactical bomb details
+
+Add case file:
+Palm Springs IVF Clinic Bombing — Anti-Natalist Violence Case File
+
+====================================================
+SOURCE VAULT EXPANSION
+====================================================
+
+Expand source vault with source records for:
+- FBI Active Shooter reports
+- DOJ terrorism/extremism releases
+- DHS threat assessments
+- START Global Terrorism Database
+- Gun Violence Archive
+- The Violence Project
+- ADL Hate Symbols Database
+- SPLC Extremist Files
+- AP / Reuters / local reporting records
+- court records where available
+- academic research
+
+Every source:
+{
+  id,
+  title,
+  publisher,
+  sourceType,
+  url,
+  pdfUrl,
+  datePublished,
+  dateAccessed,
+  summary,
+  keyFindings,
+  relatedEntries,
+  reliability,
+  archiveStatus,
+  citation
+}
+
+If pdfUrl missing:
+Show:
+“Document viewer unavailable until a verified public PDF URL is attached.”
+
+====================================================
+LEGAL IMAGE SYSTEM — FINAL
+====================================================
+
+Current issue:
+Symbol pages still show “Image withheld pending license review.”
+
+Fix:
+1. Keep the legal guard. Do not bypass it.
+2. Populate images.seed.ts with confirmed free-use images ONLY.
+3. Attach approved images to symbol entries, incident entries, source entries, and case files where safe.
+
+Allowed:
+- Wikimedia Commons images with valid license
+- Public domain
+- U.S. government work
+- CC BY
+- CC BY-SA
+- Original uploaded/approved assets
+
+Required fields:
+{
+  id,
+  imageUrl,
+  caption,
+  credit,
+  license,
+  sourceUrl,
+  sensitivityLevel,
+  usageNotes,
+  status: "approved"
+}
+
+If any field is missing:
+Render the placeholder.
+
+Symbol image rules:
+- small contextual thumbnail
+- muted/grayscale option
+- never decorative
+- never full hero image
+- never propaganda-styled
+- must include credit/license/source
+
+Incident image rules:
+- prefer location photos, courthouse photos, memorials, public buildings, document screenshots
+- no attacker glamour photos
+- no graphic images
+- no manifesto covers as hero imagery
+
+Add admin image queue:
+- entries missing images
+- entries missing license
+- rejected images
+- approved images
+- export image registry JSON
+
+====================================================
+SYMBOL IMAGE PRIORITY LIST
+====================================================
+
+Populate legal images for as many as safely possible:
+- Black Sun / Wewelsburg mosaic image if Wikimedia/CC license available
+- Celtic Cross general/historical image if Wikimedia/CC license available
+- OK hand gesture general image only if licensed and contextual
+- Iron Cross historical image if public-domain/CC
+- Totenkopf historical image only if licensed and contextual
+- Crusader imagery historical image only if public-domain/CC
+- Do not use hate propaganda images unless necessary and legally sourced; if uncertain, withhold.
+
+====================================================
+COVERAGE PAGE
+====================================================
+
+Create /coverage.
+
+Shows:
+- total incident records loaded
+- total sources loaded
+- categories covered
+- date range
+- datasets represented
+- missing categories
+- last import date
+- image coverage percent
+- source verification percent
+
+Banner:
+“RSR INDEX is an expanding public-source archive. It is not yet a complete national incident database. Missing incidents and corrections can be submitted for review.”
+
+====================================================
+MAP FINAL FIX
+====================================================
+
+Fix map permanently:
+- no infinite repeated map
+- no horizontal world copies
+- no gray dead bands
+- noWrap: true on tile layer
+- worldCopyJump: false
+- maxBounds: [[-85, -180], [85, 180]]
+- maxBoundsViscosity: 1.0
+- minZoom appropriate for one world view
+- default center: [39, -98]
+- default zoom: 3
+- marker clustering
+- popups clickable to incident detail
+- filter by category/year/source dataset
+- map works with 250–500 records
+
+====================================================
+INCIDENT PAGES
+====================================================
+
+Every incident card clickable to /incidents/:id.
+
+Incident detail page:
+- title
+- victim-centered summary
+- date/location
+- category badges
+- casualty count
+- target type
+- motive status
+- related ideologies
+- warning signs
+- institutional failures
+- prevention lessons
+- sources
+- related case files
+- correction link
+
+No attacker glorification.
+Victim-centered mode default.
+
+====================================================
+RESEARCH ANNEX FINAL CONTENT
+====================================================
+
+Add at least 20 annex entries:
+- Manifesto grievance patterns
+- Copycat signaling
+- Online fame-seeking language
+- Enemy construction rhetoric
+- Dehumanization language
+- Replacement narratives
+- Apocalyptic framing
+- Accelerationist rhetoric
+- Meme-to-manifesto pipeline
+- Irony poisoning
+- Dogwhistle language
+- Numeric codes
+- Platform migration patterns
+- Recruitment hooks
+- Youth grooming in extremist communities
+- Violent incel rhetoric
+- Anti-Muslim radicalization rhetoric
+- Antisemitic conspiracy framing
+- Nihilistic violence framing
+- Anti-procreation extremist rhetoric
+
+No full manifestos.
+No tactical instructions.
+No raw propaganda downloads.
+
+====================================================
+SEARCH FINAL
+====================================================
+
+Search must include:
+- incidents
+- ideologies
+- groups
+- symbols
+- sources
+- documents
+- case files
+- annex entries
+
+Search results:
+- clickable
+- grouped by type
+- filters
+- sort
+- source count
+- classification
+- confidence
+
+====================================================
+CLICKABILITY QA
+====================================================
+
+Verify all clickable:
+- all library cards
+- all incident cards
+- all map popups
+- all source cards
+- all document room cards
+- all symbol cards
+- all group cards
+- all ideology cards
+- all annex cards
+- all case file cards
+- all search results
+- nav/footer links
+
+====================================================
+FINAL SAFETY POLICY
+====================================================
+
+Display in footer, methodology, and document room:
+
+“RSR INDEX documents public-source information for research, prevention, education, and accountability. The platform does not publish private addresses, doxxing material, tactical attack instructions, or propaganda intended for recruitment or glorification.”
+
+Also add:
+
+“Raw reality means public records, court documents, official releases, academic datasets, and verified reporting — not private addresses, harassment targets, tactical instructions, or manifesto distribution.”
+
+====================================================
+FINAL BUILD
+====================================================
+
+Run:
+npm run typecheck
+npm run build
+
+Fix all errors.
+
+Final expected result:
+- deployable on EdgeOne/Replit
+- light academic public research website
+- admin/backroom works with code 4451[;EAERE
+- legal image registry working
+- map fixed
+- scalable incident pipeline created
+- 250–500 records if feasible, otherwise at least 75–150 real seed records plus import architecture
+- newest major incidents included
+- no fake live claims
+- no unsourced fake incidents
+- no illegal images

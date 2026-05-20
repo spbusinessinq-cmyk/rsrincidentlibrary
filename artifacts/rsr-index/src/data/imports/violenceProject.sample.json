@@ -1,0 +1,25 @@
+[
+  {
+    "_note": "Sample Violence Project-format record. Real database available at theviolenceproject.org under academic license. Import using normalizeViolenceProjectRecord() from src/lib/incidentImport.ts.",
+    "case_id": "VP-001",
+    "title": "Sample Mass Shooting Case",
+    "location": "Springfield, State",
+    "date": "2020-06-15",
+    "fatalities": 4,
+    "injured": 6,
+    "total_victims": 10,
+    "venue": "Workplace",
+    "trigger": "Fired/Laid Off",
+    "signs_of_crisis": "Communicated homicidal intent, Made direct threat",
+    "prior_le_contact": "Yes",
+    "weapon_type": "Semiautomatic handgun",
+    "weapon_details": "Legal purchase 6 months prior",
+    "age_shooter": 42,
+    "race": "Withheld",
+    "gender": "Male",
+    "immigration_status": "Native born",
+    "mental_illness": "Reported, not in treatment",
+    "substance_use": "Unknown",
+    "relationship_status": "Divorced"
+  }
+]

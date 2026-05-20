@@ -1,0 +1,30 @@
+[
+  {
+    "_note": "Sample FBI Active Shooter Report format. Real reports available at fbi.gov/active-shooter-incidents. Import using normalizeGTDRecord() or manual import via MANUAL_CURATED dataset. FBI Active Shooter Reports cover 2000-present.",
+    "Year": 2022,
+    "Incident": "Sample Commercial Facility Shooting",
+    "Date": "2022-03-15",
+    "Location": "Sample City, State",
+    "Location_Type": "Commerce/Business",
+    "Killed": 3,
+    "Wounded": 7,
+    "Shooter_Status": "Deceased - Suicide",
+    "Weapon": "Semiautomatic Rifle",
+    "Incident_Notes": "Active shooter engaged law enforcement for approximately 12 minutes.",
+    "Source": "FBI Active Shooter Incidents in the United States, 2022"
+  },
+  {
+    "_note": "Sample FBI Active Shooter Report format — school setting.",
+    "Year": 2022,
+    "Incident": "Sample Educational Facility Shooting",
+    "Date": "2022-09-22",
+    "Location": "Sample City, State",
+    "Location_Type": "Education - K-12",
+    "Killed": 0,
+    "Wounded": 2,
+    "Shooter_Status": "Apprehended",
+    "Weapon": "Handgun",
+    "Incident_Notes": "School resource officer engaged shooter. No fatalities.",
+    "Source": "FBI Active Shooter Incidents in the United States, 2022"
+  }
+]

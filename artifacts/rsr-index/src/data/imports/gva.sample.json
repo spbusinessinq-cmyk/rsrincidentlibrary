@@ -1,0 +1,31 @@
+[
+  {
+    "_note": "Sample GVA-format record. Real data available at gunviolencearchive.org. Import using normalizeGVARecord() from src/lib/incidentImport.ts.",
+    "incident_id": "1234567",
+    "date": "2023-01-15",
+    "state": "California",
+    "city_or_county": "Los Angeles",
+    "address": "100 Example St",
+    "n_killed": 1,
+    "n_injured": 3,
+    "incident_url": "https://www.gunviolencearchive.org/incident/1234567",
+    "source_url": "https://example-news.com/article",
+    "congressional_district": "34",
+    "gun_stolen": "Unknown",
+    "gun_type": "Handgun",
+    "incident_characteristics": "Drive-by (Shooting from moving vehicle)",
+    "latitude": 34.05,
+    "longitude": -118.24,
+    "location_description": "",
+    "n_guns_involved": 1,
+    "notes": "",
+    "participant_age_group": "Adult 18+",
+    "participant_gender": "Male",
+    "participant_name": "Withheld",
+    "participant_relationship": "Unknown",
+    "participant_status": "Arrested",
+    "participant_type": "Subject-Suspect",
+    "state_house_district": "51",
+    "state_senate_district": "24"
+  }
+]

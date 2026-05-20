@@ -32,6 +32,7 @@ import { SourceDetail } from "@/pages/SourceDetail";
 import { DocumentRoom } from "@/pages/DocumentRoom";
 import { IncidentDetail } from "@/pages/IncidentDetail";
 import { PlatformDetail } from "@/pages/PlatformDetail";
+import { CoveragePage } from "@/pages/CoveragePage";
 
 const queryClient = new QueryClient();
 
@@ -65,6 +66,7 @@ function Router() {
       <Route path="/methodology" component={Methodology} />
       <Route path="/ethics" component={Ethics} />
       <Route path="/data-sources" component={DataSources} />
+      <Route path="/coverage" component={CoveragePage} />
       <Route path="/image-ethics" component={ImageEthics} />
       <Route path="/corrections" component={Corrections} />
       <Route path="/admin/corrections" component={AdminCorrections} />

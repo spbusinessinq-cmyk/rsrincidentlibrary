@@ -1,0 +1,42 @@
+[
+  {
+    "_note": "Sample GTD-format record. Real data available at start.umd.edu/gtd under academic license.",
+    "eventid": "200607110001",
+    "iyear": 2006,
+    "imonth": 7,
+    "iday": 11,
+    "country_txt": "India",
+    "region_txt": "South Asia",
+    "city": "Mumbai",
+    "latitude": 18.975,
+    "longitude": 72.826,
+    "attacktype1_txt": "Bombing/Explosion",
+    "targtype1_txt": "Transportation",
+    "nkill": 209,
+    "nwound": 700,
+    "gname": "Unknown",
+    "motive": "Coordinated bombings on suburban train network during evening rush hour",
+    "summary": "Seven coordinated bomb blasts struck Mumbai suburban trains during evening rush hour.",
+    "eventid_source": "GTD"
+  },
+  {
+    "_note": "Sample GTD-format record. Import using normalizeGTDRecord() from src/lib/incidentImport.ts.",
+    "eventid": "201103220001",
+    "iyear": 2011,
+    "imonth": 3,
+    "iday": 22,
+    "country_txt": "Belgium",
+    "region_txt": "Western Europe",
+    "city": "Brussels",
+    "latitude": 50.85,
+    "longitude": 4.35,
+    "attacktype1_txt": "Bombing/Explosion",
+    "targtype1_txt": "Transportation",
+    "nkill": 35,
+    "nwound": 340,
+    "gname": "Islamic State (IS)",
+    "motive": "Coordinated suicide bombings at airport and metro station",
+    "summary": "Coordinated ISIL bombings struck Zaventem Airport and Maelbeek metro station.",
+    "eventid_source": "GTD"
+  }
+]
