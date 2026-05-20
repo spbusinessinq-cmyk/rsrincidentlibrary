@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" fill="#f8fafc"/>
+  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
+  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 12-armed radial wheel -->
+  <g transform="translate(200,168)">
+    <!-- outer ring -->
+    <circle cx="0" cy="0" r="90" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+    <!-- inner ring -->
+    <circle cx="0" cy="0" r="28" stroke="#94a3b8" stroke-width="1.5" fill="#f1f5f9"/>
+    <!-- 12 spokes with kite ends -->
+    <g stroke="#64748b" stroke-width="1.5">
+      <line x1="0" y1="-28" x2="0" y2="-90"/>
+      <line x1="0" y1="28" x2="0" y2="90"/>
+      <line x1="-28" y1="0" x2="-90" y2="0"/>
+      <line x1="28" y1="0" x2="90" y2="0"/>
+      <line x1="-19.8" y1="-19.8" x2="-63.6" y2="-63.6"/>
+      <line x1="19.8" y1="19.8" x2="63.6" y2="63.6"/>
+      <line x1="19.8" y1="-19.8" x2="63.6" y2="-63.6"/>
+      <line x1="-19.8" y1="19.8" x2="-63.6" y2="63.6"/>
+      <line x1="-26.8" y1="-7.2" x2="-85.7" y2="-23"/>
+      <line x1="26.8" y1="7.2" x2="85.7" y2="23"/>
+      <line x1="7.2" y1="-26.8" x2="23" y2="-85.7"/>
+      <line x1="-7.2" y1="26.8" x2="-23" y2="85.7"/>
+    </g>
+    <!-- kite tips at ends of each arm -->
+    <g fill="#cbd5e1" stroke="#94a3b8" stroke-width="1">
+      <polygon points="0,-80 -7,-90 0,-100 7,-90"/>
+      <polygon points="0,80 -7,90 0,100 7,90"/>
+      <polygon points="-80,0 -90,-7 -100,0 -90,7"/>
+      <polygon points="80,0 90,-7 100,0 90,7"/>
+      <polygon points="-56.6,-56.6 -63.6,-65 -70.7,-56.6 -63.6,-49"/>
+      <polygon points="56.6,56.6 63.6,65 70.7,56.6 63.6,49"/>
+      <polygon points="56.6,-56.6 63.6,-65 70.7,-56.6 63.6,-49"/>
+      <polygon points="-56.6,56.6 -63.6,65 -70.7,56.6 -63.6,49"/>
+    </g>
+  </g>
+
+  <!-- annotation line -->
+  <line x1="308" y1="168" x2="340" y2="148" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="342" y="146" font-family="monospace" font-size="8" fill="#94a3b8">12 arms</text>
+  <line x1="228" y1="140" x2="340" y2="115" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="310" y="113" font-family="monospace" font-size="8" fill="#94a3b8">radial design</text>
+
+  <line x1="40" y1="292" x2="360" y2="292" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="200" y="307" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+</svg>

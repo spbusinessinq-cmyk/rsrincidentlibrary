@@ -1,0 +1,69 @@
+RSR INDEX — FIX SYMBOL VISUALS NOW
+
+Problem:
+Symbol pages still show “Visual reference pending review.” That makes the site look unfinished.
+
+Solution:
+Use original RSR educational graphics for symbol/reference visuals. These are not copied from outside databases and do not need external image licenses.
+
+1. Create folder:
+public/symbol-reference/
+
+2. Create neutral SVG educational assets:
+- pepe-context.svg
+- numeric-code-reference.svg
+- black-sun-context.svg
+- ok-hand-context.svg
+- dogwhistle-reference.svg
+- crusader-context.svg
+- celtic-cross-context.svg
+- rune-reference.svg
+- parentheses-reference.svg
+- fascies-context.svg
+
+Rules:
+- simple line-art / typographic educational reference
+- muted colors
+- no propaganda styling
+- no extremist aesthetic
+- no slogans as decorative art
+- include a small “RSR INDEX educational reference” mark inside the SVG or caption
+
+3. Update every symbol entry:
+Instead of waiting for outside image licenses, attach internal imageData:
+
+imageStatus: "approved",
+imageData: {
+  id: "img-pepe-context",
+  imageUrl: "/symbol-reference/pepe-context.svg",
+  caption: "Neutral educational reference graphic for contextual discussion.",
+  credit: "RSR INDEX original educational asset",
+  license: "Original RSR INDEX asset",
+  sourceUrl: "/image-ethics",
+  sensitivityLevel: "contextual",
+  usageNotes: "Created for analytical reference. Not copied from external symbol databases."
+}
+
+4. Update ImageWithCredit:
+Allow internal original assets if:
+license includes "Original RSR INDEX asset"
+and imageUrl starts with "/symbol-reference/"
+
+5. Replace placeholder text:
+Instead of:
+“Visual reference pending review”
+
+Show actual internal SVG.
+
+6. Add note under image:
+“This visual is an original RSR INDEX educational reference, not an endorsement, reproduction of propaganda, or third-party database asset.”
+
+7. For Pepe:
+Do NOT copy Matt Furie artwork.
+Use abstract frog/context icon only.
+Caption:
+“Neutral meme-culture reference graphic. Not original Pepe artwork.”
+
+8. Run:
+npm run typecheck
+npm run build

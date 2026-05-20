@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" fill="#f8fafc"/>
+  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
+  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Two lightning bolt forms side by side -->
+  <g transform="translate(130,165)">
+    <!-- Lightning bolt 1 (left) -->
+    <polygon points="0,-70 20,-70 -5,0 18,0 -20,70 0,70 25,0 2,0 28,-70" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(230,165)">
+    <!-- Lightning bolt 2 (right) -->
+    <polygon points="0,-70 20,-70 -5,0 18,0 -20,70 0,70 25,0 2,0 28,-70" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- brace showing "double" -->
+  <path d="M 122 220 L 122 234 L 268 234 L 268 220" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+  <text x="195" y="250" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">double form — SS organizational design</text>
+
+  <!-- annotation -->
+  <line x1="148" y1="96" x2="90" y2="72" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="40" y="70" font-family="monospace" font-size="8" fill="#94a3b8">derived from</text>
+  <text x="40" y="80" font-family="monospace" font-size="8" fill="#94a3b8">Sowilo rune</text>
+
+  <text x="200" y="270" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">Distinct from legitimate runic scholarship — context required</text>
+
+  <line x1="40" y1="284" x2="360" y2="284" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="200" y="299" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+</svg>

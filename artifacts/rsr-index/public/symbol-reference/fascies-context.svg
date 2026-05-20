@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" fill="#f8fafc"/>
+  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
+  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g transform="translate(200,165)">
+    <!-- bundle of rods -->
+    <rect x="-8" y="-90" width="16" height="170" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="-18" y="-78" width="14" height="148" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="4" y="-78" width="14" height="148" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="-26" y="-60" width="12" height="112" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="14" y="-60" width="12" height="112" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- binding straps -->
+    <rect x="-30" y="-50" width="60" height="8" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="-30" y="-10" width="60" height="8" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="-30" y="30" width="60" height="8" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+    <!-- axe head to the right -->
+    <polygon points="28,-30 50,-60 60,0 50,30" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- axe handle connection -->
+    <rect x="26" y="-5" width="24" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  </g>
+
+  <!-- annotation -->
+  <line x1="232" y1="138" x2="300" y2="115" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="302" y="113" font-family="monospace" font-size="8" fill="#94a3b8">axe blade</text>
+  <line x1="175" y1="165" x2="110" y2="165" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="40" y="163" font-family="monospace" font-size="8" fill="#94a3b8">bound rods</text>
+
+  <text x="200" y="266" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">Appears in US Capitol, Lincoln Memorial — context essential</text>
+
+  <line x1="40" y1="280" x2="360" y2="280" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="200" y="295" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+</svg>

@@ -91,6 +91,11 @@ export function SymbolDetail() {
                 Credit: {img!.credit} &middot; License: {img!.license} &middot;{' '}
                 <a href={img!.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">Source</a>
               </p>
+              {img!.license === 'Original RSR INDEX educational asset' && (
+                <p className="text-[10px] text-slate-400 text-center font-mono mt-2 italic leading-relaxed">
+                  This visual is an original RSR INDEX educational reference, not an endorsement, reproduction of propaganda, or third-party database asset.
+                </p>
+              )}
             </div>
           ) : (
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-start gap-4">

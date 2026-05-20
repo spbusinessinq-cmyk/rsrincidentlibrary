@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" fill="#f8fafc"/>
+  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
+  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Abstract frog silhouette — NOT Furie artwork -->
+  <g transform="translate(200,155)">
+    <!-- body -->
+    <ellipse cx="0" cy="20" rx="55" ry="50" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- head -->
+    <ellipse cx="0" cy="-32" rx="50" ry="42" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- eyes (bulging, frog-style) -->
+    <circle cx="-22" cy="-52" r="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="22" cy="-52" r="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="-22" cy="-52" r="6" fill="#cbd5e1"/>
+    <circle cx="22" cy="-52" r="6" fill="#cbd5e1"/>
+    <!-- nostrils -->
+    <circle cx="-8" cy="-22" r="3" fill="#94a3b8"/>
+    <circle cx="8" cy="-22" r="3" fill="#94a3b8"/>
+    <!-- mouth — neutral, flat -->
+    <path d="M -20 -6 Q 0 2 20 -6" stroke="#94a3b8" stroke-width="2" fill="none"/>
+    <!-- arms -->
+    <ellipse cx="-62" cy="20" rx="14" ry="28" transform="rotate(20,-62,20)" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <ellipse cx="62" cy="20" rx="14" ry="28" transform="rotate(-20,62,20)" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- legs -->
+    <ellipse cx="-38" cy="65" rx="20" ry="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <ellipse cx="38" cy="65" rx="20" ry="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <text x="200" y="258" font-family="monospace" font-size="8.5" fill="#94a3b8" text-anchor="middle">Abstract frog icon — not Furie artwork / not original Pepe character</text>
+  <text x="200" y="270" font-family="monospace" font-size="8.5" fill="#94a3b8" text-anchor="middle">Neutral meme-culture reference graphic for contextual discussion only</text>
+
+  <line x1="40" y1="284" x2="360" y2="284" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="200" y="299" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+</svg>

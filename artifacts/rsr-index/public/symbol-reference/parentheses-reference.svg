@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" fill="#f8fafc"/>
+  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
+  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Triple parentheses illustration -->
+  <!-- Outer pair -->
+  <text x="60" y="200" font-family="monospace" font-size="100" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1">(((</text>
+  <text x="248" y="200" font-family="monospace" font-size="100" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1">)))</text>
+
+  <!-- Label for inner text placeholder -->
+  <rect x="155" y="110" width="90" height="80" rx="4" fill="#fef9c3" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="200" y="148" font-family="monospace" font-size="10" fill="#92400e" text-anchor="middle">target</text>
+  <text x="200" y="163" font-family="monospace" font-size="10" fill="#92400e" text-anchor="middle">name</text>
+
+  <!-- Brace labels -->
+  <line x1="65" y1="218" x2="65" y2="236" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="65" y="250" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">outer</text>
+  <line x1="118" y1="218" x2="118" y2="236" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="118" y="250" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">middle</text>
+  <line x1="155" y1="218" x2="155" y2="236" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="155" y="250" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">inner</text>
+
+  <text x="200" y="275" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">Typographic harassment convention — unambiguously antisemitic origin</text>
+
+  <line x1="40" y1="290" x2="360" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="200" y="305" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+</svg>

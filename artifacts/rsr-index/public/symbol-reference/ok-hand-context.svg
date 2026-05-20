@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" fill="#f8fafc"/>
+  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
+  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g transform="translate(200,165)">
+    <!-- palm -->
+    <ellipse cx="10" cy="20" rx="38" ry="50" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- three extended fingers -->
+    <rect x="22" y="-60" width="14" height="70" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="38" y="-52" width="14" height="65" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="54" y="-44" width="14" height="58" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- circle formed by thumb and index -->
+    <circle cx="-18" cy="-18" r="22" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+    <!-- thumb -->
+    <ellipse cx="-30" cy="-6" rx="10" ry="24" transform="rotate(-30,-30,-6)" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- index finger curl -->
+    <ellipse cx="-8" cy="-32" rx="9" ry="20" transform="rotate(20,-8,-32)" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- annotation callouts -->
+  <line x1="162" y1="147" x2="90" y2="120" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="40" y="118" font-family="monospace" font-size="8" fill="#94a3b8">circle form</text>
+  <text x="40" y="128" font-family="monospace" font-size="8" fill="#94a3b8">(thumb + index)</text>
+  <line x1="246" y1="130" x2="310" y2="108" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="312" y="106" font-family="monospace" font-size="8" fill="#94a3b8">3 raised</text>
+  <text x="312" y="116" font-family="monospace" font-size="8" fill="#94a3b8">fingers</text>
+
+  <text x="200" y="264" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">Context &amp; co-occurring symbols essential to any assessment</text>
+
+  <line x1="40" y1="278" x2="360" y2="278" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="200" y="293" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+</svg>

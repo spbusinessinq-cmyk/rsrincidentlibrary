@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" fill="#f8fafc"/>
+  <text x="200" y="22" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle" letter-spacing="2">RSR INDEX EDUCATIONAL REFERENCE</text>
+  <line x1="40" y1="30" x2="360" y2="30" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- "14" block -->
+  <rect x="60" y="70" width="120" height="120" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="120" y="155" font-family="monospace" font-size="64" font-weight="bold" fill="#64748b" text-anchor="middle">14</text>
+
+  <!-- "88" block -->
+  <rect x="220" y="70" width="120" height="120" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="280" y="155" font-family="monospace" font-size="64" font-weight="bold" fill="#64748b" text-anchor="middle">88</text>
+
+  <!-- annotations -->
+  <line x1="120" y1="196" x2="120" y2="220" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="120" y="232" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">14-word slogan code</text>
+
+  <line x1="280" y1="196" x2="280" y2="220" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="280" y="232" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">H=8 → "HH" encoding</text>
+
+  <!-- combined arrow -->
+  <text x="200" y="136" font-family="monospace" font-size="20" fill="#cbd5e1" text-anchor="middle">+</text>
+  <line x1="120" y1="248" x2="280" y2="248" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="200" y="264" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">combined identity signal</text>
+
+  <line x1="40" y1="292" x2="360" y2="292" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="200" y="307" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">STRUCTURAL DIAGRAM — ANALYTICAL USE ONLY</text>
+</svg>
