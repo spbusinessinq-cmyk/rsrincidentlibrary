@@ -4,7 +4,10 @@ import type { IncidentEntry } from '@/data/types';
 
 interface Props {
   incidents: IncidentEntry[];
-  victimMode: boolean;
+  victimCentered?: boolean;
+  height?: string;
+  /** @deprecated use victimCentered */
+  victimMode?: boolean;
 }
 
 const TYPE_COLORS: Record<string, string> = {
@@ -14,11 +17,12 @@ const TYPE_COLORS: Record<string, string> = {
   RELIGIOUS_SITE: '#a855f7',
   POLITICAL_VIOLENCE: '#ec4899',
   VEHICLE_ATTACK: '#f59e0b',
-  PREVENTED_PLOT: '#22c55e',
+  PREVENTED_PLOT: '#16a34a',
   IDEOLOGICAL_VIOLENCE: '#ef4444',
 };
 
-export function MapView({ incidents, victimMode }: Props) {
+export function MapView({ incidents, victimCentered, victimMode, height = '420px' }: Props) {
+  const isVictimCentered = victimCentered ?? victimMode ?? false;
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<ReturnType<typeof import('leaflet').map> | null>(null);
 
@@ -31,11 +35,7 @@ export function MapView({ incidents, victimMode }: Props) {
 
       // Fix default icon
       delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
-      L.Icon.Default.mergeOptions({
-        iconRetinaUrl: '',
-        iconUrl: '',
-        shadowUrl: '',
-      });
+      L.Icon.Default.mergeOptions({ iconRetinaUrl: '', iconUrl: '', shadowUrl: '' });
 
       if (!containerRef.current || !mounted) return;
 
@@ -47,42 +47,42 @@ export function MapView({ incidents, victimMode }: Props) {
       });
       mapRef.current = map;
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://carto.com/">CartoDB</a>',
+      // Light tile provider
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
         subdomains: 'abcd',
         maxZoom: 19,
       }).addTo(map);
 
       incidents.forEach(inc => {
-        const color = TYPE_COLORS[inc.type] || '#94a3b8';
+        const color = TYPE_COLORS[inc.type] ?? '#94a3b8';
         const marker = L.circleMarker([inc.location.lat, inc.location.lng], {
           radius: Math.max(6, Math.min(18, 6 + (inc.casualties.killed / 5))),
           fillColor: color,
-          fillOpacity: 0.85,
-          color: '#000',
-          weight: 1.5,
+          fillOpacity: 0.8,
+          color: '#fff',
+          weight: 2,
         });
 
-        const popupContent = victimMode
-          ? `<div style="background:#0f1117;border:1px solid #1e293b;padding:12px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#e2e8f0;min-width:220px">
-              <div style="color:#10b981;font-size:9px;letter-spacing:2px;margin-bottom:6px">VICTIM-CENTERED VIEW</div>
-              <div style="font-weight:700;font-size:12px;margin-bottom:4px">${inc.title}</div>
-              <div style="color:#94a3b8;margin-bottom:8px">${inc.date} — ${inc.location.city}, ${inc.location.country}</div>
-              <div style="color:#ef4444;margin-bottom:8px">${inc.casualties.killed} killed • ${inc.casualties.injured} injured</div>
-              <div style="color:#94a3b8;font-size:10px;line-height:1.6">${inc.victimCenteredNote}</div>
+        const baseStyle = 'font-family:system-ui,sans-serif;font-size:12px;min-width:240px;';
+
+        const popupContent = isVictimCentered
+          ? `<div style="${baseStyle}padding:12px;">
+              <div style="font-size:9px;letter-spacing:2px;color:#15803d;font-weight:700;margin-bottom:6px;text-transform:uppercase;">Victim-Centered View</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#0f172a;">${inc.location.city}, ${inc.location.country}</div>
+              <div style="color:#64748b;margin-bottom:8px;font-size:11px;">${inc.date}</div>
+              <div style="color:#dc2626;margin-bottom:8px;font-weight:600;">${inc.casualties.killed} killed &bull; ${inc.casualties.injured} injured</div>
+              <div style="color:#475569;font-size:11px;line-height:1.6;">${inc.victimCenteredNote}</div>
             </div>`
-          : `<div style="background:#0f1117;border:1px solid #1e293b;padding:12px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#e2e8f0;min-width:220px">
-              <div style="font-weight:700;font-size:12px;margin-bottom:4px">${inc.title}</div>
-              <div style="color:#94a3b8;margin-bottom:4px">${inc.date} — ${inc.location.city}, ${inc.location.country}</div>
-              <div style="color:#ef4444;margin-bottom:8px">${inc.casualties.killed} killed • ${inc.casualties.injured} injured</div>
-              <div style="color:#94a3b8;font-size:10px;margin-bottom:4px"><strong>Motive:</strong> ${inc.motive}</div>
-              <div style="font-size:10px;color:#94a3b8">${inc.summary.substring(0, 180)}...</div>
+          : `<div style="${baseStyle}padding:12px;">
+              <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#0f172a;">${inc.title}</div>
+              <div style="color:#64748b;margin-bottom:6px;font-size:11px;">${inc.date} &mdash; ${inc.location.city}, ${inc.location.country}</div>
+              <div style="color:#dc2626;margin-bottom:8px;font-weight:600;">${inc.casualties.killed} killed &bull; ${inc.casualties.injured} injured</div>
+              <div style="color:#475569;font-size:11px;margin-bottom:4px;"><strong>Motive:</strong> ${inc.motive}</div>
+              <div style="font-size:11px;color:#64748b;line-height:1.5;">${inc.summary.substring(0, 160)}...</div>
             </div>`;
 
-        marker.bindPopup(popupContent, {
-          maxWidth: 300,
-          className: 'rsr-popup',
-        });
+        marker.bindPopup(popupContent, { maxWidth: 300 });
         marker.addTo(map);
       });
     };
@@ -96,9 +96,9 @@ export function MapView({ incidents, victimMode }: Props) {
         mapRef.current = null;
       }
     };
-  }, [incidents, victimMode]);
+  }, [incidents, isVictimCentered]);
 
   return (
-    <div ref={containerRef} className="w-full h-full" style={{ minHeight: 400 }} />
+    <div ref={containerRef} className="w-full" style={{ height }} />
   );
 }

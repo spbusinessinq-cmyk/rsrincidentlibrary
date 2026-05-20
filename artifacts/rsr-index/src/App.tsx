@@ -2,8 +2,9 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
+
 import { HomePage } from "@/pages/HomePage";
-import { IndexLibrary } from "@/pages/IndexLibrary";
+import { Library } from "@/pages/Library";
 import { IncidentIntelligence } from "@/pages/IncidentIntelligence";
 import { IdeologyArchive } from "@/pages/IdeologyArchive";
 import { NetworkEcosystems } from "@/pages/NetworkEcosystems";
@@ -18,28 +19,53 @@ import { SourceVault } from "@/pages/SourceVault";
 import { Methodology } from "@/pages/Methodology";
 import { Ethics } from "@/pages/Ethics";
 import { EntryDetail } from "@/pages/EntryDetail";
+import { ResearchAnnex } from "@/pages/ResearchAnnex";
+import { Corrections } from "@/pages/Corrections";
+import { DataSources } from "@/pages/DataSources";
+import { ImageEthics } from "@/pages/ImageEthics";
+import { MapPage } from "@/pages/MapPage";
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
     <Switch>
+      {/* Primary routes */}
       <Route path="/" component={HomePage} />
-      <Route path="/index-library" component={IndexLibrary} />
-      <Route path="/incident-intelligence" component={IncidentIntelligence} />
-      <Route path="/ideology-archive" component={IdeologyArchive} />
-      <Route path="/network-ecosystems" component={NetworkEcosystems} />
+      <Route path="/library" component={Library} />
+      <Route path="/incidents" component={IncidentIntelligence} />
+      <Route path="/ideologies" component={IdeologyArchive} />
+      <Route path="/dossiers" component={GroupDossiers} />
+      <Route path="/map" component={MapPage} />
+
+      {/* Secondary library routes */}
       <Route path="/internet-culture" component={InternetCulture} />
-      <Route path="/group-dossiers" component={GroupDossiers} />
-      <Route path="/symbol-index" component={SymbolIndex} />
+      <Route path="/symbols" component={SymbolIndex} />
       <Route path="/timeline" component={Timeline} />
       <Route path="/platform-watch" component={PlatformWatch} />
       <Route path="/case-files/:id" component={CaseFileDetail} />
       <Route path="/case-files" component={CaseFiles} />
       <Route path="/source-vault" component={SourceVault} />
+
+      {/* Research annex */}
+      <Route path="/research-annex" component={ResearchAnnex} />
       <Route path="/methodology" component={Methodology} />
       <Route path="/ethics" component={Ethics} />
+      <Route path="/data-sources" component={DataSources} />
+      <Route path="/image-ethics" component={ImageEthics} />
+      <Route path="/corrections" component={Corrections} />
+
+      {/* Detail / search */}
       <Route path="/entry/:id" component={EntryDetail} />
+
+      {/* Legacy redirects (old slugs kept working) */}
+      <Route path="/index-library" component={Library} />
+      <Route path="/incident-intelligence" component={IncidentIntelligence} />
+      <Route path="/ideology-archive" component={IdeologyArchive} />
+      <Route path="/network-ecosystems" component={NetworkEcosystems} />
+      <Route path="/group-dossiers" component={GroupDossiers} />
+      <Route path="/symbol-index" component={SymbolIndex} />
+
       <Route component={NotFound} />
     </Switch>
   );

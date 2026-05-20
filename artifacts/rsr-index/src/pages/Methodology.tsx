@@ -1,4 +1,4 @@
-import { FlaskConical } from 'lucide-react';
+import { FlaskConical, ShieldCheck } from 'lucide-react';
 import { Layout } from '@/components/shared/Layout';
 import { PageHeader } from '@/components/shared/PageHeader';
 
@@ -39,9 +39,9 @@ Scores below 70% are flagged for additional review. Scores below 50% require exp
   },
   {
     heading: '4. Verification Status Definitions',
-    content: `VERIFIED: The core factual claims are supported by multiple independent, high-quality sources with no significant contradictory evidence.
+    content: `SOURCED: The core factual claims are supported by multiple independent, high-quality sources with no significant contradictory evidence.
 
-PARTIALLY VERIFIED: Core claims are supported by limited or single sources, or there are minor inconsistencies between available sources that do not affect the overall analytical conclusion.
+PARTIAL: Core claims are supported by limited or single sources, or there are minor inconsistencies between available sources that do not affect the overall analytical conclusion.
 
 DISPUTED: Significant expert or source disagreement exists about core factual claims. Entry represents the dominant analytical position with documentation of the dispute.
 
@@ -75,32 +75,35 @@ export function Methodology() {
         icon={FlaskConical}
         title="Methodology"
         subtitle="Research standards, classification criteria, and analytical framework"
-        badge="RSR INDEX / METHODOLOGY"
+        badge="Methodology"
       />
 
-      <div className="max-w-3xl mx-auto px-6 py-8 space-y-8">
-        <div className="p-4 bg-emerald-500/5 border border-emerald-500/15 rounded-sm">
-          <p className="font-mono text-[10px] text-emerald-400 leading-relaxed">
-            RSR INDEX is a public research and education platform. All analytical judgments reflect the documented state of knowledge in counter-extremism, radicalization research, and threat assessment literature. This platform does not conduct independent investigations. It synthesizes and organizes existing documented knowledge from government, academic, and civil society sources.
-          </p>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div className="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="w-4 h-4 text-green-700 mt-0.5 shrink-0" />
+            <p className="text-sm text-green-800 leading-relaxed">
+              RSR INDEX is a public research and education platform. All analytical judgments reflect the documented state of knowledge in counter-extremism, radicalization research, and threat assessment literature. This platform does not conduct independent investigations. It synthesizes and organizes existing documented knowledge from government, academic, and civil society sources.
+            </p>
+          </div>
         </div>
 
         {SECTIONS.map((section, i) => (
           <div key={i} data-testid={`methodology-section-${i}`}>
-            <h2 className="font-['Orbitron'] text-sm font-bold text-slate-200 tracking-wide mb-3 pb-2 border-b border-white/[0.06]">
+            <h2 className="text-lg font-bold text-slate-900 mb-3 pb-3 border-b border-slate-200">
               {section.heading}
             </h2>
             <div className="space-y-3">
               {section.content.split('\n\n').map((para, pi) => (
-                <p key={pi} className="text-sm text-slate-400 leading-relaxed">{para}</p>
+                <p key={pi} className="text-sm text-slate-600 leading-relaxed">{para}</p>
               ))}
             </div>
           </div>
         ))}
 
-        <div className="border-t border-white/[0.06] pt-6">
-          <p className="font-mono text-[9px] text-slate-700 leading-relaxed">
-            Methodology documentation current as of November 2024. For questions about specific entries or analytical judgments, contact the editorial team through the platform's feedback mechanism.
+        <div className="border-t border-slate-200 pt-6">
+          <p className="text-xs text-slate-400 leading-relaxed font-mono">
+            Methodology documentation current as of November 2024. For questions about specific entries or analytical judgments, submit a correction through the platform's corrections page.
           </p>
         </div>
       </div>

@@ -1,27 +1,33 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import {
-  BookOpen, AlertTriangle, Brain, Network, Globe, Users, Hash,
-  Clock, Monitor, FolderOpen, Archive, FlaskConical, ShieldAlert,
-  Menu, X, Search, ChevronRight,
-} from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ExternalLink } from 'lucide-react';
 import { SearchModal } from './SearchModal';
+import { SiteFooter } from './SiteFooter';
 
-const NAV_ITEMS = [
-  { href: '/', label: 'Overview', icon: Globe },
-  { href: '/index-library', label: 'INDEX Library', icon: BookOpen },
-  { href: '/incident-intelligence', label: 'Incident Intelligence', icon: AlertTriangle },
-  { href: '/ideology-archive', label: 'Ideology Archive', icon: Brain },
-  { href: '/network-ecosystems', label: 'Network Ecosystems', icon: Network },
-  { href: '/internet-culture', label: 'Internet Culture', icon: Monitor },
-  { href: '/group-dossiers', label: 'Group Dossiers', icon: Users },
-  { href: '/symbol-index', label: 'Symbol Index', icon: Hash },
-  { href: '/timeline', label: 'Timeline', icon: Clock },
-  { href: '/platform-watch', label: 'Platform Watch', icon: Monitor },
-  { href: '/case-files', label: 'Case Files', icon: FolderOpen },
-  { href: '/source-vault', label: 'Source Vault', icon: Archive },
-  { href: '/methodology', label: 'Methodology', icon: FlaskConical },
-  { href: '/ethics', label: 'Ethics & Safety', icon: ShieldAlert },
+const PRIMARY_NAV = [
+  { href: '/', label: 'Overview' },
+  { href: '/library', label: 'Library' },
+  { href: '/incidents', label: 'Incidents' },
+  { href: '/ideologies', label: 'Ideologies' },
+  { href: '/dossiers', label: 'Dossiers' },
+  { href: '/map', label: 'Map' },
+];
+
+const MORE_NAV = [
+  { href: '/internet-culture', label: 'Internet Culture' },
+  { href: '/symbols', label: 'Symbols & Language' },
+  { href: '/timeline', label: 'Timeline' },
+  { href: '/platform-watch', label: 'Platform Watch' },
+  { href: '/case-files', label: 'Case Files' },
+  { href: '/source-vault', label: 'Source Vault' },
+];
+
+const RESEARCH_NAV = [
+  { href: '/research-annex', label: 'Research Annex' },
+  { href: '/methodology', label: 'Methodology' },
+  { href: '/ethics', label: 'Ethics & Safety' },
+  { href: '/data-sources', label: 'Data Sources' },
+  { href: '/image-ethics', label: 'Image Ethics' },
 ];
 
 interface Props {
@@ -32,111 +38,205 @@ export function Layout({ children }: Props) {
   const [location] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [researchOpen, setResearchOpen] = useState(false);
 
   const openSearch = useCallback(() => setSearchOpen(true), []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
+  useEffect(() => {
+    setMobileOpen(false);
+    setMoreOpen(false);
+    setResearchOpen(false);
+  }, [location]);
+
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey))) {
+        e.preventDefault();
+        openSearch();
+      }
+    };
+    document.addEventListener('keydown', down);
+    return () => document.removeEventListener('keydown', down);
+  }, [openSearch]);
+
+  const isActive = (href: string) =>
+    href === '/' ? location === '/' : location.startsWith(href);
+
+  const navLinkClass = (href: string) =>
+    `text-sm font-medium transition-colors px-1 py-0.5 border-b-2 ${
+      isActive(href)
+        ? 'text-green-800 border-green-700'
+        : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
+    }`;
+
   return (
-    <div className="min-h-screen bg-[#0a0b0d] flex flex-col">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-40 h-12 bg-[#0a0b0d]/95 backdrop-blur-sm border-b border-white/[0.06] flex items-center px-4 gap-4">
-        <button
-          className="lg:hidden text-slate-500 hover:text-slate-300"
-          onClick={() => setMobileOpen(v => !v)}
-          data-testid="button-mobile-menu"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
-        <Link href="/">
-          <span className="font-['Orbitron'] text-sm font-bold text-emerald-400 tracking-widest cursor-pointer hover:text-emerald-300 transition-colors">
-            RSR INDEX
-          </span>
-        </Link>
-        <div className="hidden sm:flex items-center gap-2 text-[10px] font-mono text-slate-600">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          SIGNAL ACTIVE
-        </div>
-        <div className="flex-1" />
-        <button
-          onClick={openSearch}
-          className="flex items-center gap-2 bg-white/[0.04] border border-white/[0.06] hover:border-emerald-500/30 rounded-sm px-3 py-1.5 text-xs font-mono text-slate-500 hover:text-slate-300 transition-all"
-          data-testid="button-open-search"
-        >
-          <Search className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Search INDEX...</span>
-          <span className="hidden sm:inline text-slate-700 ml-1">⌘K</span>
-        </button>
-      </header>
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Top header */}
+      <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center h-14 gap-6">
+            {/* Logo */}
+            <Link href="/">
+              <div className="flex items-baseline gap-2 cursor-pointer shrink-0">
+                <span className="font-['Orbitron'] text-lg font-black text-slate-900 tracking-wider">
+                  RSR
+                </span>
+                <span className="font-['Orbitron'] text-lg font-black text-green-800 tracking-wider">
+                  INDEX
+                </span>
+                <span className="hidden sm:inline text-[10px] text-slate-400 font-medium ml-1">
+                  Public Research Library
+                </span>
+              </div>
+            </Link>
 
-      <div className="flex flex-1 pt-12">
-        {/* Mobile overlay */}
-        {mobileOpen && (
-          <div
-            className="fixed inset-0 z-30 bg-black/70 lg:hidden"
-            onClick={() => setMobileOpen(false)}
-          />
-        )}
+            {/* Desktop nav */}
+            <nav className="hidden lg:flex items-center gap-5 ml-2">
+              {PRIMARY_NAV.map(({ href, label }) => (
+                <Link key={href} href={href}>
+                  <span className={navLinkClass(href)}>{label}</span>
+                </Link>
+              ))}
 
-        {/* Sidebar */}
-        <aside
-          className={`fixed top-12 left-0 bottom-0 z-30 w-56 bg-[#0a0b0d] border-r border-white/[0.06] overflow-y-auto transition-transform duration-200 ${
-            mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-          }`}
-        >
-          <div className="py-4">
-            {mobileOpen && (
-              <button
-                className="absolute top-3 right-3 text-slate-600 hover:text-slate-400 lg:hidden"
-                onClick={() => setMobileOpen(false)}
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+              {/* More dropdown */}
+              <div className="relative">
+                <button
+                  className="flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors py-0.5"
+                  onClick={() => { setMoreOpen(v => !v); setResearchOpen(false); }}
+                  data-testid="nav-more-dropdown"
+                >
+                  More
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${moreOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {moreOpen && (
+                  <div className="absolute top-full left-0 mt-1 w-52 bg-white border border-slate-200 rounded-lg shadow-lg py-1 z-50">
+                    {MORE_NAV.map(({ href, label }) => (
+                      <Link key={href} href={href}>
+                        <div className={`px-4 py-2 text-sm cursor-pointer transition-colors ${isActive(href) ? 'text-green-800 bg-green-50' : 'text-slate-700 hover:bg-slate-50'}`}>
+                          {label}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-            <div className="px-3 pb-3 mb-1">
-              <p className="font-mono text-[9px] text-slate-700 tracking-widest uppercase">Navigation</p>
-            </div>
-
-            <nav className="space-y-0.5 px-2">
-              {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-                const isActive = location === href || (href !== '/' && location.startsWith(href));
-                return (
-                  <Link key={href} href={href}>
-                    <div
-                      className={`flex items-center gap-2.5 px-2 py-1.5 rounded-sm text-xs cursor-pointer transition-all group ${
-                        isActive
-                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                          : 'text-slate-500 hover:text-slate-300 hover:bg-white/[0.03]'
-                      }`}
-                      data-testid={`nav-${label.toLowerCase().replace(/\s+/g, '-')}`}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-emerald-500' : 'text-slate-600 group-hover:text-slate-400'}`} />
-                      <span className="font-mono text-[11px] tracking-wide">{label}</span>
-                      {isActive && <ChevronRight className="w-3 h-3 ml-auto text-emerald-600" />}
-                    </div>
-                  </Link>
-                );
-              })}
+              {/* Research Annex dropdown */}
+              <div className="relative">
+                <button
+                  className={`flex items-center gap-1 text-sm font-medium transition-colors py-0.5 border-b-2 ${
+                    isActive('/research-annex') || isActive('/methodology') || isActive('/ethics') || isActive('/data-sources') || isActive('/image-ethics')
+                      ? 'text-green-800 border-green-700'
+                      : 'text-slate-600 border-transparent hover:text-slate-900'
+                  }`}
+                  onClick={() => { setResearchOpen(v => !v); setMoreOpen(false); }}
+                  data-testid="nav-research-annex"
+                >
+                  Research Annex
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${researchOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {researchOpen && (
+                  <div className="absolute top-full left-0 mt-1 w-52 bg-white border border-slate-200 rounded-lg shadow-lg py-1 z-50">
+                    {RESEARCH_NAV.map(({ href, label }) => (
+                      <Link key={href} href={href}>
+                        <div className={`px-4 py-2 text-sm cursor-pointer transition-colors ${isActive(href) ? 'text-green-800 bg-green-50' : 'text-slate-700 hover:bg-slate-50'}`}>
+                          {label}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             </nav>
 
-            <div className="px-4 mt-6 pt-4 border-t border-white/[0.04]">
-              <p className="font-mono text-[9px] text-slate-700 leading-relaxed">
-                PUBLIC RESEARCH SYSTEM<br />
-                NO GLORIFICATION<br />
-                VICTIM-CENTERED<br />
-                SOURCE-VERIFIED
-              </p>
+            <div className="flex-1" />
+
+            {/* Right actions */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={openSearch}
+                className="flex items-center gap-2 bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-lg px-3 py-1.5 text-sm text-slate-500 hover:text-slate-700 transition-all"
+                data-testid="button-open-search"
+              >
+                <Search className="w-4 h-4" />
+                <span className="hidden sm:inline">Search</span>
+                <kbd className="hidden sm:inline text-[10px] bg-white border border-slate-200 rounded px-1 py-0.5 text-slate-400 ml-1">⌘K</kbd>
+              </button>
+              <Link href="/corrections">
+                <button className="hidden sm:flex items-center gap-1.5 bg-green-800 hover:bg-green-900 text-white rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors">
+                  Submit Correction
+                </button>
+              </Link>
+              {/* Mobile menu toggle */}
+              <button
+                className="lg:hidden p-1.5 text-slate-500 hover:text-slate-700 rounded"
+                onClick={() => setMobileOpen(v => !v)}
+                data-testid="button-mobile-menu"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
           </div>
-        </aside>
+        </div>
 
-        {/* Main content */}
-        <main className="flex-1 lg:ml-56 min-w-0">
-          {children}
-        </main>
-      </div>
+        {/* Mobile menu */}
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-slate-100 bg-white pb-4">
+            <div className="max-w-7xl mx-auto px-4 pt-3 space-y-1">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2 font-mono">Navigation</p>
+              {[...PRIMARY_NAV, ...MORE_NAV].map(({ href, label }) => (
+                <Link key={href} href={href}>
+                  <div
+                    className={`px-3 py-2 rounded-md text-sm font-medium cursor-pointer transition-colors ${
+                      isActive(href) ? 'bg-green-50 text-green-800' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {label}
+                  </div>
+                </Link>
+              ))}
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-3 mb-2 font-mono pt-2 border-t border-slate-100">Research</p>
+              {RESEARCH_NAV.map(({ href, label }) => (
+                <Link key={href} href={href}>
+                  <div
+                    className={`px-3 py-2 rounded-md text-sm font-medium cursor-pointer transition-colors ${
+                      isActive(href) ? 'bg-green-50 text-green-800' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {label}
+                  </div>
+                </Link>
+              ))}
+              <div className="pt-3 border-t border-slate-100">
+                <Link href="/corrections">
+                  <button className="w-full bg-green-800 hover:bg-green-900 text-white rounded-lg px-3 py-2 text-sm font-semibold transition-colors">
+                    Submit Correction
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
 
+      {/* Click outside to close dropdowns */}
+      {(moreOpen || researchOpen) && (
+        <div
+          className="fixed inset-0 z-30"
+          onClick={() => { setMoreOpen(false); setResearchOpen(false); }}
+        />
+      )}
+
+      {/* Main content */}
+      <main className="flex-1">
+        {children}
+      </main>
+
+      <SiteFooter />
       <SearchModal open={searchOpen} onClose={closeSearch} />
     </div>
   );

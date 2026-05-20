@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Archive } from 'lucide-react';
+import { Archive, Search } from 'lucide-react';
 import { Layout } from '@/components/shared/Layout';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { VerificationBadge } from '@/components/shared/VerificationBadge';
@@ -7,16 +7,16 @@ import { sources } from '@/data/sources';
 import type { SourceLabel, VerificationStatus } from '@/data/types';
 
 const LABEL_COLORS: Record<SourceLabel, string> = {
-  DOJ: 'text-blue-400 bg-blue-900/20 border-blue-800',
-  FBI: 'text-blue-300 bg-blue-900/30 border-blue-700',
-  DHS: 'text-emerald-400 bg-emerald-900/20 border-emerald-800',
-  COURT_RECORDS: 'text-purple-400 bg-purple-900/20 border-purple-800',
-  ACADEMIC: 'text-amber-400 bg-amber-900/20 border-amber-800',
-  LOCAL_REPORTING: 'text-slate-300 bg-slate-800/30 border-slate-700',
-  INVESTIGATIVE: 'text-orange-400 bg-orange-900/20 border-orange-800',
-  PUBLIC_STATEMENT: 'text-sky-400 bg-sky-900/20 border-sky-800',
-  ARCHIVE: 'text-slate-400 bg-slate-800/20 border-slate-700',
-  WATCHDOG: 'text-red-400 bg-red-900/20 border-red-800',
+  DOJ: 'text-blue-800 bg-blue-50 border-blue-200',
+  FBI: 'text-blue-700 bg-blue-50 border-blue-200',
+  DHS: 'text-green-800 bg-green-50 border-green-200',
+  COURT_RECORDS: 'text-purple-800 bg-purple-50 border-purple-200',
+  ACADEMIC: 'text-amber-800 bg-amber-50 border-amber-200',
+  LOCAL_REPORTING: 'text-slate-700 bg-slate-100 border-slate-200',
+  INVESTIGATIVE: 'text-orange-800 bg-orange-50 border-orange-200',
+  PUBLIC_STATEMENT: 'text-sky-800 bg-sky-50 border-sky-200',
+  ARCHIVE: 'text-slate-600 bg-slate-100 border-slate-200',
+  WATCHDOG: 'text-red-800 bg-red-50 border-red-200',
 };
 
 const ALL_LABELS: SourceLabel[] = ['DOJ', 'FBI', 'DHS', 'COURT_RECORDS', 'ACADEMIC', 'LOCAL_REPORTING', 'INVESTIGATIVE', 'PUBLIC_STATEMENT', 'ARCHIVE', 'WATCHDOG'];
@@ -44,42 +44,49 @@ export function SourceVault() {
         icon={Archive}
         title="Source Vault"
         subtitle={`${sources.length} curated sources — government documents, academic research, investigative journalism`}
-        badge="RSR INDEX / SOURCES"
+        badge="Sources"
       />
 
-      <div className="p-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
         <div className="flex flex-col sm:flex-row gap-3 mb-4">
-          <input
-            type="search"
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            placeholder="Search sources..."
-            className="flex-1 bg-[#0f1117] border border-white/[0.08] rounded-sm px-3 py-2 text-sm font-mono text-slate-200 placeholder:text-slate-600 outline-none focus:border-emerald-500/40"
-            data-testid="input-source-search"
-          />
+          <div className="relative flex-1 max-w-sm">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <input
+              type="search"
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              placeholder="Search sources..."
+              className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-700/20 focus:border-green-700 transition-colors bg-white"
+              data-testid="input-source-search"
+            />
+          </div>
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value as VerificationStatus | 'ALL')}
-            className="bg-[#0f1117] border border-white/[0.08] text-xs font-mono text-slate-400 rounded-sm px-2 py-2 outline-none"
+            className="border border-slate-200 text-sm text-slate-700 rounded-lg px-3 py-2 outline-none bg-white focus:border-green-700 focus:ring-1 focus:ring-green-700/20 transition-colors"
             data-testid="select-source-status"
           >
-            <option value="ALL">ALL STATUSES</option>
-            {ALL_STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
+            <option value="ALL">All statuses</option>
+            {ALL_STATUSES.map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
           </select>
         </div>
 
         <div className="flex flex-wrap gap-1.5 mb-6">
           <button
             onClick={() => setLabelFilter('ALL')}
-            className={`font-mono text-[9px] px-2 py-1 rounded-sm border tracking-wider ${labelFilter === 'ALL' ? 'bg-white/10 border-white/20 text-slate-200' : 'border-white/[0.04] text-slate-600 hover:text-slate-400'}`}
+            className={`text-xs font-mono px-3 py-1.5 rounded-full border transition-colors ${labelFilter === 'ALL' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}`}
           >
-            ALL
+            All
           </button>
           {ALL_LABELS.map(label => (
             <button
               key={label}
               onClick={() => setLabelFilter(label === labelFilter ? 'ALL' : label)}
-              className={`font-mono text-[9px] px-2 py-1 rounded-sm border tracking-wider ${labelFilter === label ? LABEL_COLORS[label] : 'border-white/[0.04] text-slate-600 hover:text-slate-400'}`}
+              className={`text-xs font-mono px-3 py-1.5 rounded-full border transition-colors ${
+                labelFilter === label
+                  ? `${LABEL_COLORS[label]} font-semibold`
+                  : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
+              }`}
               data-testid={`filter-label-${label.toLowerCase()}`}
             >
               {label.replace(/_/g, ' ')}
@@ -87,24 +94,24 @@ export function SourceVault() {
           ))}
         </div>
 
-        <p className="font-mono text-[10px] text-slate-600 mb-4">{filtered.length} SOURCES</p>
+        <p className="text-xs text-slate-400 font-mono mb-4">{filtered.length} sources</p>
 
-        <div className="space-y-2">
+        <div className="space-y-3">
           {filtered.map(src => (
             <div
               key={src.id}
-              className="bg-[#0f1117] border border-white/[0.06] rounded-sm p-4 flex flex-col sm:flex-row gap-4"
+              className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row gap-4 hover:border-slate-300 transition-colors"
               data-testid={`source-row-${src.id}`}
             >
-              <div className="flex items-center gap-3 sm:w-32 sm:flex-col sm:items-start">
-                <span className={`font-mono text-[9px] font-bold border rounded px-1.5 py-0.5 ${LABEL_COLORS[src.label]}`}>
+              <div className="flex items-center gap-3 sm:w-36 sm:flex-col sm:items-start">
+                <span className={`font-mono text-[9px] font-bold border rounded-full px-2 py-0.5 ${LABEL_COLORS[src.label]}`}>
                   {src.label.replace(/_/g, ' ')}
                 </span>
-                <span className="font-mono text-[9px] text-slate-600">{src.year}</span>
+                <span className="font-mono text-[10px] text-slate-400">{src.year}</span>
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-sm font-semibold text-slate-200 mb-0.5">{src.title}</h3>
-                <p className="font-mono text-[10px] text-slate-500 mb-2">{src.organization}</p>
+                <h3 className="text-sm font-semibold text-slate-900 mb-0.5">{src.title}</h3>
+                <p className="text-xs text-slate-500 font-mono mb-2">{src.organization}</p>
                 <p className="text-xs text-slate-500 leading-relaxed">{src.summary}</p>
               </div>
               <div className="sm:w-28 shrink-0">
@@ -116,7 +123,7 @@ export function SourceVault() {
 
         {filtered.length === 0 && (
           <div className="text-center py-16">
-            <p className="font-mono text-xs text-slate-600">NO SOURCES MATCH CRITERIA</p>
+            <p className="text-sm text-slate-400">No sources match criteria.</p>
           </div>
         )}
       </div>

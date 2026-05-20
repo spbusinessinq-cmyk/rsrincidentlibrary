@@ -127,7 +127,7 @@ export function IndexLibrary() {
                 sourceCount={'sourceCount' in e ? e.sourceCount : undefined}
                 tags={'tags' in e ? e.tags : undefined}
                 type={e._type}
-                href={e._type === 'case-file' ? `/case-files/${e.id}` : `/entry/${e.id}`}
+                href={`/entry/${e.id}`}
               />
             </motion.div>
           ))}

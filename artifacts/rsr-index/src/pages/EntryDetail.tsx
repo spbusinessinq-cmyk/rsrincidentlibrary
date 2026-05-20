@@ -30,11 +30,11 @@ export function EntryDetail() {
     return (
       <Layout>
         <div className="flex flex-col items-center justify-center min-h-64 p-6">
-          <BookOpen className="w-8 h-8 text-slate-700 mb-3" />
-          <p className="font-mono text-xs text-slate-600 mb-4">ENTRY NOT FOUND</p>
-          <Link href="/index-library">
-            <button className="font-mono text-[10px] text-emerald-600 hover:text-emerald-400 flex items-center gap-1">
-              <ArrowLeft className="w-3 h-3" /> BACK TO INDEX
+          <BookOpen className="w-10 h-10 text-slate-300 mb-3" />
+          <p className="text-sm text-slate-500 mb-4">Entry not found</p>
+          <Link href="/library">
+            <button className="text-sm text-green-800 hover:text-green-700 flex items-center gap-1.5 font-medium">
+              <ArrowLeft className="w-3.5 h-3.5" /> Back to Library
             </button>
           </Link>
         </div>
@@ -60,42 +60,44 @@ export function EntryDetail() {
   return (
     <Layout>
       {/* Breadcrumb */}
-      <div className="px-6 py-3 border-b border-white/[0.06] flex items-center gap-2">
-        <Link href="/index-library">
-          <span className="font-mono text-[10px] text-slate-600 hover:text-slate-400 cursor-pointer">INDEX</span>
+      <div className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center gap-2">
+        <Link href="/library">
+          <span className="text-xs text-slate-500 hover:text-slate-700 cursor-pointer transition-colors">Library</span>
         </Link>
-        <ChevronRight className="w-3 h-3 text-slate-700" />
-        <span className="font-mono text-[10px] text-slate-600">{type.toUpperCase()}</span>
-        <ChevronRight className="w-3 h-3 text-slate-700" />
-        <span className="font-mono text-[10px] text-emerald-500 truncate">{entry.title.toUpperCase()}</span>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+        <span className="text-xs text-slate-500">{type}</span>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+        <span className="text-xs text-green-800 font-medium truncate">{entry.title}</span>
       </div>
 
-      <div className="max-w-3xl mx-auto px-6 py-8">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3 flex-wrap">
             <ClassificationBadge classification={entry.classification} size="md" />
-            <span className="font-mono text-[9px] text-slate-600 uppercase">{type}</span>
-            {hasCategory && <span className="font-mono text-[9px] text-slate-600">{(entry as { category: string }).category}</span>}
+            <span className="text-xs text-slate-500">{type}</span>
+            {hasCategory && <span className="text-xs text-slate-400">{(entry as { category: string }).category}</span>}
           </div>
-          <h1 className="font-['Orbitron'] text-2xl font-bold text-slate-100 tracking-wide mb-4">{entry.title}</h1>
-          <p className="text-sm text-slate-300 leading-relaxed border-l-2 border-emerald-600 pl-4">{entry.summary}</p>
+          <h1 className="text-2xl font-bold text-slate-900 mb-4 leading-tight">{entry.title}</h1>
+          <p className="text-sm text-slate-700 leading-relaxed border-l-4 border-green-700 pl-4 bg-green-50 rounded-r-lg py-3 pr-4">{entry.summary}</p>
         </div>
 
         {/* Metadata bar */}
-        <div className="flex flex-wrap items-center gap-4 mb-6 p-4 bg-[#0f1117] border border-white/[0.06] rounded-sm">
+        <div className="flex flex-wrap items-center gap-4 mb-6 p-4 bg-slate-50 border border-slate-200 rounded-xl">
           {hasVerification && <VerificationBadge status={(entry as { verificationStatus: 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'DISPUTED' | 'ARCHIVAL' | 'UNDER_REVIEW' }).verificationStatus} />}
           {hasConfidence && <ConfidenceScore score={(entry as { confidenceScore: number }).confidenceScore} showBar />}
           {hasSourceCount && <SourceCountBadge count={(entry as { sourceCount: number }).sourceCount} />}
           {hasStatus && (
-            <span className="font-mono text-[10px] font-semibold text-amber-400">{(entry as { status: string }).status}</span>
+            <span className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full font-mono">
+              {(entry as { status: string }).status}
+            </span>
           )}
           {hasFoundedEra && (
-            <span className="font-mono text-[10px] text-slate-500">EST. {(entry as { foundedEra: string }).foundedEra}</span>
+            <span className="text-xs text-slate-500 font-mono">Est. {(entry as { foundedEra: string }).foundedEra}</span>
           )}
           {hasRadicalizationRisk && (
-            <span className="font-mono text-[10px] text-red-400 font-semibold">
-              {(entry as { radicalizationRisk: string }).radicalizationRisk} RADICALIZATION RISK
+            <span className="text-xs text-red-700 font-semibold bg-red-50 border border-red-200 px-2 py-0.5 rounded-full font-mono">
+              {(entry as { radicalizationRisk: string }).radicalizationRisk} risk
             </span>
           )}
         </div>
@@ -103,10 +105,10 @@ export function EntryDetail() {
         {/* Description */}
         {hasDescription && (
           <div className="mb-6">
-            <h2 className="font-['Orbitron'] text-xs font-bold text-slate-400 tracking-wider mb-3">ANALYSIS</h2>
+            <h2 className="text-base font-bold text-slate-900 mb-3 pb-3 border-b border-slate-200">Analysis</h2>
             <div className="space-y-3">
               {((entry as { description: string }).description).split('\n\n').map((para, i) => (
-                <p key={i} className="text-sm text-slate-400 leading-relaxed">{para}</p>
+                <p key={i} className="text-sm text-slate-600 leading-relaxed">{para}</p>
               ))}
             </div>
           </div>
@@ -115,14 +117,14 @@ export function EntryDetail() {
         {/* Symbol-specific fields */}
         {hasOriginContext && (
           <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 bg-[#0f1117] border border-white/[0.06] rounded-sm">
-              <p className="font-mono text-[9px] text-slate-600 mb-2">ORIGIN CONTEXT</p>
-              <p className="text-sm text-slate-400">{(entry as { originContext: string }).originContext}</p>
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+              <p className="text-xs text-slate-400 font-mono mb-2 uppercase tracking-wide">Origin Context</p>
+              <p className="text-sm text-slate-700">{(entry as { originContext: string }).originContext}</p>
             </div>
             {hasExtremistMisuse && (
-              <div className="p-4 bg-amber-900/10 border border-amber-800/30 rounded-sm">
-                <p className="font-mono text-[9px] text-amber-700 mb-2">EXTREMIST MISUSE</p>
-                <p className="text-sm text-slate-400">{(entry as { extremistMisuse: string }).extremistMisuse}</p>
+              <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl">
+                <p className="text-xs text-amber-700 font-mono mb-2 uppercase tracking-wide">Extremist Misuse</p>
+                <p className="text-sm text-slate-700">{(entry as { extremistMisuse: string }).extremistMisuse}</p>
               </div>
             )}
           </div>
@@ -131,10 +133,10 @@ export function EntryDetail() {
         {/* Platforms */}
         {hasPlatforms && (entry as { platforms: string[] }).platforms.length > 0 && (
           <div className="mb-6">
-            <h2 className="font-['Orbitron'] text-xs font-bold text-slate-400 tracking-wider mb-3">ACTIVE PLATFORMS</h2>
+            <h2 className="text-base font-bold text-slate-900 mb-3 pb-3 border-b border-slate-200">Active Platforms</h2>
             <div className="flex flex-wrap gap-2">
               {(entry as { platforms: string[] }).platforms.map(p => (
-                <span key={p} className="font-mono text-xs text-slate-400 bg-white/[0.04] border border-white/[0.06] px-2 py-1 rounded-sm">{p}</span>
+                <span key={p} className="font-mono text-xs text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full">{p}</span>
               ))}
             </div>
           </div>
@@ -143,10 +145,10 @@ export function EntryDetail() {
         {/* Tags */}
         {hasTags && (entry as { tags: string[] }).tags.length > 0 && (
           <div className="mb-6">
-            <h2 className="font-['Orbitron'] text-xs font-bold text-slate-400 tracking-wider mb-3">TAGS</h2>
+            <h2 className="text-sm font-bold text-slate-700 mb-3 uppercase tracking-wide font-mono">Tags</h2>
             <div className="flex flex-wrap gap-1.5">
               {(entry as { tags: string[] }).tags.map(tag => (
-                <span key={tag} className="font-mono text-[10px] text-slate-500 bg-white/[0.03] border border-white/[0.05] px-2 py-0.5 rounded-sm">{tag}</span>
+                <span key={tag} className="font-mono text-[10px] text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">{tag}</span>
               ))}
             </div>
           </div>
@@ -155,13 +157,13 @@ export function EntryDetail() {
         {/* Related entries */}
         {hasRelatedIds && (entry as { relatedIds: string[] }).relatedIds.length > 0 && (
           <div className="mb-6">
-            <h2 className="font-['Orbitron'] text-xs font-bold text-slate-400 tracking-wider mb-3">RELATED ENTRIES</h2>
+            <h2 className="text-sm font-bold text-slate-700 mb-3 uppercase tracking-wide font-mono">Related Entries</h2>
             <div className="flex flex-wrap gap-2">
               {(entry as { relatedIds: string[] }).relatedIds.map(rid => {
                 const related = findEntry(rid);
                 return (
                   <Link key={rid} href={`/entry/${rid}`}>
-                    <span className="font-mono text-[10px] text-emerald-500 hover:text-emerald-300 bg-emerald-500/5 border border-emerald-500/15 px-2 py-1 rounded-sm cursor-pointer transition-colors">
+                    <span className="text-xs text-green-800 hover:text-green-700 bg-green-50 border border-green-200 px-3 py-1 rounded-full cursor-pointer transition-colors font-medium">
                       {related?.entry.title || rid}
                     </span>
                   </Link>
@@ -171,10 +173,10 @@ export function EntryDetail() {
           </div>
         )}
 
-        <div className="mt-8">
-          <Link href="/index-library">
-            <button className="font-mono text-[10px] text-emerald-600 hover:text-emerald-400 flex items-center gap-1 transition-colors">
-              <ArrowLeft className="w-3 h-3" /> BACK TO INDEX
+        <div className="mt-10 pt-6 border-t border-slate-200">
+          <Link href="/library">
+            <button className="text-sm text-green-800 hover:text-green-700 flex items-center gap-1.5 font-medium transition-colors">
+              <ArrowLeft className="w-4 h-4" /> Back to Library
             </button>
           </Link>
         </div>

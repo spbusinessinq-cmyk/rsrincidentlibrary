@@ -1,8 +1,8 @@
 const config = {
-  LOW: { label: 'LOW RISK', className: 'text-emerald-400 border-emerald-800 bg-emerald-900/20' },
-  MEDIUM: { label: 'MEDIUM RISK', className: 'text-amber-400 border-amber-800 bg-amber-900/20' },
-  HIGH: { label: 'HIGH RISK', className: 'text-orange-400 border-orange-800 bg-orange-900/20' },
-  CRITICAL: { label: 'CRITICAL RISK', className: 'text-red-400 border-red-800 bg-red-900/20' },
+  LOW: { label: 'Low Risk', className: 'text-green-700 border-green-200 bg-green-50' },
+  MEDIUM: { label: 'Medium Risk', className: 'text-amber-700 border-amber-200 bg-amber-50' },
+  HIGH: { label: 'High Risk', className: 'text-orange-700 border-orange-200 bg-orange-50' },
+  CRITICAL: { label: 'Critical Risk', className: 'text-red-700 border-red-200 bg-red-50' },
 };
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 export function RiskBadge({ level }: Props) {
   const { label, className } = config[level];
   return (
-    <span className={`inline-flex items-center font-mono text-[10px] font-semibold tracking-wider border rounded px-1.5 py-0.5 ${className}`}>
+    <span className={`inline-flex items-center font-mono text-[10px] font-semibold tracking-wide border rounded-full px-2 py-0.5 ${className}`}>
       {label}
     </span>
   );

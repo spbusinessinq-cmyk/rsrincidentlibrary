@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Hash } from 'lucide-react';
+import { Hash, Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Layout } from '@/components/shared/Layout';
 import { PageHeader } from '@/components/shared/PageHeader';
@@ -32,28 +32,29 @@ export function SymbolIndex() {
       <PageHeader
         icon={Hash}
         title="Symbol Index"
-        subtitle={`${symbols.length} documented symbols, codes, and dog whistles`}
-        badge="RSR INDEX / SYMBOLS"
+        subtitle={`${symbols.length} documented symbols, codes, and dogwhistles`}
+        badge="Symbols & Language"
       />
 
-      <div className="p-6">
-        <div className="flex flex-col sm:flex-row gap-3 mb-4">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+        <div className="relative max-w-sm mb-4">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             type="search"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search symbols..."
-            className="flex-1 bg-[#0f1117] border border-white/[0.08] rounded-sm px-3 py-2 text-sm font-mono text-slate-200 placeholder:text-slate-600 outline-none focus:border-emerald-500/40"
+            className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-700/20 focus:border-green-700 transition-colors bg-white"
             data-testid="input-symbol-search"
           />
         </div>
 
-        <div className="flex flex-wrap gap-1.5 mb-3">
+        <div className="flex flex-wrap gap-1.5 mb-6">
           {CATEGORIES.map(c => (
             <button
               key={c}
               onClick={() => setCatFilter(c)}
-              className={`font-mono text-[9px] px-2 py-1 rounded-sm border tracking-wider transition-colors ${catFilter === c ? 'bg-white/10 border-white/20 text-slate-200' : 'border-white/[0.04] text-slate-600 hover:text-slate-400'}`}
+              className={`text-xs font-mono px-3 py-1.5 rounded-full border transition-colors ${catFilter === c ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}`}
               data-testid={`filter-category-${c.toLowerCase()}`}
             >
               {c.replace(/_/g, ' ')}
@@ -61,7 +62,7 @@ export function SymbolIndex() {
           ))}
         </div>
 
-        <p className="font-mono text-[10px] text-slate-600 mb-4">{filtered.length} SYMBOLS</p>
+        <p className="text-xs text-slate-400 font-mono mb-4">{filtered.length} symbols</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((sym, i) => (
@@ -70,34 +71,39 @@ export function SymbolIndex() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: Math.min(i * 0.03, 0.4) }}
-              className="bg-[#0f1117] border border-white/[0.06] rounded-sm p-4"
+              className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-colors"
               data-testid={`symbol-card-${sym.id}`}
             >
               <div className="flex items-start gap-2 mb-2">
                 <ClassificationBadge classification={sym.classification} />
-                <span className="font-mono text-[9px] text-slate-600 uppercase mt-0.5">{sym.category.replace(/_/g, ' ')}</span>
+                <span className="text-[10px] font-mono text-slate-400 uppercase mt-0.5">{sym.category.replace(/_/g, ' ')}</span>
               </div>
-              <h3 className="text-sm font-semibold text-slate-100 mb-2">{sym.title}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed mb-3">{sym.summary}</p>
-              <div className="border-t border-white/[0.04] pt-3 space-y-2">
+              <h3 className="text-sm font-semibold text-slate-900 mb-2">{sym.title}</h3>
+              <p className="text-xs text-slate-500 leading-relaxed mb-3">{sym.summary}</p>
+              <div className="border-t border-slate-100 pt-3 space-y-2">
                 <div>
-                  <p className="font-mono text-[9px] text-slate-600 mb-1">ORIGIN CONTEXT</p>
-                  <p className="text-[11px] text-slate-500">{sym.originContext}</p>
+                  <p className="text-[10px] text-slate-400 font-mono mb-1 uppercase tracking-wide">Origin Context</p>
+                  <p className="text-xs text-slate-600">{sym.originContext}</p>
                 </div>
                 <div>
-                  <p className="font-mono text-[9px] text-amber-700 mb-1">EXTREMIST MISUSE</p>
-                  <p className="text-[11px] text-slate-500">{sym.extremistMisuse}</p>
+                  <p className="text-[10px] text-amber-700 font-mono mb-1 uppercase tracking-wide">Extremist Misuse</p>
+                  <p className="text-xs text-slate-600">{sym.extremistMisuse}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 mt-3 pt-3 border-t border-white/[0.04]">
+              <div className="flex items-center gap-3 mt-3 pt-3 border-t border-slate-100">
                 <VerificationBadge status={sym.verificationStatus} />
                 <ConfidenceScore score={sym.confidenceScore} />
-                <span className="font-mono text-[10px] text-slate-600">{sym.sourceCount} SRC</span>
+                <span className="text-[10px] text-slate-400 font-mono">{sym.sourceCount} src</span>
               </div>
             </motion.div>
           ))}
         </div>
-        {filtered.length === 0 && <div className="text-center py-16"><p className="font-mono text-xs text-slate-600">NO RESULTS</p></div>}
+
+        {filtered.length === 0 && (
+          <div className="text-center py-16">
+            <p className="text-sm text-slate-400">No symbols found.</p>
+          </div>
+        )}
       </div>
     </Layout>
   );

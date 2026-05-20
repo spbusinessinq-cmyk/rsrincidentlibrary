@@ -1,4 +1,4 @@
-import { ShieldAlert } from 'lucide-react';
+import { ShieldAlert, Heart } from 'lucide-react';
 import { Layout } from '@/components/shared/Layout';
 import { PageHeader } from '@/components/shared/PageHeader';
 
@@ -64,31 +64,34 @@ export function Ethics() {
         icon={ShieldAlert}
         title="Ethics & Safety"
         subtitle="Editorial principles, victim-centered design, and responsible use framework"
-        badge="RSR INDEX / ETHICS"
+        badge="Ethics & Safety"
       />
 
-      <div className="max-w-3xl mx-auto px-6 py-8 space-y-8">
-        <div className="p-4 bg-blue-500/5 border border-blue-500/15 rounded-sm">
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Research into extremism and mass violence requires confronting difficult material. RSR INDEX is committed to doing this work in a way that serves understanding and prevention, centers the people harmed, and resists the glorification, replication, and misuse that poorly designed platforms can inadvertently enable. The following principles govern every editorial decision.
-          </p>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+          <div className="flex items-start gap-3">
+            <Heart className="w-4 h-4 text-blue-700 mt-0.5 shrink-0" />
+            <p className="text-sm text-blue-900 leading-relaxed">
+              Research into extremism and mass violence requires confronting difficult material. RSR INDEX is committed to doing this work in a way that serves understanding and prevention, centers the people harmed, and resists the glorification, replication, and misuse that poorly designed platforms can inadvertently enable. The following principles govern every editorial decision.
+            </p>
+          </div>
         </div>
 
         {PRINCIPLES.map((principle, i) => (
           <div key={i} data-testid={`ethics-section-${i}`}>
-            <h2 className="font-['Orbitron'] text-sm font-bold text-slate-200 tracking-wide mb-3 pb-2 border-b border-white/[0.06]">
+            <h2 className="text-lg font-bold text-slate-900 mb-3 pb-3 border-b border-slate-200">
               {principle.title}
             </h2>
             <div className="space-y-3">
               {principle.content.split('\n\n').map((para, pi) => (
-                <p key={pi} className="text-sm text-slate-400 leading-relaxed">{para}</p>
+                <p key={pi} className="text-sm text-slate-600 leading-relaxed">{para}</p>
               ))}
             </div>
           </div>
         ))}
 
-        <div className="p-4 bg-[#0f1117] border border-white/[0.06] rounded-sm">
-          <p className="font-mono text-[9px] text-slate-600 leading-relaxed">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <p className="text-xs text-slate-500 leading-relaxed font-mono">
             Ethics documentation current as of November 2024. These principles are reviewed annually and updated as we learn from our editorial practice and from feedback from affected communities, researchers, and practitioners.
           </p>
         </div>

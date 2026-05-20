@@ -1,0 +1,466 @@
+Major implementation pass for RSR INDEX.
+
+Goal:
+Make RSR INDEX feel like a real public website / research publication, not a dashboard.
+
+Current problem:
+The design feels too much like a cyber dashboard/sidebar app. We need a lighter academic public-research website with strong navigation, article-style layouts, real-source architecture, and a controlled darker Research Annex section.
+
+====================================================
+VISUAL REDESIGN
+====================================================
+
+Change the whole UI direction:
+
+From:
+- dark cyber dashboard
+- terminal sidebar
+- neon accents
+- command console feel
+
+To:
+- public research website
+- academic archive
+- investigative newsroom
+- policy institute
+- clean intelligence library
+
+Design style:
+- off-white background
+- white cards
+- dark slate text
+- deep green/navy accents
+- muted amber/red only for risk
+- fewer glows
+- no starfield
+- no heavy scanlines
+- no cyber terminal language
+- more whitespace
+- larger readable article layouts
+- cleaner typography
+
+Use:
+- top horizontal website header
+- no permanent left dashboard sidebar
+- normal website navigation
+- homepage sections like a publication
+- footer with research/legal/ethics links
+
+Header:
+Left:
+RSR INDEX
+Public Research Library
+
+Navigation:
+Overview
+Library
+Incidents
+Ideologies
+Dossiers
+Map
+Research Annex
+Methodology
+Ethics
+
+Right:
+Search button
+Submit Correction button
+
+Remove sidebar-based dashboard navigation.
+
+====================================================
+WEBSITE HOMEPAGE
+====================================================
+
+Build homepage like a credible research institute.
+
+Hero:
+Title:
+RSR INDEX
+
+Subtitle:
+Fringe Ideology • Incident Intelligence • Digital Ecosystems
+
+Copy:
+RSR INDEX is a public research library documenting fringe ideologies, extremist ecosystems, internet subcultures, mass-casualty incidents, and institutional warning signs using sourced, victim-centered, non-glorifying methodology.
+
+Primary buttons:
+Browse the Library
+Explore Incident Intelligence
+Read the Methodology
+
+Secondary link:
+Enter Research Annex
+
+Hero should feel like:
+Brookings + investigative newsroom + public-safety archive.
+
+Homepage sections:
+
+1. What We Track
+Cards:
+- Fringe Ideologies
+- Extremist Ecosystems
+- Internet Subcultures
+- Incident Patterns
+- Symbols & Language
+- Institutional Failures
+
+2. Featured Research
+Article-style feature cards, not dashboard cards.
+
+3. Incident Intelligence Preview
+Map preview + recent incident cards.
+
+4. Library Categories
+Clean category grid:
+- Ideologies
+- Groups
+- Incidents
+- Symbols
+- Internet Culture
+- Platforms
+- Case Files
+- Source Records
+
+5. Methodology Banner
+Clear explanation:
+“Every entry is classified, sourced, confidence-scored, and reviewed under a no-glorification editorial policy.”
+
+6. Research Annex Warning Preview
+Small serious section:
+“Sensitive source material is handled through a controlled research annex with contextual analysis, redaction rules, and no manifesto distribution.”
+
+====================================================
+ROUTING / PAGES
+====================================================
+
+Create or revise these pages:
+
+/ overview
+/ library
+/ incidents
+/ map
+/ ideologies
+/ groups
+/ internet-culture
+/ symbols
+/ case-files
+/ source-vault
+/ methodology
+/ ethics
+/ corrections
+/ research-annex
+/ data-sources
+/ image-ethics
+
+Make all routes work.
+
+====================================================
+GLOBAL SEARCH
+====================================================
+
+Create a real website search experience:
+- search modal or search page
+- searches all local data
+- results grouped by type
+- result cards show classification, confidence, source count
+- no dashboard feel
+
+====================================================
+REAL-DATA READY ARCHITECTURE
+====================================================
+
+Set up data architecture for real sources.
+
+Create:
+/src/data/sourceRegistry.ts
+/src/data/incidents.seed.ts
+/src/data/ideologies.seed.ts
+/src/data/groups.seed.ts
+/src/data/symbols.seed.ts
+/src/data/caseFiles.seed.ts
+/src/data/platforms.seed.ts
+/src/data/images.seed.ts
+
+Do not claim live scraping.
+
+Each entry must include:
+- id
+- title/name
+- type
+- summary
+- classification
+- verificationStatus
+- confidenceScore
+- sourceIds
+- imageIds
+- tags
+- lastReviewed
+- relatedEntities
+
+Source records include:
+- id
+- title
+- publisher
+- sourceType
+- url
+- datePublished
+- dateAccessed
+- reliability
+- notes
+
+Source types:
+- FBI
+- DOJ
+- DHS
+- Court Record
+- Local Reporting
+- Academic Research
+- Watchdog Database
+- START GTD
+- Gun Violence Archive
+- The Violence Project
+- ADL
+- SPLC
+- Public Statement
+- Archive
+
+====================================================
+REAL PHOTOS / IMAGE SYSTEM
+====================================================
+
+Add image support safely.
+
+Create ImageWithCredit component.
+
+Image object:
+- id
+- imageUrl
+- caption
+- credit
+- license
+- sourceUrl
+- usageNotes
+- sensitiveLevel
+
+Rules:
+- no perpetrator glamour photos
+- no manifesto cover art as hero imagery
+- no shock images
+- prefer location, memorial, court, public building, official document, neutral context images
+- if license missing, do not render the image
+- if image unavailable, show elegant neutral placeholder
+
+Create Image Ethics page explaining this.
+
+====================================================
+ACADEMIC ARTICLE LAYOUTS
+====================================================
+
+Dossier pages should feel like readable research entries.
+
+Each detail page should include:
+- title
+- classification badge
+- executive summary
+- background
+- key patterns
+- timeline
+- related incidents
+- related ideologies
+- source list
+- confidence notes
+- last reviewed date
+- correction link
+
+Make detail pages feel like an encyclopedia/article page, not a dashboard drawer.
+
+====================================================
+RESEARCH ANNEX
+====================================================
+
+Add a controlled darker section, but keep it professional.
+
+Name:
+Research Annex
+
+Purpose:
+Controlled analysis of sensitive extremist propaganda, manifestos, rhetoric, and radicalization material.
+
+Important:
+Do NOT host full manifestos.
+Do NOT provide tactical attack instructions.
+Do NOT provide downloadable extremist propaganda.
+Do NOT glamorize attackers.
+Do NOT create edgy “forbidden files” aesthetics.
+
+The Research Annex should contain:
+- Manifesto Analysis
+- Propaganda Pattern Analysis
+- Rhetoric & Dogwhistle Database
+- Meme Mutation Studies
+- Radicalization Pathways
+- Historical Source Context
+- Redacted Excerpt Notes
+
+Access flow:
+Before entering /research-annex, show a caution gate.
+
+Caution gate text:
+“You are entering the Research Annex. This section contains analysis of extremist rhetoric, violent propaganda, and sensitive ideological source material. Content is presented only for research, prevention, education, and public-safety analysis. RSR INDEX does not host full manifestos, operational instructions, or recruitment material.”
+
+Require checkbox:
+“I understand this material is provided for research and prevention purposes only.”
+
+Button:
+Enter Research Annex
+
+Visual style for annex:
+- darker charcoal/cream archive look
+- redacted document motifs
+- muted red warning accents
+- academic archive feel
+- not horror
+- not cyberpunk
+- not edgy
+
+Annex content cards:
+- title
+- material type
+- sensitivity level
+- analysis summary
+- redaction status
+- source context
+- prevention relevance
+
+====================================================
+CLASSIFICATION SYSTEM
+====================================================
+
+Keep classifications but make them cleaner:
+
+PHILOSOPHICAL
+CULTURAL FRINGE
+WATCH
+EXTREMIST
+VIOLENT / SECURITY-RELEVANT
+
+Use academic badge design.
+
+Add explanation page:
+“Classification does not label every adherent as dangerous. It describes the documented risk profile of the specific ecosystem, rhetoric pattern, group, or incident.”
+
+====================================================
+INCIDENT MAP
+====================================================
+
+Make the map feel like a website section, not the whole product.
+
+Incident page:
+- intro article copy
+- filters
+- map
+- incident list below
+- source methodology note
+
+Map pins:
+- school shooting
+- mass-casualty event
+- religious-site attack
+- hate-motivated attack
+- political violence
+- prevented plot
+- institutional failure case
+
+Popup:
+- incident summary
+- date/location
+- target type
+- classification
+- verification status
+- source count
+- prevention lessons
+- view full entry
+
+====================================================
+COPY TONE
+====================================================
+
+Replace cyber language:
+- “SIGNAL ACTIVE” → “Public Research Library”
+- “Enter INDEX” → “Browse Library”
+- “Source Verified” → “Sourced Entry”
+- “Threat Matrix” → “Classification Guide”
+- “System Active” → “Research Archive Open”
+
+Tone:
+- calm
+- institutional
+- readable
+- serious
+- nonpartisan
+- source-based
+
+====================================================
+DATA SOURCES PAGE
+====================================================
+
+Create Data Sources page listing:
+- FBI Active Shooter Reports
+- DOJ releases
+- DHS public reports
+- START Global Terrorism Database
+- Gun Violence Archive
+- The Violence Project
+- ADL Hate Symbols Database
+- SPLC Extremist Files
+- Academic research
+- Court records
+- Local reporting
+
+Each source card:
+- what it is used for
+- limitations
+- reliability notes
+- update approach
+
+Add disclaimer:
+“RSR INDEX does not treat any single database as complete. Entries are cross-referenced where possible.”
+
+====================================================
+CORRECTIONS POLICY
+====================================================
+
+Create corrections page:
+- submit correction form UI
+- fields:
+  name optional
+  email optional
+  entry title
+  correction type
+  explanation
+  source link
+- no backend required yet
+- store submitted corrections in localStorage for prototype
+- show success message
+
+====================================================
+FINAL DELIVERABLE
+====================================================
+
+Deliver a polished frontend that:
+- feels like a real website
+- no sidebar dashboard layout
+- lighter academic visual identity
+- real-data-ready architecture
+- safe image licensing system
+- caution-gated Research Annex
+- clean article pages
+- working search
+- working routes
+- incident map still present
+- methodology/ethics/data sources/corrections pages included
+- no fake live claims
+- no glorification
+- no manifesto hosting

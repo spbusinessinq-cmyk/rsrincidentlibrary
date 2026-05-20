@@ -9,19 +9,19 @@ import { timelineEvents } from '@/data/timeline';
 const CATEGORIES = ['ALL', 'INCIDENT', 'IDEOLOGICAL_MILESTONE', 'PLATFORM_MIGRATION', 'INTERNET_CULTURE', 'INSTITUTIONAL'] as const;
 
 const CAT_COLORS: Record<string, string> = {
-  INCIDENT: 'text-red-400 border-red-800',
-  IDEOLOGICAL_MILESTONE: 'text-orange-400 border-orange-800',
-  PLATFORM_MIGRATION: 'text-blue-400 border-blue-800',
-  INTERNET_CULTURE: 'text-purple-400 border-purple-800',
-  INSTITUTIONAL: 'text-emerald-400 border-emerald-800',
+  INCIDENT: 'text-red-700 bg-red-50 border-red-200',
+  IDEOLOGICAL_MILESTONE: 'text-orange-700 bg-orange-50 border-orange-200',
+  PLATFORM_MIGRATION: 'text-blue-700 bg-blue-50 border-blue-200',
+  INTERNET_CULTURE: 'text-purple-700 bg-purple-50 border-purple-200',
+  INSTITUTIONAL: 'text-green-700 bg-green-50 border-green-200',
 };
 
 const DOT_COLORS: Record<string, string> = {
-  INCIDENT: 'bg-red-500',
-  IDEOLOGICAL_MILESTONE: 'bg-orange-500',
-  PLATFORM_MIGRATION: 'bg-blue-500',
-  INTERNET_CULTURE: 'bg-purple-500',
-  INSTITUTIONAL: 'bg-emerald-500',
+  INCIDENT: '#ef4444',
+  IDEOLOGICAL_MILESTONE: '#f97316',
+  PLATFORM_MIGRATION: '#3b82f6',
+  INTERNET_CULTURE: '#a855f7',
+  INSTITUTIONAL: '#22c55e',
 };
 
 export function Timeline() {
@@ -55,79 +55,84 @@ export function Timeline() {
         icon={Clock}
         title="Intelligence Timeline"
         subtitle={`${timelineEvents.length} documented milestones — incidents, ideological developments, platform events`}
-        badge="RSR INDEX / TIMELINE"
+        badge="Timeline"
       />
 
-      <div className="px-6 py-4 border-b border-white/[0.06] flex flex-wrap gap-2">
-        {CATEGORIES.map(c => (
-          <button
-            key={c}
-            onClick={() => setCatFilter(c)}
-            className={`font-mono text-[9px] px-2 py-1 rounded-sm border tracking-wider transition-colors ${
-              catFilter === c
-                ? c === 'ALL'
-                  ? 'bg-white/10 border-white/20 text-slate-200'
-                  : `bg-white/5 border-white/10 ${CAT_COLORS[c]?.split(' ')[0] || 'text-slate-300'}`
-                : 'border-white/[0.04] text-slate-600 hover:text-slate-400'
-            }`}
-            data-testid={`filter-timeline-${c.toLowerCase()}`}
-          >
-            {c.replace(/_/g, ' ')}
-          </button>
-        ))}
-        <div className="ml-auto flex items-center gap-2">
-          <span className="font-mono text-[9px] text-slate-600">FROM</span>
-          <select
-            value={yearRange[0]}
-            onChange={e => setYearRange([Number(e.target.value), yearRange[1]])}
-            className="bg-[#0f1117] border border-white/[0.08] text-[10px] font-mono text-slate-400 rounded-sm px-1.5 py-1 outline-none"
-          >
-            {[1990, 1995, 2000, 2005, 2010, 2015, 2018, 2020].map(y => <option key={y} value={y}>{y}</option>)}
-          </select>
-          <span className="font-mono text-[9px] text-slate-600">TO</span>
-          <select
-            value={yearRange[1]}
-            onChange={e => setYearRange([yearRange[0], Number(e.target.value)])}
-            className="bg-[#0f1117] border border-white/[0.08] text-[10px] font-mono text-slate-400 rounded-sm px-1.5 py-1 outline-none"
-          >
-            {[2010, 2015, 2018, 2020, 2021, 2022, 2023, 2024].map(y => <option key={y} value={y}>{y}</option>)}
-          </select>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+        {/* Filters */}
+        <div className="flex flex-wrap gap-2 items-center mb-6">
+          {CATEGORIES.map(c => (
+            <button
+              key={c}
+              onClick={() => setCatFilter(c)}
+              className={`text-xs font-mono px-3 py-1.5 rounded-full border transition-colors ${
+                catFilter === c
+                  ? c === 'ALL'
+                    ? 'bg-slate-800 text-white border-slate-800'
+                    : `${CAT_COLORS[c] ?? ''} font-semibold`
+                  : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
+              }`}
+              data-testid={`filter-timeline-${c.toLowerCase()}`}
+            >
+              {c.replace(/_/g, ' ')}
+            </button>
+          ))}
+          <div className="ml-auto flex items-center gap-2">
+            <span className="text-xs text-slate-500">From</span>
+            <select
+              value={yearRange[0]}
+              onChange={e => setYearRange([Number(e.target.value), yearRange[1]])}
+              className="border border-slate-200 text-xs text-slate-700 rounded-lg px-2 py-1.5 outline-none bg-white focus:border-green-700"
+            >
+              {[1990, 1995, 2000, 2005, 2010, 2015, 2018, 2020].map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+            <span className="text-xs text-slate-500">to</span>
+            <select
+              value={yearRange[1]}
+              onChange={e => setYearRange([yearRange[0], Number(e.target.value)])}
+              className="border border-slate-200 text-xs text-slate-700 rounded-lg px-2 py-1.5 outline-none bg-white focus:border-green-700"
+            >
+              {[2010, 2015, 2018, 2020, 2021, 2022, 2023, 2024].map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+          </div>
         </div>
-      </div>
 
-      <div className="px-6 py-6">
-        <p className="font-mono text-[10px] text-slate-600 mb-6">{sorted.length} EVENTS</p>
+        <p className="text-xs text-slate-400 font-mono mb-6">{sorted.length} events</p>
 
         <div className="relative">
-          <div className="absolute left-[7px] top-0 bottom-0 w-px bg-white/[0.06]" />
+          {/* Vertical line */}
+          <div className="absolute left-[9px] top-0 bottom-0 w-px bg-slate-200" />
 
           {groupedByYear.map(({ year, events }) => (
-            <div key={year} className="mb-6">
-              <div className="flex items-center gap-3 mb-3 sticky top-12 bg-[#0a0b0d]/95 backdrop-blur-sm py-1 z-10">
-                <div className="w-3.5 h-3.5 rounded-full bg-[#0f1117] border border-emerald-600 shrink-0" />
-                <span className="font-['Orbitron'] text-sm font-bold text-emerald-500">{year}</span>
+            <div key={year} className="mb-8">
+              <div className="flex items-center gap-3 mb-4 sticky top-14 bg-[hsl(40,25%,97%)]/95 backdrop-blur-sm py-1 z-10">
+                <div className="w-4 h-4 rounded-full bg-white border-2 border-green-700 shrink-0" />
+                <span className="text-base font-bold text-green-800">{year}</span>
               </div>
 
-              <div className="ml-7 space-y-3">
+              <div className="ml-8 space-y-3">
                 {events.map((event, i) => (
                   <motion.div
                     key={event.id}
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.04 }}
-                    className="relative bg-[#0f1117] border border-white/[0.06] rounded-sm p-4"
+                    className="relative bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-colors"
                     data-testid={`timeline-event-${event.id}`}
                   >
-                    <div className="absolute -left-[26px] top-5 w-2.5 h-2.5 rounded-full border border-[#0a0b0d] shrink-0" style={{ background: DOT_COLORS[event.category] || '#64748b' }} />
+                    <div
+                      className="absolute -left-[21px] top-5 w-2.5 h-2.5 rounded-full border-2 border-white shrink-0"
+                      style={{ background: DOT_COLORS[event.category] ?? '#64748b' }}
+                    />
 
                     <div className="flex items-center gap-2 flex-wrap mb-1.5">
                       <ClassificationBadge classification={event.classification} />
-                      <span className={`font-mono text-[9px] border rounded px-1.5 py-0.5 ${CAT_COLORS[event.category] || 'text-slate-400 border-slate-700'}`}>
+                      <span className={`font-mono text-[9px] border rounded-full px-2 py-0.5 ${CAT_COLORS[event.category] ?? 'text-slate-500 bg-slate-50 border-slate-200'}`}>
                         {event.category.replace(/_/g, ' ')}
                       </span>
-                      <span className="font-mono text-[9px] text-slate-600">{event.date}</span>
+                      <span className="text-[10px] text-slate-400 font-mono">{event.date}</span>
                     </div>
-                    <h3 className="text-sm font-semibold text-slate-200 mb-1">{event.title}</h3>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-1">{event.title}</h3>
                     <p className="text-xs text-slate-500 leading-relaxed">{event.description}</p>
                   </motion.div>
                 ))}
@@ -138,7 +143,7 @@ export function Timeline() {
 
         {sorted.length === 0 && (
           <div className="text-center py-16">
-            <p className="font-mono text-xs text-slate-600">NO EVENTS MATCH CURRENT FILTERS</p>
+            <p className="text-sm text-slate-400">No events match current filters.</p>
           </div>
         )}
       </div>

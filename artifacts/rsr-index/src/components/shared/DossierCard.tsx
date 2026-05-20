@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ClassificationBadge } from './ClassificationBadge';
 import { VerificationBadge } from './VerificationBadge';
 import { ConfidenceScore } from './ConfidenceScore';
@@ -38,25 +38,25 @@ export function DossierCard({
   return (
     <Link href={linkTarget}>
       <div
-        className="group relative bg-[#0f1117] border border-white/[0.06] hover:border-emerald-500/30 rounded-sm p-4 cursor-pointer transition-all duration-200 hover:bg-white/[0.02]"
+        className="group bg-white border border-slate-200 hover:border-green-300 hover:shadow-sm rounded-xl p-4 cursor-pointer transition-all duration-200 h-full flex flex-col"
         data-testid={`card-${type}-${id}`}
       >
         <div className="flex items-start justify-between gap-3 mb-2">
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap mb-1">
+            <div className="flex items-center gap-2 flex-wrap mb-1.5">
               <ClassificationBadge classification={classification} />
-              <span className="font-mono text-[10px] text-slate-600 uppercase tracking-wider">{type}</span>
+              <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider">{type}</span>
             </div>
-            <h3 className="text-sm font-semibold text-slate-100 group-hover:text-emerald-400 transition-colors leading-tight">
+            <h3 className="text-sm font-semibold text-slate-900 group-hover:text-green-800 transition-colors leading-snug">
               {title}
             </h3>
           </div>
-          <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-emerald-500 shrink-0 transition-colors mt-0.5" />
+          <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-green-700 shrink-0 transition-colors mt-0.5" />
         </div>
 
-        <p className="text-xs text-slate-400 leading-relaxed line-clamp-2 mb-3">{summary}</p>
+        <p className="text-xs text-slate-500 leading-relaxed line-clamp-3 mb-3 flex-1">{summary}</p>
 
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap border-t border-slate-100 pt-2.5 mt-auto">
           {verificationStatus && <VerificationBadge status={verificationStatus} />}
           {confidenceScore !== undefined && <ConfidenceScore score={confidenceScore} />}
           {sourceCount !== undefined && <SourceCountBadge count={sourceCount} />}
@@ -67,7 +67,7 @@ export function DossierCard({
             {tags.slice(0, 4).map(tag => (
               <span
                 key={tag}
-                className="font-mono text-[9px] text-slate-600 bg-white/[0.03] border border-white/[0.05] px-1.5 py-0.5 rounded-sm"
+                className="font-mono text-[9px] text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded"
               >
                 {tag}
               </span>

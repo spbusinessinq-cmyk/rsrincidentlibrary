@@ -2,28 +2,28 @@ import type { VerificationStatus } from '@/data/types';
 
 const config: Record<VerificationStatus, { label: string; className: string; dot: string }> = {
   VERIFIED: {
-    label: 'VERIFIED',
-    className: 'text-emerald-400',
-    dot: 'bg-emerald-400',
+    label: 'Sourced',
+    className: 'text-green-700',
+    dot: 'bg-green-500',
   },
   PARTIALLY_VERIFIED: {
-    label: 'PARTIAL',
-    className: 'text-amber-400',
+    label: 'Partial',
+    className: 'text-amber-700',
     dot: 'bg-amber-400',
   },
   DISPUTED: {
-    label: 'DISPUTED',
-    className: 'text-red-400',
-    dot: 'bg-red-400',
+    label: 'Disputed',
+    className: 'text-red-700',
+    dot: 'bg-red-500',
   },
   ARCHIVAL: {
-    label: 'ARCHIVAL',
-    className: 'text-slate-400',
+    label: 'Archival',
+    className: 'text-slate-500',
     dot: 'bg-slate-400',
   },
   UNDER_REVIEW: {
-    label: 'UNDER REVIEW',
-    className: 'text-yellow-400',
+    label: 'Under Review',
+    className: 'text-yellow-700',
     dot: 'bg-yellow-400',
   },
 };
@@ -35,7 +35,7 @@ interface Props {
 export function VerificationBadge({ status }: Props) {
   const { label, className, dot } = config[status];
   return (
-    <span className={`inline-flex items-center gap-1 font-mono text-[10px] font-semibold tracking-wider ${className}`}>
+    <span className={`inline-flex items-center gap-1 font-mono text-[10px] font-semibold tracking-wide ${className}`}>
       <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
       {label}
     </span>
