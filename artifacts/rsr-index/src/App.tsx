@@ -24,6 +24,7 @@ import { Corrections } from "@/pages/Corrections";
 import { DataSources } from "@/pages/DataSources";
 import { ImageEthics } from "@/pages/ImageEthics";
 import { MapPage } from "@/pages/MapPage";
+import { AdminCorrections } from "@/pages/AdminCorrections";
 
 const queryClient = new QueryClient();
 
@@ -54,6 +55,7 @@ function Router() {
       <Route path="/data-sources" component={DataSources} />
       <Route path="/image-ethics" component={ImageEthics} />
       <Route path="/corrections" component={Corrections} />
+      <Route path="/admin/corrections" component={AdminCorrections} />
 
       {/* Detail / search */}
       <Route path="/entry/:id" component={EntryDetail} />

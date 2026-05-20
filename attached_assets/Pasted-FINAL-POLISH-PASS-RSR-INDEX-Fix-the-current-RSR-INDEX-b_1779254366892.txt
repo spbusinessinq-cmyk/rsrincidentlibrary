@@ -1,0 +1,421 @@
+FINAL POLISH PASS — RSR INDEX
+
+Fix the current RSR INDEX build.
+
+MAIN GOAL:
+Make this feel like a polished public research website, not a zoomed-out dashboard or half-cyber archive.
+
+====================================================
+GLOBAL SCALE / ZOOM FIX
+====================================================
+
+The entire site feels zoomed out and too small.
+
+Fix:
+- Set main content max-width to 1180px or 1240px
+- Center all main page content
+- Increase base body font size to 16px
+- Increase paragraph line-height to 1.65
+- Increase card padding
+- Increase nav readability
+- Increase page headers and section spacing
+- Avoid full-width stretched layouts except map sections and banners
+- Detail pages should be readable like articles
+
+Add utility classes:
+.page-shell
+.content-container
+.article-container
+.section-block
+
+Suggested:
+.content-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.article-container {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+====================================================
+COLOR SYSTEM CLEANUP
+====================================================
+
+Remove remaining cyber/dark styling from normal pages.
+
+Global palette:
+- Background: #f7f8f5
+- Surface/card: #ffffff
+- Surface alt: #f1f4f0
+- Text primary: #0f172a
+- Text secondary: #475569
+- Text muted: #64748b
+- Border: #d8e0d6
+- RSR green: #006b3a
+- Deep navy: #17233a
+- Amber: #b77900
+- Red: #b91c1c
+
+Normal website pages must be light.
+
+Only Research Annex may use a darker controlled archive style.
+
+====================================================
+FIX SYMBOL INDEX
+====================================================
+
+Current Symbol Index is still black. Convert fully to light academic style.
+
+Symbol cards:
+- white background
+- slate text
+- soft border
+- no black panels
+- no neon text
+- no cyber styling
+- add image/visual placeholder area at top of each card
+
+Important:
+Do NOT display extremist symbols as giant hero graphics.
+Use small controlled contextual image boxes.
+
+Each symbol card should include:
+- symbol name
+- category
+- classification
+- normal/historical context
+- extremist misuse context
+- caution note
+- source count
+- confidence score
+- image credit if available
+
+Add symbol image handling:
+- small thumbnail only
+- grayscale or muted presentation option
+- warning label if sensitive
+- never use symbols as decorative background
+
+====================================================
+PHOTO / IMAGE SYSTEM
+====================================================
+
+Add real photo support safely.
+
+Create:
+/src/data/images.seed.ts
+/src/components/ImageWithCredit.tsx
+
+Image record:
+{
+  id,
+  imageUrl,
+  caption,
+  credit,
+  license,
+  sourceUrl,
+  sensitivityLevel,
+  usageNotes
+}
+
+Render image only if:
+- imageUrl exists
+- credit exists
+- license exists
+- sourceUrl exists
+
+Allowed image types:
+- Wikimedia Commons licensed images
+- public-domain government images
+- official public building/location photos
+- memorial/location/context images
+- document screenshots where legally allowed
+- neutral map/location imagery
+
+Prohibited:
+- perpetrator glamour photos
+- manifesto covers as hero images
+- graphic death/injury images
+- extremist propaganda as decoration
+- uncredited/unlicensed photos
+
+Add ImageWithCredit:
+- displays image
+- caption below
+- credit/license/source link
+- fallback placeholder if no valid license data
+
+Add photos to:
+- incident records
+- dossier detail pages
+- case files
+- symbol entries where appropriate
+- research annex only with caution framing
+
+====================================================
+DETAIL PAGE CONTRAST FIX
+====================================================
+
+Some dossier detail pages have text that is too faint.
+
+Fix:
+- Titles must be dark slate/near black
+- Summary text must be readable
+- Remove white/faint text on off-white
+- Increase contrast for labels
+- Replace black metric bars with light bordered metadata panels
+
+Detail page layout:
+- breadcrumb
+- classification badge
+- title
+- summary
+- image with credit if available
+- metadata panel
+- analysis sections
+- active platforms
+- tags
+- related entries
+- sources
+- correction link
+
+====================================================
+SEARCH CUSTOMIZATION
+====================================================
+
+Improve search.
+
+Add full Search page or modal:
+- global search input
+- filters by type
+- filters by classification
+- filters by verification status
+- filters by source type
+- sort by relevance, newest, source count, confidence
+
+Search results should show:
+- title
+- type
+- classification
+- short summary
+- source count
+- confidence score
+- last reviewed
+- view entry button
+
+Search must feel like a research-library search, not a dashboard command bar.
+
+Header search should open this search modal/page.
+
+====================================================
+CORRECTIONS BACKROOM
+====================================================
+
+The Submit Correction form needs a small frontend-only admin/backroom.
+
+No backend required.
+
+Create:
+/corrections
+/admin/corrections
+
+Correction form fields:
+- entry title
+- correction type
+- explanation
+- source link
+- optional name
+- optional email
+- urgency
+- submittedAt
+
+Save submissions to localStorage.
+
+Admin gate:
+- route: /admin/corrections
+- simple passcode screen
+- default prototype passcode: RSR-INDEX
+- store unlocked state in sessionStorage only
+- do not expose as real security, label as prototype-only
+
+Admin corrections backroom:
+- list all correction submissions
+- filter: new / reviewed / archived
+- mark reviewed
+- archive
+- delete
+- export JSON
+- clear all with confirmation
+
+Add small link in footer:
+“Research Backroom”
+
+Do not make it complicated.
+
+====================================================
+RESEARCH ANNEX MATERIALS
+====================================================
+
+Research Annex needs actual structured material, not empty cards.
+
+Important safety:
+Do NOT host full manifestos.
+Do NOT provide tactical attack instructions.
+Do NOT provide downloadable extremist propaganda.
+Do NOT glamorize attackers.
+Do NOT include raw recruitment content.
+
+Add actual Research Annex categories:
+
+1. Manifesto Analysis
+- grievance patterns
+- enemy construction
+- martyrdom language
+- replacement narratives
+- accelerationist framing
+- fame-seeking language
+- copycat signaling
+- leakage indicators
+
+2. Propaganda Pattern Analysis
+- visual repetition
+- identity reinforcement
+- dehumanization language
+- apocalyptic framing
+- recruitment hooks
+- irony as cover
+- victimhood inversion
+
+3. Rhetoric & Dogwhistle Database
+- coded slogans
+- numeric codes
+- euphemisms
+- historical references
+- meme-coded signals
+- platform-specific slang
+
+4. Meme Mutation Studies
+- how jokes become ideology
+- irony poisoning
+- outsider-to-insider language
+- meme-to-manifesto pipeline
+- aesthetic normalization
+
+5. Radicalization Pathways
+- grievance
+- isolation
+- community reinforcement
+- ideological narrowing
+- target selection rhetoric
+- operational fantasy
+- leakage / warning signs
+
+6. Redacted Source Notes
+- short excerpts only
+- heavily redacted
+- analytical framing
+- source context
+- prevention relevance
+
+Each Annex item:
+- title
+- materialType
+- sensitivityLevel
+- summary
+- redactionStatus
+- preventionRelevance
+- patternsObserved
+- relatedEntries
+- sources
+- lastReviewed
+
+Annex style:
+- slightly darker than main site
+- charcoal/navy archive header
+- cream paper cards
+- redacted document motifs
+- warning accents
+- serious academic archive feel
+- no horror aesthetic
+- no cyberpunk
+
+Access gate:
+Keep the caution gate with checkbox.
+
+====================================================
+MAP FIX
+====================================================
+
+Incident map currently looks compressed and ugly.
+
+Fix:
+- Create clean map section inside a max-width page
+- Height: 520px desktop, 360px mobile
+- Use lighter basemap if possible
+- Add map loading fallback
+- Add incident list below map
+- Add source methodology note above map
+- Map should not dominate whole site
+
+Map page layout:
+- intro text
+- stats strip
+- filters
+- map frame
+- incident records list
+- source methodology box
+
+====================================================
+PLATFORM WATCH CLEANUP
+====================================================
+
+Platform Watch still looks dark/cyber.
+
+Convert normal Platform Watch page to light style.
+
+Cards:
+- white
+- clean risk badges
+- clear warning that platform risk refers to extremist use, not all users
+- no black panels
+
+====================================================
+NAV / WEBSITE FEEL
+====================================================
+
+Improve top nav:
+- keep horizontal website header
+- make dropdowns clean
+- active state subtle green underline
+- mobile menu must work
+- no dashboard sidebar
+
+Footer:
+Add footer sections:
+- About
+- Methodology
+- Ethics
+- Data Sources
+- Corrections
+- Research Backroom
+- Image Ethics
+
+====================================================
+FINAL QUALITY BAR
+====================================================
+
+After this pass:
+- no black cards outside Research Annex
+- no washed-out text
+- no tiny zoomed-out feeling
+- symbol index must match light theme
+- search must feel custom and useful
+- corrections backroom must work with localStorage
+- research annex must have real structured analysis materials
+- photos must render only with credit/license/source
+- map must be cleaner and less stretched
+- entire product must feel like a credible public research website

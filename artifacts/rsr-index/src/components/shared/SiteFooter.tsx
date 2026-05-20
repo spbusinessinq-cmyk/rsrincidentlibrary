@@ -95,10 +95,12 @@ export function SiteFooter() {
             </ul>
 
             <div className="mt-6 pt-4 border-t border-slate-800">
-              <p className="text-xs text-slate-500 font-mono leading-relaxed">
-                Research Archive Open<br />
-                All entries cross-referenced
-              </p>
+              <p className="text-xs text-slate-500 font-mono mb-3">Research Archive Open</p>
+              <Link href="/admin/corrections">
+                <span className="text-[10px] font-mono text-slate-600 hover:text-slate-400 transition-colors cursor-pointer border border-slate-700 hover:border-slate-600 rounded px-2 py-1">
+                  Research Backroom
+                </span>
+              </Link>
             </div>
           </div>
         </div>
